@@ -39,6 +39,11 @@ All email addresses changed from @chronifant.com to @adiufant.com:
 - billing@adiufant.com
 - privacy@adiufant.com
 
+### Repository Updates
+- Renamed GitHub repository from `chronifant-site` to `adiufant-site`
+- Moved repository from `/chronifant-site/` to `/adiufant-site/` (one level up)
+- Updated git remote URL to https://github.com/vokativ/adiufant-site.git
+
 ### Next Steps
 When deploying to Cloudflare Pages:
 - Update custom domains to adiufant.com and www.adiufant.com

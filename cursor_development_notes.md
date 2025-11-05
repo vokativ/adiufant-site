@@ -50,3 +50,95 @@ When deploying to Cloudflare Pages:
 - Configure DNS records for the new domain
 - Set up email forwarding for the new @adiufant.com addresses
 
+---
+
+## 2025-11-05: Beta-Ready Terms of Service Update
+
+### Changes Made
+Updated Terms of Service (`legal/terms.html`) with comprehensive beta testing improvements in preparation for Google Play Closed Beta launch.
+
+**Key Changes:**
+
+1. **Beta Testing Notice (Top of page)**
+   - Added prominent beta disclaimer warning about bugs, incomplete features, and potential data loss
+   - Clarified that all features are free during beta (no paid subscriptions/credits active)
+   - Listed beta tester benefits: early access, direct communication, influence on product direction, special pricing when launched
+   - Sets clear expectations and provides legal protection during testing phase
+
+2. **Section 2: The Service - Enhanced Description**
+   - Updated service description to accurately reflect what the app does: "helps you organize your schedule by extracting event information from photos, PDFs, voice notes, and other inputs, creating calendar events with smart preparation tasks"
+   - Added "During Beta Testing" subsection with specific expectations
+   - Clarified that beta testers will be notified before any paid features are activated
+
+3. **Section 4: Purchases - Beta Notice**
+   - Added prominent beta notice that all features are free during testing
+   - Clarified paid subscriptions/credits aren't active yet
+   - Added beta tester benefit section about special pricing when features launch
+   - Maintained existing purchase terms for when paid features launch
+
+4. **Section 5: Beta Testing Program (NEW)**
+   - New section added, renumbered all subsequent sections (6-16)
+   - Outlines beta tester responsibilities: provide feedback, report bugs, suggest improvements
+   - Sets testing conditions: under development, don't rely for mission-critical needs, diagnostic data collection
+   - Addresses confidentiality (optional discretion appreciated)
+   - Clarifies beta access rights and transition to public version
+
+5. **Section 10: Disclaimers - Beta Context**
+   - Added "Beta Testing Context" subsection
+   - Specific acknowledgments: accuracy may vary, calendar integrations may not work with all apps, sync failures, performance issues, feature changes
+   - Added practical recommendation: verify important events independently during beta
+
+6. **Section 16: Contact - Beta Support Priority**
+   - Restructured with "Beta Tester Support" section at top
+   - Priority response for beta testers
+   - Added "BETA URGENT" subject line option for urgent issues
+   - Clarified billing email not active during beta
+   - Added response time commitment: 24-48 hours for beta tester inquiries
+
+**Other Updates:**
+- Updated effective date from 2025-10-29 to 2025-11-05
+- Changed legal email from legal@vulcanusholdings.com to legal@adiufant.com for consistency
+- All sections after Section 4 renumbered due to new Section 5 (Beta Testing Program)
+
+**Why These Changes:**
+- Sets clear expectations to reduce complaints about bugs and incomplete features
+- Provides legal protection during testing phase
+- Motivates testers with benefits and recognition
+- Eliminates confusion about paid features
+- Builds beta tester community and shows commitment to their feedback
+- Professional and thorough approach for Google Play Closed Beta submission
+
+**Source:**
+Based on recommendations from `/Users/nemanja/Documents/Projects/Parent-help-mobile-app/docs/play-store/TERMS_IMPROVEMENTS_FOR_BETA.md` (comprehensive Option B implementation)
+
+**Design & Color Update:**
+Updated styling to align with Google Play Store marketing assets (app icon and feature graphic):
+- **Primary Blue**: #4A90E2 (headings, links) - from elephant mascot
+- **Dark Blue**: #2A56C6 (h1, strong text, link hover) - for contrast
+- **Light Blue**: #D6EEF9 to #E6F3FF (background gradient, borders) - from feature graphic
+- **Accent Green**: #9BCC6B (meta box border accent) - from marketing icons
+- **Body Text**: #2A3F5F (readable dark blue-gray)
+- **Background**: Light blue gradient matching Play Store aesthetic
+- **Headings**: Blue color scheme with subtle borders
+- **Meta box**: White with green left border accent
+- **Links**: Blue (#4A90E2) with darker blue hover
+
+This creates visual consistency between the website, Play Store listing, and marketing materials, while the app itself uses its own internal pink/purple theme.
+
+**Files Updated with New Color Scheme:**
+1. `legal/terms.html` - Beta-ready terms with blue/green branding
+2. `legal/privacy.html` - Privacy policy with matching colors
+3. `index.html` - Homepage with blue gradient header and green CTA button
+
+**Key Visual Enhancements:**
+- Light blue gradient backgrounds throughout site
+- Blue gradient header (matching elephant mascot)
+- Green accent CTA button (matching marketing icons)
+- White card backgrounds with colored borders
+- Hover effects with subtle animations
+- Consistent color usage: blue for primary actions/headings, green for accents/CTAs
+- Meta boxes with green left border accent
+- H2 headings with subtle underline borders
+
+The entire website now presents a cohesive visual identity aligned with the Google Play Store marketing assets.
+

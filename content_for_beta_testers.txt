@@ -1,0 +1,10 @@
+iOS:
+We are using Apple's secure app testing platform for this (makes it easier to leave feedback if you want to), TestFlight. Here is an explanation on how to get the app using the link below https://youtube.com/shorts/WDhrkPIjRAA
+
+The link to get the Adiufant via Apple TestFlight - https://testflight.apple.com/join/PGDgZCHz. You will clikc the first time to get TestFlight and the second time (after TestFlight is installed to install the app)
+
+Please let us know what you think. You can just take a screenshot and Apple TestFlight will ask you for a comment which will be sent to us.
+
+Android:
+The app is available for confirmed test users (Google limitation) on https://play.google.com/store/apps/details?id=com.adiufant.app
+Please send us your your Google Play email (usually your Gmail) on https://forms.gle/yoBVsU7GQFVf3Vnb6

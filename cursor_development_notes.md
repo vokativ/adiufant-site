@@ -142,3 +142,81 @@ This creates visual consistency between the website, Play Store listing, and mar
 
 The entire website now presents a cohesive visual identity aligned with the Google Play Store marketing assets.
 
+---
+
+## 2025-11-05: Beta Testing Page Added
+
+### Changes Made
+Created a dedicated beta testing page to help users understand how to test the app on iOS and Android platforms.
+
+**Files Created:**
+1. `beta-testing.html`
+   - New page with comprehensive beta testing instructions
+   - iOS section with TestFlight link and tutorial video
+   - Android section with Google Play link and access request form
+   - Styled according to brand guidelines (blue/green color scheme)
+   - Includes expectations, feedback instructions, and support contact info
+   - Responsive design with hover effects matching site aesthetic
+
+**Files Updated:**
+1. `index.html`
+   - Added prominent beta testing call-to-action section at top of main content
+   - Green-bordered card with rocket emoji and clear messaging
+   - Large "Test the App →" button linking to beta-testing.html
+   - Positioned prominently before feature cards for maximum visibility
+
+**Design Details:**
+- Follows established brand color scheme:
+  - Primary Blue (#4A90E2) for headings and links
+  - Dark Blue (#2A56C6) for h1 and strong text
+  - Accent Green (#9BCC6B) for CTA buttons
+  - Light blue gradient background
+  - White cards with colored borders and hover effects
+- Platform sections use card design with hover animations
+- Clear visual hierarchy with platform-specific instructions
+- Multiple CTA buttons for different actions (TestFlight, Google Play, forms)
+- Back navigation link to home page
+
+**Content Source:**
+Based on content from `content_for_beta_testers.txt`, expanded and formatted for web presentation with:
+- Clear step-by-step instructions for both platforms
+- Visual separation between iOS and Android sections
+- Additional context about beta testing expectations
+- Links to Terms of Service for more details
+- Support contact information
+
+**User Experience:**
+- Prominent placement on homepage ensures beta testing opportunity is visible
+- Dedicated page provides comprehensive information without cluttering homepage
+- Easy navigation back to home
+- Mobile-responsive design
+
+---
+
+## 2025-11-05: Beta Testing Page Improvements
+
+### Changes Made
+Enhanced the beta testing page with better UX and pure HTML expandable sections.
+
+**Files Updated:**
+1. `beta-testing.html`
+   - **Centered action buttons**: Added `.button-container` class with centered text alignment for all CTA buttons
+   - **Expandable sections**: Converted iOS and Android sections to use native HTML `<details>` and `<summary>` elements
+   - **Custom styling for expandable sections**:
+     - Custom arrow indicator (▶) that rotates 90° when opened
+     - Hover effects matching site design
+     - Smooth transitions
+     - Styled to match brand colors (blue headings, green accent)
+   - **Improved button spacing**: Updated margins to use equal spacing (8px) for better visual balance
+
+**Technical Details:**
+- Used pure HTML `<details>` and `<summary>` elements - no JavaScript required
+- Custom CSS to hide default browser markers and create custom arrow indicator
+- Maintains accessibility and works across all modern browsers
+- Sections are collapsed by default, allowing users to expand only what they need
+
+**User Experience Improvements:**
+- Cleaner page layout with collapsible sections reducing visual clutter
+- Centered buttons provide better visual hierarchy
+- Native HTML solution ensures fast loading and broad compatibility
+- Clear visual feedback when sections are expanded/collapsed

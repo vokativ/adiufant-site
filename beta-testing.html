@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beta Testing | Adiufant</title>
+  <style>
+    body { 
+      font-family: system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; 
+      line-height:1.6; 
+      max-width:860px; 
+      margin:40px auto; 
+      padding:0 16px; 
+      color:#2A3F5F;
+      background: linear-gradient(to bottom, #F0F8FF 0%, #E6F3FF 100%);
+      min-height: 100vh;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    h1 { 
+      line-height:1.2; 
+      color:#2A56C6;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: #5A6F8F;
+      font-size: 18px;
+      margin-bottom: 24px;
+    }
+    h2 { 
+      line-height:1.2; 
+      color:#4A90E2;
+      border-bottom: 2px solid #D6EEF9;
+      padding-bottom: 8px;
+      margin-top: 32px;
+    }
+    h3 { 
+      line-height:1.2;
+      color:#4A90E2;
+      margin-top: 24px;
+    }
+    .platform-section {
+      background: white;
+      border: 2px solid #D6EEF9;
+      border-radius: 14px;
+      padding: 24px;
+      margin: 24px 0;
+      transition: all 0.2s ease;
+    }
+    .platform-section:hover {
+      border-color: #9BCC6B;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(74, 144, 226, 0.1);
+    }
+    .button-container {
+      text-align: center;
+      margin: 16px 0;
+    }
+    .cta-button {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 10px;
+      background: #9BCC6B;
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      margin: 8px;
+    }
+    .cta-button:hover {
+      background: #87B858;
+      text-decoration: none;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(155, 204, 107, 0.3);
+    }
+    .cta-button.secondary {
+      background: #4A90E2;
+    }
+    .cta-button.secondary:hover {
+      background: #2A56C6;
+      box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+    }
+    details {
+      margin: 24px 0;
+    }
+    summary {
+      cursor: pointer;
+      padding: 16px 24px;
+      background: white;
+      border: 2px solid #D6EEF9;
+      border-radius: 14px;
+      font-size: 20px;
+      font-weight: 600;
+      color: #4A90E2;
+      list-style: none;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    summary::before {
+      content: '▶';
+      display: inline-block;
+      margin-right: 12px;
+      transition: transform 0.2s ease;
+      color: #9BCC6B;
+    }
+    details[open] summary::before {
+      transform: rotate(90deg);
+    }
+    summary:hover {
+      border-color: #9BCC6B;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(74, 144, 226, 0.1);
+    }
+    details[open] summary {
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+      border-bottom: none;
+    }
+    a { 
+      color:#4A90E2; 
+      text-decoration:none; 
+    }
+    a:hover { 
+      color:#2A56C6;
+      text-decoration:underline; 
+    }
+    ul { 
+      margin-left:1.2em; 
+      margin-top: 12px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    strong {
+      color:#2A56C6;
+    }
+    .note {
+      background: #E8F5E9;
+      border: 2px solid #9BCC6B;
+      padding: 16px;
+      border-radius: 8px;
+      margin: 24px 0;
+      font-size: 14px;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 24px;
+      color: #5A6F8F;
+      font-size: 14px;
+    }
+    .back-link:hover {
+      color: #2A56C6;
+    }
+    code {
+      background: #F0F8FF;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Monaco', 'Menlo', monospace;
+      font-size: 0.9em;
+      color: #2A56C6;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" class="back-link">← Back to home</a>
+    <h1>Beta Testing</h1>
+    <p class="subtitle">Help us test Adiufant and get early access to new features</p>
+  </header>
+
+  <div class="note">
+    <strong>Thank you for your interest in beta testing Adiufant!</strong> Your feedback helps us build a better product. During beta testing, all features are free and we appreciate your patience as we work out bugs and improve the experience.
+  </div>
+
+  <details>
+    <summary>iOS Testing</summary>
+    <div class="platform-section">
+      <p>We're using Apple's secure app testing platform, <strong>TestFlight</strong>, which makes it easy to leave feedback if you want to.</p>
+      
+      <h3>Getting Started</h3>
+      <p>Here's a quick explanation on how to get the app using the link below:</p>
+      <div class="button-container">
+        <a href="https://youtube.com/shorts/WDhrkPIjRAA" target="_blank" class="cta-button secondary">Watch Tutorial Video</a>
+      </div>
+      
+      <h3>Install via TestFlight</h3>
+      <p>The link to get Adiufant via Apple TestFlight:</p>
+      <div class="button-container">
+        <a href="https://testflight.apple.com/join/PGDgZCHz" target="_blank" class="cta-button">Get Adiufant on TestFlight</a>
+      </div>
+      <p><strong>Note:</strong> You'll click the first time to get TestFlight (if you don't have it), and the second time (after TestFlight is installed) to install the app.</p>
+      
+      <h3>Providing Feedback</h3>
+      <p>Please let us know what you think! You can just take a screenshot and Apple TestFlight will ask you for a comment which will be sent directly to us.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Android Testing</summary>
+    <div class="platform-section">
+      <p>The app is available for confirmed test users on Google Play (this is a Google limitation for closed beta testing).</p>
+      
+      <h3>Step 1: Request Access</h3>
+      <p>To get access, please send us your Google Play email (usually your Gmail address) using the form below:</p>
+      <div class="button-container">
+        <a href="https://forms.gle/yoBVsU7GQFVf3Vnb6" target="_blank" class="cta-button">Request Android Beta Access</a>
+      </div>
+      
+      <h3>Step 2: Install from Google Play</h3>
+      <p>Once you're confirmed as a beta tester, you can install the app from:</p>
+      <div class="button-container">
+        <a href="https://play.google.com/store/apps/details?id=com.adiufant.app" target="_blank" class="cta-button secondary">View on Google Play</a>
+      </div>
+      <p><strong>Note:</strong> You'll only be able to see and install the app after we've confirmed your email address.</p>
+    </div>
+  </details>
+
+  <h2>What to Expect</h2>
+  <div class="platform-section">
+    <p>As a beta tester, you're helping us improve Adiufant. Here's what you should know:</p>
+    <ul>
+      <li>The app may contain bugs, errors, or incomplete features</li>
+      <li>Features may change, be removed, or work differently without notice</li>
+      <li>Service availability is not guaranteed during beta</li>
+      <li>All features are free during beta testing</li>
+      <li>Your feedback is invaluable to making Adiufant better for everyone</li>
+    </ul>
+    <p>For more details, please review our <a href="/legal/terms">Terms of Service</a>, which includes comprehensive information about the beta testing program.</p>
+  </div>
+
+  <h2>Need Help?</h2>
+  <div class="platform-section">
+    <p>If you have questions or run into issues:</p>
+    <ul>
+      <li><strong>Support:</strong> <a href="mailto:support@adiufant.com">support@adiufant.com</a></li>
+      <li><strong>Urgent issues:</strong> Email support with "BETA URGENT" in the subject line</li>
+      <li>We aim to respond to beta tester inquiries within 24-48 hours</li>
+    </ul>
+  </div>
+
+  <div style="text-align: center; margin-top: 48px; padding-top: 24px; border-top: 2px solid #D6EEF9;">
+    <a href="/" class="cta-button">Back to Home</a>
+  </div>
+
+</body>
+</html>

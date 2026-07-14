@@ -5,60 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy | Adiufant</title>
   <style>
-    body { 
-      font-family: system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; 
-      line-height:1.6; 
-      max-width:860px; 
-      margin:40px auto; 
-      padding:0 16px; 
-      color:#2A3F5F;
-      background: linear-gradient(to bottom, #F0F8FF 0%, #E6F3FF 100%);
-    }
-    h1 { 
-      line-height:1.2; 
-      color:#2A56C6;
-    }
-    h2 { 
-      line-height:1.2; 
-      color:#4A90E2;
-      border-bottom: 2px solid #D6EEF9;
-      padding-bottom: 8px;
-      margin-top: 32px;
-    }
-    h3 { 
-      line-height:1.2;
-      color:#4A90E2;
-    }
-    .meta { 
-      color:#5A6F8F; 
-      font-size:14px;
-      background: white;
-      padding: 16px;
-      border-radius: 8px;
-      border-left: 4px solid #9BCC6B;
-    }
-    .note { 
-      background:#E8F5E9; 
-      border:2px solid #9BCC6B; 
-      padding:16px; 
-      border-radius:8px; 
-      font-size:14px;
-      margin: 24px 0;
-    }
-    a { 
-      color:#4A90E2; 
-      text-decoration:none; 
-    }
-    a:hover { 
-      color:#2A56C6;
-      text-decoration:underline; 
-    }
-    ul { 
-      margin-left:1.2em; 
-    }
-    strong {
-      color:#2A56C6;
-    }
+    body { font-family: system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; line-height:1.6; max-width:860px; margin:40px auto; padding:0 16px; color:#2A3F5F; background:linear-gradient(to bottom,#F0F8FF 0%,#E6F3FF 100%); }
+    h1 { line-height:1.2; color:#2A56C6; }
+    h2 { line-height:1.2; color:#4A90E2; border-bottom:2px solid #D6EEF9; padding-bottom:8px; margin-top:32px; }
+    .meta { color:#5A6F8F; font-size:14px; background:white; padding:16px; border-radius:8px; border-left:4px solid #9BCC6B; }
+    .note { background:#E8F5E9; border:2px solid #9BCC6B; padding:16px; border-radius:8px; font-size:14px; margin:24px 0; }
+    a { color:#4A90E2; text-decoration:none; }
+    a:hover { color:#2A56C6; text-decoration:underline; }
+    ul { margin-left:1.2em; }
+    strong { color:#2A56C6; }
   </style>
 </head>
 <body>
@@ -67,58 +22,67 @@
     Brand: <strong>Adiufant</strong><br>
     Company: <strong>Vulcanus Holdings, Inc.</strong><br>
     Company address: <strong>1111B S Governors Ave STE 40915, Dover, DE 19904</strong><br>
-    Effective date: <strong>2025-10-29</strong>
+    Effective date: <strong>July 14, 2026</strong>
   </p>
 
-  <p class="note"><strong>Short version:</strong> We collect the minimum data needed to run Adiufant, keep it reliable, and help you when you ask for support. Purchases handled by app stores or Stripe. We do not store full card numbers. You can reach us at <a href="mailto:support@adiufant.com">support@adiufant.com</a> or <a href="mailto:privacy@adiufant.com">privacy@adiufant.com</a>.</p>
+  <p class="note"><strong>Short version:</strong> Adiufant uses the information needed to turn content you choose into events and preparation tasks, keep the service secure and reliable, and support you. We do not sell personal information, show targeted advertising, or track you across other companies' apps and websites.</p>
 
   <h2>Information we collect</h2>
   <ul>
-    <li><strong>Account data</strong>: name, email, password hash (if you create an account), optional profile info.</li>
-    <li><strong>Usage & device data</strong>: in-app actions, crash logs, device/OS/app version, approximate region (IP-based).</li>
-    <li><strong>Content you add</strong>: notes, reminders, photos, or other content you choose to save in Adiufant.</li>
-    <li><strong>Purchase data</strong>: subscription / credit purchase receipts and entitlement status (from Apple, Google, or Stripe). We do not get or store your full card number.</li>
-    <li><strong>Support messages</strong>: emails or requests you send us.</li>
-    <li><strong>Optional permissions</strong>: if you allow notifications, camera, etc., we use that only to provide those features.</li>
+    <li><strong>Account information:</strong> your Firebase user ID, email address, display name, profile image URL, and sign-in provider when you use Google or Apple authentication. Adiufant does not receive or store your Google or Apple password.</li>
+    <li><strong>Content you provide:</strong> event details, tasks, important-person names and tags, photos, camera captures, PDFs, voice recordings, calendar content you choose to scan, and related metadata.</li>
+    <li><strong>Product interaction:</strong> analysis identifiers, feature use, model and prompt version, token counts, processing results, timing, and acceptance or skip outcomes.</li>
+    <li><strong>Diagnostics:</strong> crash, performance, app version, operating-system, and device information collected through Firebase Crashlytics and platform services.</li>
+    <li><strong>Support communications:</strong> messages and attachments you choose to send us.</li>
   </ul>
+
+  <h2>Permissions and data stored on your device</h2>
+  <p>Adiufant requests access only when a feature needs it, such as the camera, microphone, photos, notifications, or calendar. Events, tasks, people, tags, settings, and media metadata are primarily stored in app-private storage protected by your device's operating system. You can deny optional permissions, although the related feature may not work. Calendar entries are added or read only when you ask Adiufant to use those features.</p>
+
+  <h2>AI processing and temporary uploads</h2>
+  <p>When you request AI analysis, Adiufant sends the selected content and the instructions needed to process it through our authenticated Firebase services to Google's Gemini API. Larger files may first be uploaded to a protected temporary Cloud Storage location and then transferred to Gemini. We attempt to delete the temporary Cloud Storage copy immediately after a successful transfer; a storage lifecycle rule deletes any remaining temporary upload after no more than 24 hours. Google's provider-controlled handling of the Gemini copy is governed by the applicable Google service terms and data-processing commitments.</p>
 
   <h2>How we use information</h2>
   <ul>
-    <li>Run and improve Adiufant.</li>
-    <li>Provide support and respond when you contact us.</li>
-    <li>Process subscriptions / credits / refunds.</li>
-    <li>Keep the service secure and detect abuse.</li>
-    <li>Comply with legal requirements.</li>
+    <li>Provide media analysis, event extraction, preparation tasks, calendar features, authentication, and account support.</li>
+    <li>Protect the service, enforce quotas, diagnose failures, and prevent abuse.</li>
+    <li>Measure reliability and improve extraction quality and product behavior.</li>
+    <li>Respond to support, privacy, safety, and legal requests.</li>
   </ul>
 
-  <h2>Sharing</h2>
-  <p>We share data with service providers (hosting, analytics, crash reporting, payment processors, email support tools) under contracts that require appropriate safeguards. We may disclose info if required by law, to protect people from harm, or in an acquisition or merger.</p>
-
-  <h2>International transfers</h2>
-  <p>Your data may be stored or processed in the United States or other countries where we and our providers operate. Where required, we use appropriate safeguards (like standard contractual clauses).</p>
+  <h2>Service providers and disclosures</h2>
+  <p>We use Google Firebase for authentication, Cloud Functions, Cloud Storage, Firestore, App Check, and Crashlytics; Google Gemini for AI processing; Google Cloud BigQuery for controlled analytics exports; and Apple and Google platform services for sign-in, distribution, permissions, and calendar integration. These providers process information for us under their own security, privacy, and retention terms. We may also disclose information when legally required, to protect users or the service, or as part of a corporate transaction subject to appropriate safeguards.</p>
 
   <h2>Retention</h2>
-  <p>We keep personal data only as long as necessary for the purposes above, then delete or anonymize it unless the law requires longer retention.</p>
+  <ul>
+    <li><strong>AI analysis and usage analytics:</strong> retained for no more than 90 days in Firestore and BigQuery, unless a shorter period applies or a legal obligation requires otherwise.</li>
+    <li><strong>Temporary Cloud Storage uploads:</strong> deleted immediately on a best-effort basis after Gemini transfer, with a 24-hour lifecycle fallback.</li>
+    <li><strong>Local app data:</strong> remains on the device until you remove it, delete your account, uninstall the app, or the operating system removes it.</li>
+    <li><strong>Account and operational records:</strong> kept while your account is active and only as long afterward as needed for deletion completion, security, fraud prevention, or legal obligations.</li>
+    <li><strong>Crash and service logs:</strong> retained under Google/Firebase and platform-controlled retention schedules, which may differ from our 90-day analytics limit.</li>
+  </ul>
 
-  <h2>Security</h2>
-  <p>We use industry-standard technical and organizational measures. No method is 100% secure, but we work to protect your data from unauthorized access.</p>
+  <h2>Account deletion and your choices</h2>
+  <p>You can start account deletion from <strong>Settings &gt; Delete Account</strong> in Adiufant. The app asks you to sign in again, queues deletion of associated cloud data, deletes your Firebase account, and clears local app data after account deletion succeeds. For Apple accounts, Adiufant also requests revocation of the Apple authorization token. We complete queued cloud cleanup within seven days. See the <a href="/legal/account-deletion">Account Deletion page</a> for details.</p>
+  <p>Depending on where you live, you may also have rights to access, correct, export, restrict, object to, or delete personal information, and to appeal a decision. Contact <a href="mailto:privacy@adiufant.com">privacy@adiufant.com</a>. You may also manage permissions in your device settings.</p>
+
+  <h2>Advertising and tracking</h2>
+  <p>Adiufant does not contain advertising, sell personal information, or use personal information to track you across apps and websites owned by other companies.</p>
+
+  <h2>International transfers and security</h2>
+  <p>Information may be processed in the United States and other locations where we and our providers operate. Where required, we use appropriate transfer safeguards. We use technical and organizational safeguards designed to protect information, but no system can guarantee absolute security.</p>
 
   <h2>Children</h2>
-  <p>Adiufant is designed for adults managing family life. We do not knowingly collect personal data from children under 13 (or the age required by local law). If you believe a child gave us personal data without proper consent, email <a href="mailto:privacy@adiufant.com">privacy@adiufant.com</a>.</p>
-
-  <h2>Your rights</h2>
-  <p>Depending on where you live, you may have rights to access, correct, delete, or export your data, or to object to certain uses. Email <a href="mailto:privacy@adiufant.com">privacy@adiufant.com</a> and we'll help.</p>
+  <p>Adiufant is intended for parents and other adults and is not directed to children. Adults may enter family information when organizing events. We do not knowingly permit a child under 13, or the higher minimum age required locally, to create an account. Contact us if you believe a child has provided personal information without appropriate authorization.</p>
 
   <h2>Contact</h2>
   <p>
-    General support: <a href="mailto:support@adiufant.com">support@adiufant.com</a><br>
-    Privacy/data: <a href="mailto:privacy@adiufant.com">privacy@adiufant.com</a><br>
-    Legal: <a href="mailto:legal@vulcanusholdings.com">legal@vulcanusholdings.com</a><br>
-    Phone:PENDING
+    Privacy: <a href="mailto:privacy@adiufant.com">privacy@adiufant.com</a><br>
+    Support: <a href="mailto:support@adiufant.com">support@adiufant.com</a><br>
+    Legal: <a href="mailto:legal@adiufant.com">legal@adiufant.com</a>
   </p>
 
   <h2>Changes</h2>
-  <p>We may update this Privacy Policy. If we make material changes, we'll notify you in the app or by email. If you keep using Adiufant after the changes take effect, you're telling us you accept the updated policy.</p>
-
+  <p>We may update this policy as the service or law changes. We will revise the effective date and provide additional notice in the app or by email when a material change requires it.</p>
 </body>
 </html>

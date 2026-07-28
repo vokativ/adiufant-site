@@ -4,42 +4,324 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Account Deletion | Adiufant</title>
+  <meta name="description" content="Instructions and details for deleting your Adiufant account and associated family data.">
+  <link rel="canonical" href="https://adiufant.com/legal/account-deletion.html">
+
+  <!-- OpenGraph -->
+  <meta property="og:title" content="Account Deletion | Adiufant">
+  <meta property="og:description" content="Instructions and details for deleting your Adiufant account and associated family data.">
+  <meta property="og:url" content="https://adiufant.com/legal/account-deletion.html">
+  <meta property="og:image" content="https://adiufant.com/assets/hero-phone-mockup.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Adiufant">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Account Deletion | Adiufant">
+  <meta name="twitter:description" content="Instructions and details for deleting your Adiufant account and associated family data.">
+  <meta name="twitter:image" content="https://adiufant.com/assets/hero-phone-mockup.png">
   <style>
-    body { font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; line-height:1.6; max-width:860px; margin:40px auto; padding:0 16px; color:#2A3F5F; background:linear-gradient(to bottom,#F0F8FF 0%,#E6F3FF 100%); }
-    h1 { line-height:1.2; color:#2A56C6; }
-    h2 { line-height:1.2; color:#4A90E2; border-bottom:2px solid #D6EEF9; padding-bottom:8px; margin-top:32px; }
-    .meta { color:#5A6F8F; font-size:14px; background:white; padding:16px; border-radius:8px; border-left:4px solid #9BCC6B; }
-    .note { background:#E8F5E9; border:2px solid #9BCC6B; padding:16px; border-radius:8px; margin:24px 0; }
-    a { color:#4A90E2; text-decoration:none; }
-    a:hover { color:#2A56C6; text-decoration:underline; }
-    strong { color:#2A56C6; }
+    :root {
+      --primary-blue: #4A90E2;
+      --dark-blue: #2A56C6;
+      --accent-green: #9BCC6B;
+      --accent-hover: #87B858;
+      --text-dark: #2A3F5F;
+      --text-muted: #5A6F8F;
+      --border-color: #D6EEF9;
+      --bg-gradient: linear-gradient(180deg, #F4F8FC 0%, #EBF4FC 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      color: var(--text-dark);
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Sticky Navigation */
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--dark-blue);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-dot {
+      color: var(--accent-green);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: var(--text-dark);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 15px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--dark-blue);
+    }
+
+    .nav-cta {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 8px;
+      background: var(--accent-green);
+      color: #1A2B4C !important;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(155, 204, 107, 0.3);
+    }
+
+    /* Main Container */
+    main.page-container {
+      max-width: 860px;
+      width: 100%;
+      margin: 40px auto;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    /* Typography & Headers */
+    h1 {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--dark-blue);
+      margin-top: 0;
+      margin-bottom: 16px;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--dark-blue);
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 8px;
+      margin-top: 36px;
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+
+    a {
+      color: var(--dark-blue);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--dark-blue);
+      text-decoration: underline;
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+
+    strong {
+      color: var(--dark-blue);
+    }
+
+    .meta {
+      color: var(--text-muted);
+      font-size: 14px;
+      background: white;
+      padding: 18px 20px;
+      border-radius: 12px;
+      border-left: 4px solid var(--accent-green);
+      box-shadow: 0 2px 8px rgba(74, 144, 226, 0.06);
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+
+    .note {
+      background: #E8F5E9;
+      border: 2px solid var(--accent-green);
+      padding: 18px 20px;
+      border-radius: 12px;
+      font-size: 15px;
+      margin: 24px 0;
+    }
+
+    /* Footer */
+    footer { 
+      border-top: 1px solid var(--border-color); 
+      padding: 40px 20px; 
+      color: var(--text-muted); 
+      font-size: 14px; 
+      text-align: center;
+      background: #ffffff;
+      margin-top: auto;
+    }
+
+    .footer-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--dark-blue);
+      text-decoration: underline;
+    }
+
+    .footer-divider {
+      color: var(--border-color);
+      font-size: 12px;
+    }
+
+    .footer-company {
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    .footer-copy {
+      margin: 4px 0 0 0;
+      font-size: 13px;
+      color: #475569;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        gap: 16px;
+      }
+      .nav-links li:not(:last-child) {
+        display: none;
+      }
+      main.page-container {
+        margin: 24px auto;
+        padding: 0 16px;
+      }
+      h1 {
+        font-size: 28px;
+      }
+    }
   </style>
 </head>
 <body>
-  <h1>Delete your Adiufant account</h1>
-  <p class="meta">
-    Brand: <strong>Adiufant</strong><br>
-    Developer: <strong>Vulcanus Holdings, Inc.</strong><br>
-    Updated: <strong>July 14, 2026</strong>
-  </p>
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="logo">Adiufant<span class="logo-dot">.</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="../index.html#features">Features</a></li>
+          <li><a href="../index.html#how-it-works">How It Works</a></li>
+          <li><a href="../index.html#privacy">Privacy</a></li>
+          <li><a href="../beta-testing.html">Beta Testers</a></li>
+          <li><a href="../index.html#download" class="nav-cta">Get App</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-  <p class="note"><strong>Fastest method:</strong> open Adiufant, go to <strong>Settings &gt; Delete Account</strong>, review the warning, and confirm with your Apple or Google account.</p>
+  <main class="page-container">
+    <h1>Delete your Adiufant account</h1>
+    <p class="meta">
+      Brand: <strong>Adiufant</strong><br>
+      Developer: <strong>Vulcanus Holdings, Inc.</strong><br>
+      Updated: <strong>July 14, 2026</strong>
+    </p>
 
-  <h2>What happens</h2>
-  <p>After you reauthenticate, Adiufant records an authenticated deletion request, revokes the Apple authorization token when applicable, deletes your Firebase Authentication account, and then clears local Adiufant data from the device. We complete deletion of associated cloud records within seven days.</p>
+    <p class="note"><strong>Fastest method:</strong> open Adiufant, go to <strong>Settings &gt; Delete Account</strong>, review the warning, and confirm with your Apple or Google account.</p>
 
-  <h2>Data deleted</h2>
-  <p>The deletion process covers your Firebase account and profile, server-side AI analysis and usage records linked to your user ID, synchronization records, temporary files in Cloud Storage, analytics exports in BigQuery, remaining proxy records, and local events, tasks, people, tags, settings, and media metadata in Adiufant.</p>
+    <h2>What happens</h2>
+    <p>After you reauthenticate, Adiufant records an authenticated deletion request, revokes the Apple authorization token when applicable, deletes your Firebase Authentication account, and then clears local Adiufant data from the device. We complete deletion of associated cloud records within seven days.</p>
 
-  <h2>Data that may remain temporarily</h2>
-  <p>Crash reports and infrastructure logs controlled by Firebase, Google, Apple, or other platform providers may remain under those providers' security and retention schedules. We may also retain a minimal deletion or security record when needed to prove completion, prevent fraud, resolve a dispute, or comply with law. We do not retain deleted content for advertising.</p>
+    <h2>Data deleted</h2>
+    <p>The deletion process covers your Firebase account and profile, server-side AI analysis and usage records linked to your user ID, synchronization records, temporary files in Cloud Storage, analytics exports in BigQuery, remaining proxy records, and local events, tasks, people, tags, settings, and media metadata in Adiufant.</p>
 
-  <h2>If you cannot access the app</h2>
-  <p>Email <a href="mailto:privacy@adiufant.com?subject=Adiufant%20account%20deletion">privacy@adiufant.com</a> from the email address associated with your Adiufant account. Include “Adiufant account deletion” in the subject. We will verify account ownership before acting. This support route is available when the in-app flow cannot be used; it does not replace the in-app deletion option.</p>
+    <h2>Data that may remain temporarily</h2>
+    <p>Crash reports and infrastructure logs controlled by Firebase, Google, Apple, or other platform providers may remain under those providers' security and retention schedules. We may also retain a minimal deletion or security record when needed to prove completion, prevent fraud, resolve a dispute, or comply with law. We do not retain deleted content for advertising.</p>
 
-  <h2>Problems or questions</h2>
-  <p>If deletion does not finish, contact <a href="mailto:support@adiufant.com">support@adiufant.com</a>. For privacy questions, contact <a href="mailto:privacy@adiufant.com">privacy@adiufant.com</a>. Include the approximate request date, but do not send passwords, authorization codes, identity tokens, or private family content by email.</p>
+    <h2>If you cannot access the app</h2>
+    <p>Email <a href="mailto:privacy@adiufant.com?subject=Adiufant%20account%20deletion">privacy@adiufant.com</a> from the email address associated with your Adiufant account. Include “Adiufant account deletion” in the subject. We will verify account ownership before acting. This support route is available when the in-app flow cannot be used; it does not replace the in-app deletion option.</p>
 
-  <p><a href="/legal/privacy">Privacy Policy</a> · <a href="/legal/terms">Terms of Service</a> · <a href="/">Adiufant home</a></p>
+    <h2>Problems or questions</h2>
+    <p>If deletion does not finish, contact <a href="mailto:support@adiufant.com">support@adiufant.com</a>. For privacy questions, contact <a href="mailto:privacy@adiufant.com">privacy@adiufant.com</a>. Include the approximate request date, but do not send passwords, authorization codes, identity tokens, or private family content by email.</p>
+
+    <p style="margin-top: 32px;"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · <a href="../index.html">Adiufant home</a></p>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <span class="footer-divider">•</span>
+        <a href="terms.html">Terms of Service</a>
+        <span class="footer-divider">•</span>
+        <a href="account-deletion.html">Account Deletion</a>
+        <span class="footer-divider">•</span>
+        <a href="../beta-testing.html">Beta Testers</a>
+      </div>
+      <p class="footer-company">Adiufant is a product by Vulcanus Holdings, Inc.</p>
+      <p class="footer-copy">&copy; 2026 Vulcanus Holdings, Inc. All rights reserved.</p>
+    </div>
+  </footer>
 </body>
 </html>

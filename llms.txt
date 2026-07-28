@@ -1,0 +1,31 @@
+# Adiufant — Family Organizer
+
+> Adiufant helps busy parents turn school notices, group chat screenshots, activity PDFs, and voice notes into reviewed calendar events and preparation tasks.
+
+## Core Value Proposition
+Family life arrives in every format: school emails, WhatsApp parent groups, paper flyers, and voice reminders. The mental load isn't just remembering the event date—it's remembering who the event is for, what everyone needs (costumes, snacks, permission forms, cleats), and what has to happen before then. Adiufant turns those scattered details into family plans you review before saving to your calendar.
+
+## Key Features
+- **Multi-Format Capture**: Snap photos of paper notices, choose images/screenshots, import PDFs, record voice notes, or share directly from WhatsApp.
+- **Preparation Tasks**: Automatically extracts or suggests preparation tasks alongside events (e.g. "Pack cleats", "Return consent slip by Thursday").
+- **Important People Tags**: Tag children, partners, or caregivers so it's clear whose event it is.
+- **Whole Term & Schedule Import**: Import multi-event school schedules or PDFs at once instead of typing dates individually.
+- **Calendar Prep Scanner**: Scan upcoming events on existing phone calendars to suggest preparation reminders before it's too late.
+- **Original Source Context**: Keep the original notice photo or PDF attached to the event for context.
+- **You Stay in Control**: Every detected event and task is presented for review before saving. Nothing is added blindly.
+
+## Target Audience
+Busy parents, single parents, sports/activity coordinators, tech-savvy parents drowning in school notices and WhatsApp group chat chaos.
+
+## Security & Privacy Baseline
+- No cross-app tracking.
+- No advertising SDKs or data selling.
+- Pure local storage options with signed-in sync features.
+- Full user control and account deletion.
+
+## Canonical Links
+- [Main Landing Page](https://adiufant.com/): Official product homepage and overview.
+- [Beta Testing Instructions](https://adiufant.com/beta-testing.html): TestFlight iOS and Google Play Android beta access.
+- [Privacy Policy](https://adiufant.com/legal/privacy.html): Official data handling and privacy policy.
+- [Terms of Service](https://adiufant.com/legal/terms.html): Operating terms of service.
+- [Account Deletion](https://adiufant.com/legal/account-deletion.html): Self-serve account deletion instructions.

@@ -3,126 +3,1056 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Adiufant — Stay on top of family life</title>
-  <meta name="description" content="Adiufant helps busy parents capture events, tasks, and reminders so nothing slips.">
+  <title>Adiufant — Family plans, less scramble.</title>
+  <meta name="description" content="Turn school notices, group chat screenshots, PDFs, and voice notes into reviewed calendar events and prep tasks.">
+  <link rel="canonical" href="https://adiufant.com/">
+
+  <!-- OpenGraph -->
+  <meta property="og:title" content="Adiufant — Family plans, less scramble.">
+  <meta property="og:description" content="Turn school notices, group chat screenshots, PDFs, and voice notes into reviewed calendar events and prep tasks.">
+  <meta property="og:url" content="https://adiufant.com/">
+  <meta property="og:image" content="https://adiufant.com/assets/hero-phone-mockup.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Adiufant">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Adiufant — Family plans, less scramble.">
+  <meta name="twitter:description" content="Turn school notices, group chat screenshots, PDFs, and voice notes into reviewed calendar events and prep tasks.">
+  <meta name="twitter:image" content="https://adiufant.com/assets/hero-phone-mockup.png">
+
+  <!-- Structured Data / JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MobileApplication",
+        "@id": "https://adiufant.com/#app",
+        "name": "Adiufant: Family Organizer",
+        "operatingSystem": "iOS, Android",
+        "applicationCategory": "ProductivityApplication",
+        "description": "Turn school notices, group chat screenshots, PDFs, and voice notes into reviewed calendar events and prep tasks.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        "author": {
+          "@type": "Organization",
+          "@id": "https://adiufant.com/#organization"
+        },
+        "featureList": [
+          "School notice OCR",
+          "Prep task suggestions",
+          "Important People tags",
+          "Term schedule PDF import",
+          "Calendar prep scanner"
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://adiufant.com/#organization",
+        "name": "Vulcanus Holdings, Inc.",
+        "url": "https://adiufant.com/",
+        "logo": "https://adiufant.com/assets/hero-phone-mockup.png",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "support@adiufant.com",
+          "contactType": "customer support"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://adiufant.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does Adiufant turn school notices into calendar events?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Snap a photo of a school excursion flyer, permission slip, or screenshot. Adiufant extracts event details via OCR and automatically builds your prep checklist with deadline reminders."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are Adiufant preparation tasks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Preparation tasks are actionable checklist items automatically created from event details or scanned existing calendar events to ensure you're prepared before deadlines arrive."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Adiufant protect family privacy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Adiufant is built with data protection and family privacy at its core. Your data is encrypted in transit and at rest, never sold, and you maintain complete control over your family's information."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <style>
-    body { 
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; 
-      line-height:1.6; 
-      margin:0; 
-      color:#2A3F5F; 
-      background: linear-gradient(to bottom, #F0F8FF 0%, #E6F3FF 100%);
+    :root {
+      --primary-blue: #4A90E2;
+      --dark-blue: #2A56C6;
+      --accent-green: #9BCC6B;
+      --accent-hover: #87B858;
+      --text-dark: #2A3F5F;
+      --text-muted: #5A6F8F;
+      --border-color: #D6EEF9;
+      --bg-gradient: linear-gradient(180deg, #F4F8FC 0%, #EBF4FC 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      color: var(--text-dark);
+      background: var(--bg-gradient);
       min-height: 100vh;
     }
-    header { 
-      padding:48px 20px; 
-      text-align:center; 
-      background: linear-gradient(135deg, #4A90E2 0%, #2A56C6 100%); 
-      color:#fff; 
+
+    /* Sticky Navigation */
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
     }
-    header h1 { margin:0 0 8px; font-size:40px; line-height:1.1; }
-    header p { margin:0 0 24px; font-size:18px; max-width:520px; margin-left:auto; margin-right:auto; opacity: 0.95; }
-    .cta { 
-      display:inline-block; 
-      padding:12px 24px; 
-      border-radius:10px; 
-      background:#9BCC6B; 
-      color:#fff; 
-      font-weight:600; 
-      text-decoration:none;
-      transition: all 0.2s ease;
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
-    .cta:hover {
-      background:#87B858;
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--dark-blue);
       text-decoration: none;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(155, 204, 107, 0.3);
+      letter-spacing: -0.5px;
     }
-    main { max-width:880px; margin:32px auto; padding:0 20px; }
-    .cards { 
-      display:grid; 
-      grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); 
-      gap:16px; 
-      margin:24px 0; 
+
+    .logo-dot {
+      color: var(--accent-green);
     }
-    .card { 
-      background: white;
-      border:2px solid #D6EEF9; 
-      border-radius:14px; 
-      padding:20px;
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: var(--text-dark);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 15px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--dark-blue);
+      text-decoration: none;
+    }
+
+    .nav-cta {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 8px;
+      background: var(--accent-green);
+      color: #1A2B4C !important;
+      font-weight: 700;
+      text-decoration: none;
       transition: all 0.2s ease;
     }
-    .card:hover {
-      border-color: #9BCC6B;
+
+    .nav-cta:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(155, 204, 107, 0.3);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: rgba(74, 144, 226, 0.1);
+      color: var(--dark-blue);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      border: 1px solid rgba(74, 144, 226, 0.2);
+    }
+
+    .hero-left h1 {
+      font-size: 48px;
+      line-height: 1.15;
+      color: var(--dark-blue);
+      margin: 0 0 16px 0;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .hero-subhead {
+      font-size: 19px;
+      line-height: 1.5;
+      color: var(--text-dark);
+      margin: 0 0 32px 0;
+      opacity: 0.9;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .store-badge {
+      display: inline-block;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .store-badge:hover {
       transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(74, 144, 226, 0.1);
+      filter: brightness(1.05);
     }
-    .card h3 {
-      color: #2A56C6;
-      margin-top: 0;
+
+    .store-badge img {
+      height: 48px;
+      width: auto;
+      display: block;
     }
-    h2 { 
-      margin-top:32px; 
-      font-size:20px;
-      color: #2A56C6;
+
+    /* Hero Phone Mockup */
+    .hero-mockup-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
+
+    .phone-frame {
+      position: relative;
+      max-width: 320px;
+      width: 100%;
+      border-radius: 36px;
+      box-shadow: 0 20px 40px rgba(42, 86, 198, 0.15), 0 2px 10px rgba(0, 0, 0, 0.05);
+      border: 8px solid #1E293B;
+      background: #1E293B;
+      overflow: hidden;
+    }
+
+    .phone-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 28px;
+    }
+
+    main { max-width:1140px; margin:32px auto; padding:0 20px; }
+    
+    .section-header {
+      margin-bottom: 36px;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--dark-blue);
+      margin: 0 0 12px 0;
+      letter-spacing: -0.5px;
+    }
+
+    .section-subtitle {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    /* Mental Load Callout Section */
+    .mental-load {
+      max-width: 1140px;
+      margin: 48px auto;
+      padding: 0;
+      text-align: center;
+    }
+
+    .mental-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .mental-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: left;
+      box-shadow: 0 4px 14px rgba(42, 86, 198, 0.05);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .mental-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary-blue);
+      box-shadow: 0 8px 24px rgba(74, 144, 226, 0.12);
+    }
+
+    .mental-icon {
+      font-size: 32px;
+      margin-bottom: 16px;
+      display: inline-block;
+      line-height: 1;
+    }
+
+    .mental-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--dark-blue);
+      margin: 0 0 10px 0;
+    }
+
+    .mental-card p {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Feature Showcase Section */
+    .features {
+      max-width: 1140px;
+      margin: 64px auto;
+      padding: 0;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+
+    .feature-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 20px rgba(42, 86, 198, 0.06);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-green);
+      box-shadow: 0 10px 28px rgba(42, 86, 198, 0.12);
+    }
+
+    .feature-card-image {
+      width: 100%;
+      height: 280px;
+      background: #F4F8FC;
+      border-bottom: 1px solid var(--border-color);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feature-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .feature-card-placeholder {
+      width: 100%;
+      min-height: 220px;
+      padding: 24px;
+      background: linear-gradient(135deg, #EBF4FC 0%, #D6EEF9 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .placeholder-badge {
+      background: #ffffff;
+      color: var(--dark-blue);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 20px;
+      box-shadow: 0 2px 8px rgba(42, 86, 198, 0.1);
+      border: 1px solid var(--border-color);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .placeholder-visual {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      width: 90%;
+      box-shadow: 0 4px 12px rgba(42, 86, 198, 0.08);
+      border: 1px solid rgba(74, 144, 226, 0.2);
+      text-align: left;
+    }
+
+    .placeholder-visual-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--dark-blue);
+      margin-bottom: 8px;
+    }
+
+    .placeholder-visual-sub {
+      font-size: 13px;
+      color: #166534;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      margin-left: 24px;
+    }
+
+    .feature-card-content {
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .feature-card-content h3 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--dark-blue);
+      margin: 0 0 10px 0;
+    }
+
+    .feature-card-content p {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    a { color: var(--dark-blue); text-decoration: none; }
+    a:hover { color: #1E40AF; text-decoration: underline; }
+
+    /* How It Works Section */
+    .how-it-works {
+      max-width: 1140px;
+      margin: 64px auto;
+      padding: 0;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .step-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(42, 86, 198, 0.05);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    .step-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary-blue);
+      box-shadow: 0 8px 24px rgba(74, 144, 226, 0.12);
+    }
+
+    .step-number {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--dark-blue);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    }
+
+    .step-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--dark-blue);
+      margin: 0 0 10px 0;
+    }
+
+    .step-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Privacy & Trust Section */
+    .privacy-trust {
+      max-width: 1140px;
+      margin: 64px auto;
+      padding: 44px 32px;
+      background: linear-gradient(135deg, #ffffff 0%, #F4F8FC 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      box-shadow: 0 6px 20px rgba(42, 86, 198, 0.05);
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .trust-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: left;
+      box-shadow: 0 2px 8px rgba(42, 86, 198, 0.04);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .trust-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-green);
+    }
+
+    .trust-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+      line-height: 1;
+    }
+
+    .trust-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--dark-blue);
+      margin: 0 0 8px 0;
+    }
+
+    .trust-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Download CTA Section */
+    .download-cta {
+      max-width: 1140px;
+      margin: 64px auto;
+      padding: 56px 24px;
+      background: linear-gradient(135deg, var(--dark-blue) 0%, #1A3E99 100%);
+      border-radius: 24px;
+      color: #ffffff;
+      text-align: center;
+      box-shadow: 0 12px 36px rgba(42, 86, 198, 0.2);
+    }
+
+    .download-container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .download-cta h2 {
+      font-size: 36px;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0 0 16px 0;
+      letter-spacing: -0.5px;
+    }
+
+    .download-cta p {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0 0 32px 0;
+      line-height: 1.5;
+    }
+
+    .download-ctas {
+      justify-content: center;
+    }
+
+    /* Support & Contact Section */
+    .support-contact {
+      max-width: 1140px;
+      margin: 48px auto 64px;
+      padding: 36px 24px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(42, 86, 198, 0.04);
+    }
+
+    .support-container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .support-contact h2 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--dark-blue);
+      margin: 0 0 8px 0;
+      letter-spacing: -0.5px;
+    }
+
+    .support-contact p {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin: 0 0 20px 0;
+    }
+
+    .support-emails {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .support-item {
+      font-size: 15px;
+      color: var(--text-dark);
+      background: var(--bg-gradient);
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .support-label {
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 6px;
+    }
+
+    /* Footer */
     footer { 
-      border-top:2px solid #D6EEF9; 
-      padding:24px 20px; 
-      color:#5A6F8F; 
-      font-size:14px; 
-      text-align:center;
-      background: white;
+      border-top: 1px solid var(--border-color); 
+      padding: 40px 20px; 
+      color: var(--text-muted); 
+      font-size: 14px; 
+      text-align: center;
+      background: #ffffff;
     }
-    a { color:#4A90E2; text-decoration:none; }
-    a:hover { color:#2A56C6; text-decoration:underline; }
-    .legal-links { margin:24px 0; font-size:14px; text-align:center; }
+
+    .footer-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+    .footer-copy {
+      font-size: 13px;
+      color: #475569;
+      margin-top: 12px;
+    }
+
+    .footer-links a:hover {
+      color: var(--dark-blue);
+      text-decoration: underline;
+    }
+
+    .footer-divider {
+      color: var(--border-color);
+      font-size: 12px;
+    }
+
+    .footer-company {
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 13px;
+      opacity: 0.8;
+    }
+
+    /* Responsive */
+    @media (max-width: 868px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 32px 20px 48px;
+        text-align: center;
+      }
+
+      .badge-pill {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-left h1 {
+        font-size: 36px;
+      }
+
+      .hero-subhead {
+        font-size: 17px;
+      }
+
+      .hero-ctas {
+        justify-content: center;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .nav-links li:not(:last-child) {
+        display: none;
+      }
+
+      .mental-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .trust-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .privacy-trust {
+        padding: 32px 20px;
+      }
+
+      .download-cta {
+        padding: 40px 20px;
+      }
+
+      .download-cta h2 {
+        font-size: 28px;
+      }
+
+      .download-cta p {
+        font-size: 16px;
+      }
+
+      .support-emails {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .section-title {
+        font-size: 26px;
+      }
+
+      .section-subtitle {
+        font-size: 16px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Adiufant</h1>
-    <p>One place to remember school events, appointments, snacks for tomorrow, birthdays, and that thing your partner asked you to do at 7:13pm.</p>
-    <a class="cta" href="https://play.google.com/store/apps/details?id=com.adiufant.app">Get Adiufant</a>
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">Adiufant<span class="logo-dot">.</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="beta-testing.html">Beta Testers</a></li>
+          <li><a href="#download" class="nav-cta">Get App</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <div style="text-align: center; margin: 32px 0; padding: 24px; background: white; border: 2px solid #9BCC6B; border-radius: 14px; box-shadow: 0 4px 12px rgba(155, 204, 107, 0.2);">
-      <h2 style="margin-top: 0; color: #2A56C6; font-size: 24px;">Adiufant for Android and iPhone</h2>
-      <p style="font-size: 16px; margin: 12px 0 20px; color: #2A3F5F;">Turn school notices, photos, PDFs, and voice notes into reviewed events and preparation tasks.</p>
-      <a class="cta" href="https://play.google.com/store/apps/details?id=com.adiufant.app" style="font-size: 16px; padding: 14px 28px;">View on Google Play →</a>
-    </div>
-    <section class="cards">
-      <div class="card">
-        <h3>Capture fast</h3>
-        <p>Add reminders and notes in seconds — even when you’re half-asleep and holding a toddler.</p>
+    <section class="hero" id="hero">
+      <div class="hero-left">
+        <div class="badge-pill">Adiufant for Android &amp; iPhone</div>
+        <h1>Family plans, less scramble.</h1>
+        <p class="hero-subhead">One place to capture school notices, group chat screenshots, activity schedules, and voice notes — automatically turned into calendar events and prep tasks.</p>
+        <div class="hero-ctas">
+          <a href="https://play.google.com/store/apps/details?id=com.adiufant.app" class="store-badge" target="_blank" rel="noopener" aria-label="Get it on Google Play">
+            <img src="assets/store-google-play.svg" alt="Get it on Google Play">
+          </a>
+          <a href="beta-testing.html" class="store-badge" aria-label="Download for iOS on TestFlight">
+            <img src="assets/store-app-store.svg" alt="Download for iOS / TestFlight">
+          </a>
+        </div>
       </div>
-      <div class="card">
-        <h3>Stay on track</h3>
-        <p>Get gentle nudges before “oh no we forgot” moments. Zero drama, just on-time.</p>
+      <div class="hero-right hero-mockup-wrapper">
+        <div class="phone-frame">
+          <img src="assets/hero-phone-mockup.png" alt="Adiufant App Interface Mockup">
+        </div>
       </div>
-      <div class="card">
-        <h3>Private by default</h3>
-        <p>We collect the minimum data needed to run the app and support you. Read our <a href="/legal/privacy">Privacy Policy</a>.</p>
+    </section>
+    <section class="mental-load" id="problem">
+      <div class="section-header">
+        <h2 class="section-title">The Parent Mental Load is Real</h2>
+        <p class="section-subtitle">School emails, group chats, term dates, and lost permission slips — managing family logistics is a full-time job.</p>
+      </div>
+      <div class="mental-grid">
+        <div class="mental-card">
+          <div class="mental-icon">💬</div>
+          <h3>Scattered Communication</h3>
+          <p>Important dates trapped across school emails, WhatsApp parent groups, printed flyers, and verbal reminders.</p>
+        </div>
+        <div class="mental-card">
+          <div class="mental-icon">🧠</div>
+          <h3>The Hidden Prep Work</h3>
+          <p>It's not just remembering the event date — it's packing gear, buying costumes, preparing lunches, and signing forms beforehand.</p>
+        </div>
+        <div class="mental-card">
+          <div class="mental-icon">👥</div>
+          <h3>Whose Turn Is It?</h3>
+          <p>Tracking multiple kids' schedules without clear delegation leads to confusion, missed deadlines, and morning scrambles.</p>
+        </div>
       </div>
     </section>
 
-    <h2>Support & contact</h2>
-    <p>
-      Email us any time at <a href="mailto:support@adiufant.com">support@adiufant.com</a>.<br>
-      Privacy questions: <a href="mailto:privacy@adiufant.com">privacy@adiufant.com</a>
-    </p>
+    <section class="features" id="features">
+      <div class="section-header">
+        <h2 class="section-title">From Chaos to Reviewed Family Plans</h2>
+        <p class="section-subtitle">Turn notices, screenshots, PDFs, and voice notes into reviewed calendar events with ready-to-go prep tasks.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-card-image">
+            <img src="assets/card-school-notice.png" alt="Notice to Event and Prep Tasks transformation mockup">
+          </div>
+          <div class="feature-card-content">
+            <h3>From Notice to Event + Prep Tasks</h3>
+            <p>Snap a photo of a school excursion flyer or permission slip. Adiufant extracts event details and automatically builds your prep checklist with deadline reminders.</p>
+          </div>
+        </div>
 
-    <div class="legal-links">
-      <a href="/legal/privacy">Privacy Policy</a> ·
-      <a href="/legal/terms">Terms of Service</a> ·
-      <a href="/legal/account-deletion">Account Deletion</a>
-    </div>
+        <div class="feature-card">
+          <div class="feature-card-image">
+            <img src="assets/card-term-schedule.png" alt="Whole term and schedule import mockup">
+          </div>
+          <div class="feature-card-content">
+            <h3>Whole Term &amp; Schedule Import</h3>
+            <p>Upload multi-page school term calendars or PDF activity schedules. Adiufant parses all dates into a reviewable checklist ready to export to your calendar in one tap.</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card-image">
+            <img src="assets/card-important-people.png" alt="Tag important people and family members mockup">
+          </div>
+          <div class="feature-card-content">
+            <h3>Tag Important People</h3>
+            <p>Assign events and prep duties to specific family members. Color-coded tags keep track of which child needs to be where so everyone stays in sync.</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card-image">
+            <div class="feature-card-placeholder">
+              <div class="placeholder-badge">
+                <span>🗓️</span> Smart Calendar Scan
+              </div>
+              <div class="placeholder-visual">
+                <div class="placeholder-visual-item">
+                  <span>📅</span> Soccer Tournament — Sat 9:00 AM
+                </div>
+                <div class="placeholder-visual-sub">
+                  <span>✓</span> Suggested prep: Pack uniform &amp; water (Fri 6:00 PM)
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="feature-card-content">
+            <h3>Prep Calendar Events You Already Have</h3>
+            <p>Scan your existing Google or Apple Calendar events. Adiufant detects upcoming commitments and automatically suggests prep tasks before it's too late.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-it-works" id="how-it-works">
+      <div class="section-header">
+        <h2 class="section-title">How Adiufant Works</h2>
+        <p class="section-subtitle">Four simple steps to turn scattered school notices, emails, and voice notes into clear, reviewed family plans.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3>1. Capture or Share</h3>
+          <p>Snap a photo of school flyers, forward emails, screenshot group chats, or record a quick voice note.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3>2. Review &amp; Inspect</h3>
+          <p>Adiufant automatically extracts dates, locations, and details so you can inspect everything before saving.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3>3. Customize &amp; Tag</h3>
+          <p>Assign prep tasks to family members, color-code by child, and add custom notes or reminders.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <h3>4. Save to Calendar</h3>
+          <p>Export events directly to Google or Apple Calendar with attached prep checklists to keep everyone on track.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="privacy-trust" id="privacy">
+      <div class="section-header">
+        <h2 class="section-title">You Stay in Control</h2>
+        <p class="section-subtitle">We design Adiufant around data protection, transparency, and family privacy.</p>
+      </div>
+      <div class="trust-grid">
+        <div class="trust-card">
+          <div class="trust-icon">🛡️</div>
+          <h3>Review Before Saving</h3>
+          <p>Nothing lands on your main calendar automatically. You inspect, edit, and approve every event and prep task before it's saved.</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon">🔒</div>
+          <h3>Privacy-First</h3>
+          <p>Your family data is encrypted in transit and at rest. We never sell your personal information, display ads, or track you across apps.</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon">📷</div>
+          <h3>Original Source Media</h3>
+          <p>Keep your original notices, flyers, and screenshots attached to calendar events for quick verification whenever you need them.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="download-cta" id="download">
+      <div class="download-container">
+        <h2>Ready for Less Scramble?</h2>
+        <p>Join parents turning scattered school notices and group chat chaos into calm, reviewed family plans.</p>
+        <div class="hero-ctas download-ctas">
+          <a href="https://play.google.com/store/apps/details?id=com.adiufant.app" class="store-badge" target="_blank" rel="noopener" aria-label="Get it on Google Play">
+            <img src="assets/store-google-play.svg" alt="Get it on Google Play">
+          </a>
+          <a href="beta-testing.html" class="store-badge" aria-label="Download for iOS on TestFlight">
+            <img src="assets/store-app-store.svg" alt="Download for iOS / TestFlight">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="support-contact">
+      <div class="support-container">
+        <h2>Support &amp; Contact</h2>
+        <p>Have questions or feedback? We're here to help your family schedules run smoothly.</p>
+        <div class="support-emails">
+          <div class="support-item">
+            <span class="support-label">Support:</span>
+            <a href="mailto:support@adiufant.com">support@adiufant.com</a>
+          </div>
+          <div class="support-item">
+            <span class="support-label">Privacy:</span>
+            <a href="mailto:privacy@adiufant.com">privacy@adiufant.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <p>Adiufant is a product by Vulcanus Holdings, Inc.</p>
-    <p>&copy; 2026 Vulcanus Holdings, Inc. All rights reserved.</p>
+    <div class="footer-container">
+      <div class="footer-links">
+        <a href="legal/privacy.html">Privacy Policy</a>
+        <span class="footer-divider">•</span>
+        <a href="legal/terms.html">Terms of Service</a>
+        <span class="footer-divider">•</span>
+        <a href="legal/account-deletion.html">Account Deletion</a>
+        <span class="footer-divider">•</span>
+        <a href="beta-testing.html">Beta Testers</a>
+      </div>
+      <p class="footer-company">Adiufant is a product by Vulcanus Holdings, Inc.</p>
+      <p class="footer-copy">&copy; 2026 Vulcanus Holdings, Inc. All rights reserved.</p>
+    </div>
   </footer>
 </body>
 </html>

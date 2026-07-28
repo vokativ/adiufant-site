@@ -4,85 +4,360 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy | Adiufant</title>
+  <meta name="description" content="Privacy Policy for Adiufant — how we handle your data with security, transparency, and family privacy.">
   <style>
-    body { font-family: system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; line-height:1.6; max-width:860px; margin:40px auto; padding:0 16px; color:#2A3F5F; background:linear-gradient(to bottom,#F0F8FF 0%,#E6F3FF 100%); }
-    h1 { line-height:1.2; color:#2A56C6; }
-    h2 { line-height:1.2; color:#4A90E2; border-bottom:2px solid #D6EEF9; padding-bottom:8px; margin-top:32px; }
-    .meta { color:#5A6F8F; font-size:14px; background:white; padding:16px; border-radius:8px; border-left:4px solid #9BCC6B; }
-    .note { background:#E8F5E9; border:2px solid #9BCC6B; padding:16px; border-radius:8px; font-size:14px; margin:24px 0; }
-    a { color:#4A90E2; text-decoration:none; }
-    a:hover { color:#2A56C6; text-decoration:underline; }
-    ul { margin-left:1.2em; }
-    strong { color:#2A56C6; }
+    :root {
+      --primary-blue: #4A90E2;
+      --dark-blue: #2A56C6;
+      --accent-green: #9BCC6B;
+      --accent-hover: #87B858;
+      --text-dark: #2A3F5F;
+      --text-muted: #5A6F8F;
+      --border-color: #D6EEF9;
+      --bg-gradient: linear-gradient(180deg, #F4F8FC 0%, #EBF4FC 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      color: var(--text-dark);
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Sticky Navigation */
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--dark-blue);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-dot {
+      color: var(--accent-green);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: var(--text-dark);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 15px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--dark-blue);
+    }
+
+    .nav-cta {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 8px;
+      background: var(--accent-green);
+      color: #fff !important;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(155, 204, 107, 0.3);
+    }
+
+    /* Main Container */
+    main.page-container {
+      max-width: 860px;
+      width: 100%;
+      margin: 40px auto;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    /* Typography & Headers */
+    h1 {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--dark-blue);
+      margin-top: 0;
+      margin-bottom: 16px;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--dark-blue);
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 8px;
+      margin-top: 36px;
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+
+    a {
+      color: var(--primary-blue);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--dark-blue);
+      text-decoration: underline;
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+
+    ul {
+      margin-top: 0;
+      margin-bottom: 20px;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    strong {
+      color: var(--dark-blue);
+    }
+
+    .meta {
+      color: var(--text-muted);
+      font-size: 14px;
+      background: white;
+      padding: 18px 20px;
+      border-radius: 12px;
+      border-left: 4px solid var(--accent-green);
+      box-shadow: 0 2px 8px rgba(74, 144, 226, 0.06);
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+
+    .note {
+      background: #E8F5E9;
+      border: 2px solid var(--accent-green);
+      padding: 18px 20px;
+      border-radius: 12px;
+      font-size: 15px;
+      margin: 24px 0;
+    }
+
+    /* Footer */
+    footer { 
+      border-top: 1px solid var(--border-color); 
+      padding: 40px 20px; 
+      color: var(--text-muted); 
+      font-size: 14px; 
+      text-align: center;
+      background: #ffffff;
+      margin-top: auto;
+    }
+
+    .footer-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--dark-blue);
+      text-decoration: underline;
+    }
+
+    .footer-divider {
+      color: var(--border-color);
+      font-size: 12px;
+    }
+
+    .footer-company {
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 13px;
+      opacity: 0.8;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        gap: 16px;
+      }
+      .nav-links li:not(:last-child) {
+        display: none;
+      }
+      main.page-container {
+        margin: 24px auto;
+        padding: 0 16px;
+      }
+      h1 {
+        font-size: 28px;
+      }
+    }
   </style>
 </head>
 <body>
-  <h1>Privacy Policy</h1>
-  <p class="meta">
-    Brand: <strong>Adiufant</strong><br>
-    Company: <strong>Vulcanus Holdings, Inc.</strong><br>
-    Company address: <strong>1111B S Governors Ave STE 40915, Dover, DE 19904</strong><br>
-    Effective date: <strong>July 14, 2026</strong>
-  </p>
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="logo">Adiufant<span class="logo-dot">.</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="../index.html#features">Features</a></li>
+          <li><a href="../index.html#how-it-works">How It Works</a></li>
+          <li><a href="../index.html#privacy">Privacy</a></li>
+          <li><a href="../beta-testing.html">Beta Testers</a></li>
+          <li><a href="../index.html#download" class="nav-cta">Get App</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-  <p class="note"><strong>Short version:</strong> Adiufant uses the information needed to turn content you choose into events and preparation tasks, keep the service secure and reliable, and support you. We do not sell personal information, show targeted advertising, or track you across other companies' apps and websites.</p>
+  <main class="page-container">
+    <h1>Privacy Policy</h1>
+    <p class="meta">
+      Brand: <strong>Adiufant</strong><br>
+      Company: <strong>Vulcanus Holdings, Inc.</strong><br>
+      Company address: <strong>1111B S Governors Ave STE 40915, Dover, DE 19904</strong><br>
+      Effective date: <strong>July 14, 2026</strong>
+    </p>
 
-  <h2>Information we collect</h2>
-  <ul>
-    <li><strong>Account information:</strong> your Firebase user ID, email address, display name, profile image URL, and sign-in provider when you use Google or Apple authentication. Adiufant does not receive or store your Google or Apple password.</li>
-    <li><strong>Content you provide:</strong> event details, tasks, important-person names and tags, photos, camera captures, PDFs, voice recordings, calendar content you choose to scan, and related metadata.</li>
-    <li><strong>Product interaction:</strong> analysis identifiers, feature use, model and prompt version, token counts, processing results, timing, and acceptance or skip outcomes.</li>
-    <li><strong>Diagnostics:</strong> crash, performance, app version, operating-system, and device information collected through Firebase Crashlytics and platform services.</li>
-    <li><strong>Support communications:</strong> messages and attachments you choose to send us.</li>
-  </ul>
+    <p class="note"><strong>Short version:</strong> Adiufant uses the information needed to turn content you choose into events and preparation tasks, keep the service secure and reliable, and support you. We do not sell personal information, show targeted advertising, or track you across other companies' apps and websites.</p>
 
-  <h2>Permissions and data stored on your device</h2>
-  <p>Adiufant requests access only when a feature needs it, such as the camera, microphone, photos, notifications, or calendar. Events, tasks, people, tags, settings, and media metadata are primarily stored in app-private storage protected by your device's operating system. You can deny optional permissions, although the related feature may not work. Calendar entries are added or read only when you ask Adiufant to use those features.</p>
+    <h2>Information we collect</h2>
+    <ul>
+      <li><strong>Account information:</strong> your Firebase user ID, email address, display name, profile image URL, and sign-in provider when you use Google or Apple authentication. Adiufant does not receive or store your Google or Apple password.</li>
+      <li><strong>Content you provide:</strong> event details, tasks, important-person names and tags, photos, camera captures, PDFs, voice recordings, calendar content you choose to scan, and related metadata.</li>
+      <li><strong>Product interaction:</strong> analysis identifiers, feature use, model and prompt version, token counts, processing results, timing, and acceptance or skip outcomes.</li>
+      <li><strong>Diagnostics:</strong> crash, performance, app version, operating-system, and device information collected through Firebase Crashlytics and platform services.</li>
+      <li><strong>Support communications:</strong> messages and attachments you choose to send us.</li>
+    </ul>
 
-  <h2>AI processing and temporary uploads</h2>
-  <p>When you request AI analysis, Adiufant sends the selected content and the instructions needed to process it through our authenticated Firebase services to Google's Gemini API. Larger files may first be uploaded to a protected temporary Cloud Storage location and then transferred to Gemini. We attempt to delete the temporary Cloud Storage copy immediately after a successful transfer; a storage lifecycle rule deletes any remaining temporary upload after no more than 24 hours. Google's provider-controlled handling of the Gemini copy is governed by the applicable Google service terms and data-processing commitments.</p>
+    <h2>Permissions and data stored on your device</h2>
+    <p>Adiufant requests access only when a feature needs it, such as the camera, microphone, photos, notifications, or calendar. Events, tasks, people, tags, settings, and media metadata are primarily stored in app-private storage protected by your device's operating system. You can deny optional permissions, although the related feature may not work. Calendar entries are added or read only when you ask Adiufant to use those features.</p>
 
-  <h2>How we use information</h2>
-  <ul>
-    <li>Provide media analysis, event extraction, preparation tasks, calendar features, authentication, and account support.</li>
-    <li>Protect the service, enforce quotas, diagnose failures, and prevent abuse.</li>
-    <li>Measure reliability and improve extraction quality and product behavior.</li>
-    <li>Respond to support, privacy, safety, and legal requests.</li>
-  </ul>
+    <h2>AI processing and temporary uploads</h2>
+    <p>When you request AI analysis, Adiufant sends the selected content and the instructions needed to process it through our authenticated Firebase services to Google's Gemini API. Larger files may first be uploaded to a protected temporary Cloud Storage location and then transferred to Gemini. We attempt to delete the temporary Cloud Storage copy immediately after a successful transfer; a storage lifecycle rule deletes any remaining temporary upload after no more than 24 hours. Google's provider-controlled handling of the Gemini copy is governed by the applicable Google service terms and data-processing commitments.</p>
 
-  <h2>Service providers and disclosures</h2>
-  <p>We use Google Firebase for authentication, Cloud Functions, Cloud Storage, Firestore, App Check, and Crashlytics; Google Gemini for AI processing; Google Cloud BigQuery for controlled analytics exports; and Apple and Google platform services for sign-in, distribution, permissions, and calendar integration. These providers process information for us under their own security, privacy, and retention terms. We may also disclose information when legally required, to protect users or the service, or as part of a corporate transaction subject to appropriate safeguards.</p>
+    <h2>How we use information</h2>
+    <ul>
+      <li>Provide media analysis, event extraction, preparation tasks, calendar features, authentication, and account support.</li>
+      <li>Protect the service, enforce quotas, diagnose failures, and prevent abuse.</li>
+      <li>Measure reliability and improve extraction quality and product behavior.</li>
+      <li>Respond to support, privacy, safety, and legal requests.</li>
+    </ul>
 
-  <h2>Retention</h2>
-  <ul>
-    <li><strong>AI analysis and usage analytics:</strong> retained for no more than 90 days in Firestore and BigQuery, unless a shorter period applies or a legal obligation requires otherwise.</li>
-    <li><strong>Temporary Cloud Storage uploads:</strong> deleted immediately on a best-effort basis after Gemini transfer, with a 24-hour lifecycle fallback.</li>
-    <li><strong>Local app data:</strong> remains on the device until you remove it, delete your account, uninstall the app, or the operating system removes it.</li>
-    <li><strong>Account and operational records:</strong> kept while your account is active and only as long afterward as needed for deletion completion, security, fraud prevention, or legal obligations.</li>
-    <li><strong>Crash and service logs:</strong> retained under Google/Firebase and platform-controlled retention schedules, which may differ from our 90-day analytics limit.</li>
-  </ul>
+    <h2>Service providers and disclosures</h2>
+    <p>We use Google Firebase for authentication, Cloud Functions, Cloud Storage, Firestore, App Check, and Crashlytics; Google Gemini for AI processing; Google Cloud BigQuery for controlled analytics exports; and Apple and Google platform services for sign-in, distribution, permissions, and calendar integration. These providers process information for us under their own security, privacy, and retention terms. We may also disclose information when legally required, to protect users or the service, or as part of a corporate transaction subject to appropriate safeguards.</p>
 
-  <h2>Account deletion and your choices</h2>
-  <p>You can start account deletion from <strong>Settings &gt; Delete Account</strong> in Adiufant. The app asks you to sign in again, queues deletion of associated cloud data, deletes your Firebase account, and clears local app data after account deletion succeeds. For Apple accounts, Adiufant also requests revocation of the Apple authorization token. We complete queued cloud cleanup within seven days. See the <a href="/legal/account-deletion">Account Deletion page</a> for details.</p>
-  <p>Depending on where you live, you may also have rights to access, correct, export, restrict, object to, or delete personal information, and to appeal a decision. Contact <a href="mailto:privacy@adiufant.com">privacy@adiufant.com</a>. You may also manage permissions in your device settings.</p>
+    <h2>Retention</h2>
+    <ul>
+      <li><strong>AI analysis and usage analytics:</strong> retained for no more than 90 days in Firestore and BigQuery, unless a shorter period applies or a legal obligation requires otherwise.</li>
+      <li><strong>Temporary Cloud Storage uploads:</strong> deleted immediately on a best-effort basis after Gemini transfer, with a 24-hour lifecycle fallback.</li>
+      <li><strong>Local app data:</strong> remains on the device until you remove it, delete your account, uninstall the app, or the operating system removes it.</li>
+      <li><strong>Account and operational records:</strong> kept while your account is active and only as long afterward as needed for deletion completion, security, fraud prevention, or legal obligations.</li>
+      <li><strong>Crash and service logs:</strong> retained under Google/Firebase and platform-controlled retention schedules, which may differ from our 90-day analytics limit.</li>
+    </ul>
 
-  <h2>Advertising and tracking</h2>
-  <p>Adiufant does not contain advertising, sell personal information, or use personal information to track you across apps and websites owned by other companies.</p>
+    <h2>Account deletion and your choices</h2>
+    <p>You can start account deletion from <strong>Settings &gt; Delete Account</strong> in Adiufant. The app asks you to sign in again, queues deletion of associated cloud data, deletes your Firebase account, and clears local app data after account deletion succeeds. For Apple accounts, Adiufant also requests revocation of the Apple authorization token. We complete queued cloud cleanup within seven days. See the <a href="account-deletion.html">Account Deletion page</a> for details.</p>
+    <p>Depending on where you live, you may also have rights to access, correct, export, restrict, object to, or delete personal information, and to appeal a decision. Contact <a href="mailto:privacy@adiufant.com">privacy@adiufant.com</a>. You may also manage permissions in your device settings.</p>
 
-  <h2>International transfers and security</h2>
-  <p>Information may be processed in the United States and other locations where we and our providers operate. Where required, we use appropriate transfer safeguards. We use technical and organizational safeguards designed to protect information, but no system can guarantee absolute security.</p>
+    <h2>Advertising and tracking</h2>
+    <p>Adiufant does not contain advertising, sell personal information, or use personal information to track you across apps and websites owned by other companies.</p>
 
-  <h2>Children</h2>
-  <p>Adiufant is intended for parents and other adults and is not directed to children. Adults may enter family information when organizing events. We do not knowingly permit a child under 13, or the higher minimum age required locally, to create an account. Contact us if you believe a child has provided personal information without appropriate authorization.</p>
+    <h2>International transfers and security</h2>
+    <p>Information may be processed in the United States and other locations where we and our providers operate. Where required, we use appropriate transfer safeguards. We use technical and organizational safeguards designed to protect information, but no system can guarantee absolute security.</p>
 
-  <h2>Contact</h2>
-  <p>
-    Privacy: <a href="mailto:privacy@adiufant.com">privacy@adiufant.com</a><br>
-    Support: <a href="mailto:support@adiufant.com">support@adiufant.com</a><br>
-    Legal: <a href="mailto:legal@adiufant.com">legal@adiufant.com</a>
-  </p>
+    <h2>Children</h2>
+    <p>Adiufant is intended for parents and other adults and is not directed to children. Adults may enter family information when organizing events. We do not knowingly permit a child under 13, or the higher minimum age required locally, to create an account. Contact us if you believe a child has provided personal information without appropriate authorization.</p>
 
-  <h2>Changes</h2>
-  <p>We may update this policy as the service or law changes. We will revise the effective date and provide additional notice in the app or by email when a material change requires it.</p>
+    <h2>Contact</h2>
+    <p>
+      Privacy: <a href="mailto:privacy@adiufant.com">privacy@adiufant.com</a><br>
+      Support: <a href="mailto:support@adiufant.com">support@adiufant.com</a><br>
+      Legal: <a href="mailto:legal@adiufant.com">legal@adiufant.com</a>
+    </p>
+
+    <h2>Changes</h2>
+    <p>We may update this policy as the service or law changes. We will revise the effective date and provide additional notice in the app or by email when a material change requires it.</p>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <span class="footer-divider">•</span>
+        <a href="terms.html">Terms of Service</a>
+        <span class="footer-divider">•</span>
+        <a href="account-deletion.html">Account Deletion</a>
+        <span class="footer-divider">•</span>
+        <a href="../beta-testing.html">Beta Testers</a>
+      </div>
+      <p class="footer-company">Adiufant is a product by Vulcanus Holdings, Inc.</p>
+      <p class="footer-copy">&copy; 2026 Vulcanus Holdings, Inc. All rights reserved.</p>
+    </div>
+  </footer>
 </body>
 </html>

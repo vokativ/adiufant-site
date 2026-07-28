@@ -4,92 +4,359 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Terms of Service | Adiufant</title>
+  <meta name="description" content="Terms of Service for Adiufant family organizer application and marketing services.">
   <style>
-    body { font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; line-height:1.6; max-width:860px; margin:40px auto; padding:0 16px; color:#2A3F5F; background:linear-gradient(to bottom,#F0F8FF 0%,#E6F3FF 100%); }
-    h1 { line-height:1.2; color:#2A56C6; }
-    h2 { line-height:1.2; color:#4A90E2; border-bottom:2px solid #D6EEF9; padding-bottom:8px; margin-top:32px; }
-    .meta { color:#5A6F8F; font-size:14px; background:white; padding:16px; border-radius:8px; border-left:4px solid #9BCC6B; }
-    a { color:#4A90E2; text-decoration:none; }
-    a:hover { color:#2A56C6; text-decoration:underline; }
-    ul { margin-left:1.2em; }
-    strong { color:#2A56C6; }
+    :root {
+      --primary-blue: #4A90E2;
+      --dark-blue: #2A56C6;
+      --accent-green: #9BCC6B;
+      --accent-hover: #87B858;
+      --text-dark: #2A3F5F;
+      --text-muted: #5A6F8F;
+      --border-color: #D6EEF9;
+      --bg-gradient: linear-gradient(180deg, #F4F8FC 0%, #EBF4FC 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      color: var(--text-dark);
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Sticky Navigation */
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--dark-blue);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-dot {
+      color: var(--accent-green);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: var(--text-dark);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 15px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--dark-blue);
+    }
+
+    .nav-cta {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 8px;
+      background: var(--accent-green);
+      color: #fff !important;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(155, 204, 107, 0.3);
+    }
+
+    /* Main Container */
+    main.page-container {
+      max-width: 860px;
+      width: 100%;
+      margin: 40px auto;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    /* Typography & Headers */
+    h1 {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--dark-blue);
+      margin-top: 0;
+      margin-bottom: 16px;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--dark-blue);
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 8px;
+      margin-top: 36px;
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+
+    a {
+      color: var(--primary-blue);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--dark-blue);
+      text-decoration: underline;
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+
+    ul {
+      margin-top: 0;
+      margin-bottom: 20px;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    strong {
+      color: var(--dark-blue);
+    }
+
+    .meta {
+      color: var(--text-muted);
+      font-size: 14px;
+      background: white;
+      padding: 18px 20px;
+      border-radius: 12px;
+      border-left: 4px solid var(--accent-green);
+      box-shadow: 0 2px 8px rgba(74, 144, 226, 0.06);
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+
+    /* Footer */
+    footer { 
+      border-top: 1px solid var(--border-color); 
+      padding: 40px 20px; 
+      color: var(--text-muted); 
+      font-size: 14px; 
+      text-align: center;
+      background: #ffffff;
+      margin-top: auto;
+    }
+
+    .footer-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--dark-blue);
+      text-decoration: underline;
+    }
+
+    .footer-divider {
+      color: var(--border-color);
+      font-size: 12px;
+    }
+
+    .footer-company {
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 13px;
+      opacity: 0.8;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        gap: 16px;
+      }
+      .nav-links li:not(:last-child) {
+        display: none;
+      }
+      main.page-container {
+        margin: 24px auto;
+        padding: 0 16px;
+      }
+      h1 {
+        font-size: 28px;
+      }
+    }
   </style>
 </head>
 <body>
-  <h1>Terms of Service</h1>
-  <p class="meta">
-    Brand: <strong>Adiufant</strong><br>
-    Company: <strong>Vulcanus Holdings, Inc.</strong><br>
-    Company address: <strong>1111B S Governors Ave STE 40915, Dover, DE 19904</strong><br>
-    Effective date: <strong>July 14, 2026</strong>
-  </p>
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="logo">Adiufant<span class="logo-dot">.</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="../index.html#features">Features</a></li>
+          <li><a href="../index.html#how-it-works">How It Works</a></li>
+          <li><a href="../index.html#privacy">Privacy</a></li>
+          <li><a href="../beta-testing.html">Beta Testers</a></li>
+          <li><a href="../index.html#download" class="nav-cta">Get App</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-  <h2>1. Acceptance</h2>
-  <p>By downloading, accessing, or using Adiufant (the “Service”), you agree to these Terms and our <a href="/legal/privacy">Privacy Policy</a>. If you do not agree, do not use the Service.</p>
+  <main class="page-container">
+    <h1>Terms of Service</h1>
+    <p class="meta">
+      Brand: <strong>Adiufant</strong><br>
+      Company: <strong>Vulcanus Holdings, Inc.</strong><br>
+      Company address: <strong>1111B S Governors Ave STE 40915, Dover, DE 19904</strong><br>
+      Effective date: <strong>July 14, 2026</strong>
+    </p>
 
-  <h2>2. The Service</h2>
-  <p>Adiufant helps adults organize family schedules by extracting event details from content they choose to provide, suggesting preparation tasks, and helping create or review calendar entries. Some features use artificial intelligence and may require authentication and an internet connection.</p>
+    <h2>1. Acceptance</h2>
+    <p>By downloading, accessing, or using Adiufant (the “Service”), you agree to these Terms and our <a href="privacy.html">Privacy Policy</a>. If you do not agree, do not use the Service.</p>
 
-  <h2>3. Accounts and eligibility</h2>
-  <ul>
-    <li>You must be at least 18 years old and legally able to agree to these Terms.</li>
-    <li>You are responsible for access to your Google or Apple sign-in account and for activity performed through your Adiufant account.</li>
-    <li>You must provide accurate information and may not impersonate another person.</li>
-    <li>Adiufant is intended for parents and other adults and is not a child-directed service.</li>
-  </ul>
+    <h2>2. The Service</h2>
+    <p>Adiufant helps adults organize family schedules by extracting event details from content they choose to provide, suggesting preparation tasks, and helping create or review calendar entries. Some features use artificial intelligence and may require authentication and an internet connection.</p>
 
-  <h2>4. Your content and permissions</h2>
-  <p>You retain ownership of photos, documents, audio, event details, calendar content, and other material you provide (“Your Content”). You grant us a limited, worldwide, non-exclusive license to host, transmit, reproduce, and process Your Content only as needed to operate, secure, support, and improve the Service as described in the Privacy Policy.</p>
-  <p>You confirm that you have the rights and permissions needed to provide Your Content and that doing so will not violate another person's privacy, intellectual-property rights, or applicable law.</p>
+    <h2>3. Accounts and eligibility</h2>
+    <ul>
+      <li>You must be at least 18 years old and legally able to agree to these Terms.</li>
+      <li>You are responsible for access to your Google or Apple sign-in account and for activity performed through your Adiufant account.</li>
+      <li>You must provide accurate information and may not impersonate another person.</li>
+      <li>Adiufant is intended for parents and other adults and is not a child-directed service.</li>
+    </ul>
 
-  <h2>5. AI output and calendar responsibility</h2>
-  <p>AI-generated event details, dates, times, locations, and preparation tasks can be incomplete or wrong. You are responsible for reviewing suggestions before accepting them and for independently verifying important events, deadlines, travel details, medical instructions, and other consequential information. Adiufant is an organizational aid and is not professional, emergency, medical, legal, or financial advice.</p>
+    <h2>4. Your content and permissions</h2>
+    <p>You retain ownership of photos, documents, audio, event details, calendar content, and other material you provide (“Your Content”). You grant us a limited, worldwide, non-exclusive license to host, transmit, reproduce, and process Your Content only as needed to operate, secure, support, and improve the Service as described in the Privacy Policy.</p>
+    <p>You confirm that you have the rights and permissions needed to provide Your Content and that doing so will not violate another person's privacy, intellectual-property rights, or applicable law.</p>
 
-  <h2>6. Acceptable use</h2>
-  <p>You may not:</p>
-  <ul>
-    <li>Use the Service for illegal, harmful, deceptive, abusive, or infringing activity.</li>
-    <li>Upload content you do not have permission to use, including illegal or exploitative content involving minors.</li>
-    <li>Attempt to bypass authentication, App Check, quotas, security controls, or usage limits.</li>
-    <li>Probe, disrupt, overload, reverse engineer, or misuse the Service except where applicable law expressly permits it.</li>
-    <li>Use automated means to access the Service in a manner not expressly authorized by us.</li>
-  </ul>
+    <h2>5. AI output and calendar responsibility</h2>
+    <p>AI-generated event details, dates, times, locations, and preparation tasks can be incomplete or wrong. You are responsible for reviewing suggestions before accepting them and for independently verifying important events, deadlines, travel details, medical instructions, and other consequential information. Adiufant is an organizational aid and is not professional, emergency, medical, legal, or financial advice.</p>
 
-  <h2>7. Availability and changes</h2>
-  <p>We may update, add, remove, suspend, or discontinue features to maintain security, comply with law, improve the Service, or respond to operational needs. Mobile platforms, calendar providers, AI providers, and network conditions may affect availability. We do not guarantee uninterrupted or error-free operation.</p>
+    <h2>6. Acceptable use</h2>
+    <p>You may not:</p>
+    <ul>
+      <li>Use the Service for illegal, harmful, deceptive, abusive, or infringing activity.</li>
+      <li>Upload content you do not have permission to use, including illegal or exploitative content involving minors.</li>
+      <li>Attempt to bypass authentication, App Check, quotas, security controls, or usage limits.</li>
+      <li>Probe, disrupt, overload, reverse engineer, or misuse the Service except where applicable law expressly permits it.</li>
+      <li>Use automated means to access the Service in a manner not expressly authorized by us.</li>
+    </ul>
 
-  <h2>8. Third-party services</h2>
-  <p>The Service relies on third-party services including Apple, Google, Firebase, Gemini, Google Cloud, app stores, device permissions, and calendar providers. Their terms, privacy practices, service limits, and availability may apply independently. We are not responsible for third-party services outside our control.</p>
+    <h2>7. Availability and changes</h2>
+    <p>We may update, add, remove, suspend, or discontinue features to maintain security, comply with law, improve the Service, or respond to operational needs. Mobile platforms, calendar providers, AI providers, and network conditions may affect availability. We do not guarantee uninterrupted or error-free operation.</p>
 
-  <h2>9. Feedback</h2>
-  <p>If you voluntarily provide suggestions or feedback, you grant us permission to use it without restriction or compensation, provided we continue to handle personal information according to the Privacy Policy.</p>
+    <h2>8. Third-party services</h2>
+    <p>The Service relies on third-party services including Apple, Google, Firebase, Gemini, Google Cloud, app stores, device permissions, and calendar providers. Their terms, privacy practices, service limits, and availability may apply independently. We are not responsible for third-party services outside our control.</p>
 
-  <h2>10. Our intellectual property</h2>
-  <p>The Service, including its software, design, branding, and other materials excluding Your Content, is owned by Vulcanus Holdings, Inc. or its licensors and is protected by applicable law. These Terms give you a personal, limited, revocable, non-exclusive, non-transferable right to use the Service for its intended purpose.</p>
+    <h2>9. Feedback</h2>
+    <p>If you voluntarily provide suggestions or feedback, you grant us permission to use it without restriction or compensation, provided we continue to handle personal information according to the Privacy Policy.</p>
 
-  <h2>11. Account deletion and termination</h2>
-  <p>You may stop using the Service at any time and may initiate account deletion in the app's Settings. See our <a href="/legal/account-deletion">Account Deletion page</a>. We may suspend or terminate access if you violate these Terms, create risk or legal exposure, or misuse the Service. Provisions that by their nature should survive termination—including ownership, disclaimers, liability limits, and dispute terms—will survive.</p>
+    <h2>10. Our intellectual property</h2>
+    <p>The Service, including its software, design, branding, and other materials excluding Your Content, is owned by Vulcanus Holdings, Inc. or its licensors and is protected by applicable law. These Terms give you a personal, limited, revocable, non-exclusive, non-transferable right to use the Service for its intended purpose.</p>
 
-  <h2>12. Disclaimer</h2>
-  <p>To the maximum extent permitted by law, the Service is provided “as is” and “as available,” without warranties of merchantability, fitness for a particular purpose, non-infringement, accuracy, availability, or reliability. Nothing in these Terms excludes warranties or consumer rights that cannot lawfully be excluded.</p>
+    <h2>11. Account deletion and termination</h2>
+    <p>You may stop using the Service at any time and may initiate account deletion in the app's Settings. See our <a href="account-deletion.html">Account Deletion page</a>. We may suspend or terminate access if you violate these Terms, create risk or legal exposure, or misuse the Service. Provisions that by their nature should survive termination—including ownership, disclaimers, liability limits, and dispute terms—will survive.</p>
 
-  <h2>13. Limitation of liability</h2>
-  <p>To the maximum extent permitted by law, Vulcanus Holdings, Inc. and its affiliates will not be liable for indirect, incidental, special, consequential, exemplary, or punitive damages, or for lost data, profits, revenue, goodwill, or opportunities arising from the Service. Our aggregate liability for claims relating to the Service will not exceed the greater of US$100 or the amount you paid us for the Service during the 12 months before the event giving rise to the claim. Non-waivable consumer rights and liabilities remain unaffected.</p>
+    <h2>12. Disclaimer</h2>
+    <p>To the maximum extent permitted by law, the Service is provided “as is” and “as available,” without warranties of merchantability, fitness for a particular purpose, non-infringement, accuracy, availability, or reliability. Nothing in these Terms excludes warranties or consumer rights that cannot lawfully be excluded.</p>
 
-  <h2>14. Indemnity</h2>
-  <p>To the extent permitted by law, you agree to defend and indemnify Vulcanus Holdings, Inc. from third-party claims arising from Your Content, your unlawful misuse of the Service, or your material violation of these Terms.</p>
+    <h2>13. Limitation of liability</h2>
+    <p>To the maximum extent permitted by law, Vulcanus Holdings, Inc. and its affiliates will not be liable for indirect, incidental, special, consequential, exemplary, or punitive damages, or for lost data, profits, revenue, goodwill, or opportunities arising from the Service. Our aggregate liability for claims relating to the Service will not exceed the greater of US$100 or the amount you paid us for the Service during the 12 months before the event giving rise to the claim. Non-waivable consumer rights and liabilities remain unaffected.</p>
 
-  <h2>15. Governing law and disputes</h2>
-  <p>These Terms are governed by Delaware law without regard to conflict-of-law principles. State and federal courts located in Delaware have exclusive jurisdiction, except that consumers may retain any non-waivable right to bring a claim in their home jurisdiction.</p>
+    <h2>14. Indemnity</h2>
+    <p>To the extent permitted by law, you agree to defend and indemnify Vulcanus Holdings, Inc. from third-party claims arising from Your Content, your unlawful misuse of the Service, or your material violation of these Terms.</p>
 
-  <h2>16. Changes to these Terms</h2>
-  <p>We may update these Terms as the Service or law changes. We will revise the effective date and provide additional notice when required. Continuing to use the Service after revised Terms take effect constitutes acceptance where permitted by law.</p>
+    <h2>15. Governing law and disputes</h2>
+    <p>These Terms are governed by Delaware law without regard to conflict-of-law principles. State and federal courts located in Delaware have exclusive jurisdiction, except that consumers may retain any non-waivable right to bring a claim in their home jurisdiction.</p>
 
-  <h2>17. Contact</h2>
-  <p>
-    Support: <a href="mailto:support@adiufant.com">support@adiufant.com</a><br>
-    Privacy: <a href="mailto:privacy@adiufant.com">privacy@adiufant.com</a><br>
-    Legal: <a href="mailto:legal@adiufant.com">legal@adiufant.com</a>
-  </p>
+    <h2>16. Changes to these Terms</h2>
+    <p>We may update these Terms as the Service or law changes. We will revise the effective date and provide additional notice when required. Continuing to use the Service after revised Terms take effect constitutes acceptance where permitted by law.</p>
+
+    <h2>17. Contact</h2>
+    <p>
+      Support: <a href="mailto:support@adiufant.com">support@adiufant.com</a><br>
+      Privacy: <a href="mailto:privacy@adiufant.com">privacy@adiufant.com</a><br>
+      Legal: <a href="mailto:legal@adiufant.com">legal@adiufant.com</a>
+    </p>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <span class="footer-divider">•</span>
+        <a href="terms.html">Terms of Service</a>
+        <span class="footer-divider">•</span>
+        <a href="account-deletion.html">Account Deletion</a>
+        <span class="footer-divider">•</span>
+        <a href="../beta-testing.html">Beta Testers</a>
+      </div>
+      <p class="footer-company">Adiufant is a product by Vulcanus Holdings, Inc.</p>
+      <p class="footer-copy">&copy; 2026 Vulcanus Holdings, Inc. All rights reserved.</p>
+    </div>
+  </footer>
 </body>
 </html>

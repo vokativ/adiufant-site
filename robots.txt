@@ -1,24 +1,64 @@
-# Allow all search engine and AI crawlers
+# Adiufant — robots.txt
+# Machine-readable instructions for Search Engine Crawlers & AI/LLM Agents
+# Site Knowledge Base for AI: https://adiufant.com/llms.txt
+# Full AI Context: https://adiufant.com/llms-full.txt
+
+# Allow all search engines and web crawlers
 User-agent: *
 Allow: /
 
-# Dedicated AI / LLM Crawler directives
+# OpenAI Crawlers (ChatGPT & SearchGPT / OAI-SearchBot)
 User-agent: GPTBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
+User-agent: OAI-SearchBot
+Allow: /
+
+# Anthropic Crawlers (Claude & Claude Web Search)
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-Web
+Allow: /
+
+# Perplexity AI Crawler
 User-agent: PerplexityBot
+Allow: /
+
+# Google AI & Search Crawlers
+User-agent: Googlebot
 Allow: /
 
 User-agent: Google-Extended
 Allow: /
 
+# Apple Siri & Apple Intelligence Crawlers
+User-agent: Applebot
+Allow: /
+
 User-agent: Applebot-Extended
 Allow: /
 
+# Meta AI Crawler
+User-agent: Meta-ExternalAgent
+Allow: /
+
+# Amazon AI Assistant Crawler
+User-agent: Amazonbot
+Allow: /
+
+# Cohere & Diffbot Knowledge Crawlers
+User-agent: Cohere-ai
+Allow: /
+
+User-agent: Diffbot
+Allow: /
+
+# Host specification
+Host: adiufant.com
+
+# XML Sitemap
 Sitemap: https://adiufant.com/sitemap.xml

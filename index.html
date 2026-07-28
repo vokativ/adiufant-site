@@ -296,22 +296,22 @@
 
     .feature-card-image {
       width: 100%;
+      height: 280px;
       background: #F4F8FC;
       border-bottom: 1px solid var(--border-color);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 220px;
     }
 
     .feature-card-image img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: top center;
       display: block;
     }
-
     .feature-card-placeholder {
       width: 100%;
       min-height: 220px;
@@ -432,7 +432,7 @@
         gap: 16px;
       }
 
-      .nav-links a:not(.nav-cta) {
+      .nav-links li:not(:last-child) {
         display: none;
       }
 
@@ -472,28 +472,27 @@
     </div>
   </header>
 
-  <section class="hero" id="download">
-    <div class="hero-left">
-      <div class="badge-pill">Adiufant for Android &amp; iPhone</div>
-      <h1>Family plans, less scramble.</h1>
-      <p class="hero-subhead">One place to capture school notices, group chat screenshots, activity schedules, and voice notes — automatically turned into calendar events and prep tasks.</p>
-      <div class="hero-ctas">
-        <a href="https://play.google.com/store/apps/details?id=com.adiufant.app" class="store-badge" target="_blank" rel="noopener" aria-label="Get it on Google Play">
-          <img src="assets/store-google-play.svg" alt="Get it on Google Play">
-        </a>
-        <a href="beta-testing.html" class="store-badge" aria-label="Download for iOS on TestFlight">
-          <img src="assets/store-app-store.svg" alt="Download for iOS / TestFlight">
-        </a>
-      </div>
-    </div>
-    <div class="hero-right hero-mockup-wrapper">
-      <div class="phone-frame">
-        <img src="assets/hero-phone-mockup.png" alt="Adiufant App Interface Mockup">
-      </div>
-    </div>
-  </section>
-
   <main>
+    <section class="hero" id="hero">
+      <div class="hero-left">
+        <div class="badge-pill">Adiufant for Android &amp; iPhone</div>
+        <h1>Family plans, less scramble.</h1>
+        <p class="hero-subhead">One place to capture school notices, group chat screenshots, activity schedules, and voice notes — automatically turned into calendar events and prep tasks.</p>
+        <div class="hero-ctas">
+          <a href="https://play.google.com/store/apps/details?id=com.adiufant.app" class="store-badge" target="_blank" rel="noopener" aria-label="Get it on Google Play">
+            <img src="assets/store-google-play.svg" alt="Get it on Google Play">
+          </a>
+          <a href="beta-testing.html" class="store-badge" aria-label="Download for iOS on TestFlight">
+            <img src="assets/store-app-store.svg" alt="Download for iOS / TestFlight">
+          </a>
+        </div>
+      </div>
+      <div class="hero-right hero-mockup-wrapper">
+        <div class="phone-frame">
+          <img src="assets/hero-phone-mockup.png" alt="Adiufant App Interface Mockup">
+        </div>
+      </div>
+    </section>
     <section class="mental-load" id="problem">
       <div class="section-header">
         <h2 class="section-title">The Parent Mental Load is Real</h2>

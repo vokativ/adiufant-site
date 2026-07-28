@@ -3,42 +3,194 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Adiufant — Stay on top of family life</title>
-  <meta name="description" content="Adiufant helps busy parents capture events, tasks, and reminders so nothing slips.">
+  <title>Adiufant — Family plans, less scramble.</title>
+  <meta name="description" content="Turn school notices, group chat screenshots, PDFs, and voice notes into reviewed calendar events and prep tasks.">
   <style>
-    body { 
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; 
-      line-height:1.6; 
-      margin:0; 
-      color:#2A3F5F; 
-      background: linear-gradient(to bottom, #F0F8FF 0%, #E6F3FF 100%);
+    :root {
+      --primary-blue: #4A90E2;
+      --dark-blue: #2A56C6;
+      --accent-green: #9BCC6B;
+      --accent-hover: #87B858;
+      --text-dark: #2A3F5F;
+      --text-muted: #5A6F8F;
+      --border-color: #D6EEF9;
+      --bg-gradient: linear-gradient(180deg, #F4F8FC 0%, #EBF4FC 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      color: var(--text-dark);
+      background: var(--bg-gradient);
       min-height: 100vh;
     }
-    header { 
-      padding:48px 20px; 
-      text-align:center; 
-      background: linear-gradient(135deg, #4A90E2 0%, #2A56C6 100%); 
-      color:#fff; 
+
+    /* Sticky Navigation */
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
     }
-    header h1 { margin:0 0 8px; font-size:40px; line-height:1.1; }
-    header p { margin:0 0 24px; font-size:18px; max-width:520px; margin-left:auto; margin-right:auto; opacity: 0.95; }
-    .cta { 
-      display:inline-block; 
-      padding:12px 24px; 
-      border-radius:10px; 
-      background:#9BCC6B; 
-      color:#fff; 
-      font-weight:600; 
-      text-decoration:none;
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--dark-blue);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-dot {
+      color: var(--accent-green);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: var(--text-dark);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 15px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--dark-blue);
+      text-decoration: none;
+    }
+
+    .nav-cta {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 8px;
+      background: var(--accent-green);
+      color: #fff !important;
+      font-weight: 600;
+      text-decoration: none;
       transition: all 0.2s ease;
     }
-    .cta:hover {
-      background:#87B858;
-      text-decoration: none;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(155, 204, 107, 0.3);
+
+    .nav-cta:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(155, 204, 107, 0.3);
     }
-    main { max-width:880px; margin:32px auto; padding:0 20px; }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: rgba(74, 144, 226, 0.1);
+      color: var(--dark-blue);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      border: 1px solid rgba(74, 144, 226, 0.2);
+    }
+
+    .hero-left h1 {
+      font-size: 48px;
+      line-height: 1.15;
+      color: var(--dark-blue);
+      margin: 0 0 16px 0;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .hero-subhead {
+      font-size: 19px;
+      line-height: 1.5;
+      color: var(--text-dark);
+      margin: 0 0 32px 0;
+      opacity: 0.9;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .store-badge {
+      display: inline-block;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .store-badge:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .store-badge img {
+      height: 48px;
+      width: auto;
+      display: block;
+    }
+
+    /* Hero Phone Mockup */
+    .hero-mockup-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .phone-frame {
+      position: relative;
+      max-width: 320px;
+      width: 100%;
+      border-radius: 36px;
+      box-shadow: 0 20px 40px rgba(42, 86, 198, 0.15), 0 2px 10px rgba(0, 0, 0, 0.05);
+      border: 8px solid #1E293B;
+      background: #1E293B;
+      overflow: hidden;
+    }
+
+    .phone-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 28px;
+    }
+
+    main { max-width:1140px; margin:32px auto; padding:0 20px; }
     .cards { 
       display:grid; 
       grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); 
@@ -47,52 +199,112 @@
     }
     .card { 
       background: white;
-      border:2px solid #D6EEF9; 
+      border:2px solid var(--border-color); 
       border-radius:14px; 
       padding:20px;
       transition: all 0.2s ease;
     }
     .card:hover {
-      border-color: #9BCC6B;
+      border-color: var(--accent-green);
       transform: translateY(-2px);
       box-shadow: 0 4px 12px rgba(74, 144, 226, 0.1);
     }
     .card h3 {
-      color: #2A56C6;
+      color: var(--dark-blue);
       margin-top: 0;
     }
     h2 { 
       margin-top:32px; 
       font-size:20px;
-      color: #2A56C6;
+      color: var(--dark-blue);
     }
     footer { 
-      border-top:2px solid #D6EEF9; 
+      border-top:2px solid var(--border-color); 
       padding:24px 20px; 
-      color:#5A6F8F; 
+      color:var(--text-muted); 
       font-size:14px; 
       text-align:center;
       background: white;
     }
-    a { color:#4A90E2; text-decoration:none; }
-    a:hover { color:#2A56C6; text-decoration:underline; }
+    a { color:var(--primary-blue); text-decoration:none; }
+    a:hover { color:var(--dark-blue); text-decoration:underline; }
     .legal-links { margin:24px 0; font-size:14px; text-align:center; }
+
+    /* Responsive */
+    @media (max-width: 868px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 32px 20px 48px;
+        text-align: center;
+      }
+
+      .badge-pill {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-left h1 {
+        font-size: 36px;
+      }
+
+      .hero-subhead {
+        font-size: 17px;
+      }
+
+      .hero-ctas {
+        justify-content: center;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Adiufant</h1>
-    <p>One place to remember school events, appointments, snacks for tomorrow, birthdays, and that thing your partner asked you to do at 7:13pm.</p>
-    <a class="cta" href="https://play.google.com/store/apps/details?id=com.adiufant.app">Get Adiufant</a>
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">Adiufant<span class="logo-dot">.</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="beta-testing.html">Beta Testers</a></li>
+          <li><a href="#download" class="nav-cta">Get App</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <div style="text-align: center; margin: 32px 0; padding: 24px; background: white; border: 2px solid #9BCC6B; border-radius: 14px; box-shadow: 0 4px 12px rgba(155, 204, 107, 0.2);">
-      <h2 style="margin-top: 0; color: #2A56C6; font-size: 24px;">Adiufant for Android and iPhone</h2>
-      <p style="font-size: 16px; margin: 12px 0 20px; color: #2A3F5F;">Turn school notices, photos, PDFs, and voice notes into reviewed events and preparation tasks.</p>
-      <a class="cta" href="https://play.google.com/store/apps/details?id=com.adiufant.app" style="font-size: 16px; padding: 14px 28px;">View on Google Play →</a>
+  <section class="hero" id="download">
+    <div class="hero-left">
+      <div class="badge-pill">Adiufant for Android &amp; iPhone</div>
+      <h1>Family plans, less scramble.</h1>
+      <p class="hero-subhead">One place to capture school notices, group chat screenshots, activity schedules, and voice notes — automatically turned into calendar events and prep tasks.</p>
+      <div class="hero-ctas">
+        <a href="https://play.google.com/store/apps/details?id=com.adiufant.app" class="store-badge" target="_blank" rel="noopener" aria-label="Get it on Google Play">
+          <img src="assets/store-google-play.svg" alt="Get it on Google Play">
+        </a>
+        <a href="beta-testing.html" class="store-badge" aria-label="Download for iOS on TestFlight">
+          <img src="assets/store-app-store.svg" alt="Download for iOS / TestFlight">
+        </a>
+      </div>
     </div>
-    <section class="cards">
+    <div class="hero-right hero-mockup-wrapper">
+      <div class="phone-frame">
+        <img src="assets/hero-phone-mockup.png" alt="Adiufant App Interface Mockup">
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="cards" id="features">
       <div class="card">
         <h3>Capture fast</h3>
         <p>Add reminders and notes in seconds — even when you’re half-asleep and holding a toddler.</p>
@@ -107,13 +319,13 @@
       </div>
     </section>
 
-    <h2>Support & contact</h2>
+    <h2>Support &amp; contact</h2>
     <p>
       Email us any time at <a href="mailto:support@adiufant.com">support@adiufant.com</a>.<br>
       Privacy questions: <a href="mailto:privacy@adiufant.com">privacy@adiufant.com</a>
     </p>
 
-    <div class="legal-links">
+    <div class="legal-links" id="privacy">
       <a href="/legal/privacy">Privacy Policy</a> ·
       <a href="/legal/terms">Terms of Service</a> ·
       <a href="/legal/account-deletion">Account Deletion</a>

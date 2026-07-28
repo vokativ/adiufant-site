@@ -1,0 +1,24 @@
+# Allow all search engine and AI crawlers
+User-agent: *
+Allow: /
+
+# Dedicated AI / LLM Crawler directives
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://adiufant.com/sitemap.xml

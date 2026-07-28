@@ -417,8 +417,6 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-    }
-
     .step-card:hover {
       transform: translateY(-3px);
       border-color: var(--primary-blue);
@@ -429,15 +427,15 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background: var(--primary-blue);
+      background: var(--dark-blue);
       color: #ffffff;
       font-size: 18px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 18px;
-      box-shadow: 0 4px 10px rgba(74, 144, 226, 0.25);
+      margin-bottom: 16px;
+    }
     }
 
     .step-card h3 {
@@ -624,9 +622,10 @@
 
     .footer-links a {
       color: var(--text-muted);
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.2s ease;
+    .footer-copy {
+      font-size: 13px;
+      color: #475569;
+      margin-top: 12px;
     }
 
     .footer-links a:hover {

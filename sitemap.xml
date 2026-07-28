@@ -13,19 +13,19 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://adiufant.com/legal/privacy</loc>
+    <loc>https://adiufant.com/legal/privacy.html</loc>
     <lastmod>2026-07-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://adiufant.com/legal/terms</loc>
+    <loc>https://adiufant.com/legal/terms.html</loc>
     <lastmod>2026-07-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://adiufant.com/legal/account-deletion</loc>
+    <loc>https://adiufant.com/legal/account-deletion.html</loc>
     <lastmod>2026-07-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>

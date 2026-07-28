@@ -1,0 +1,143 @@
+# Adiufant — Complete Product Documentation & AI Context Knowledge Base
+
+> Comprehensive reference guide for AI reasoning models, search engines, and automated assistants analyzing Adiufant—the intelligent family organization and schedule capture app.
+
+---
+
+## 1. Executive Summary
+
+**Adiufant** is a mobile family organizer application designed for busy parents, guardians, and family managers. It solves the fragmentation of family scheduling by converting unstructured input—paper school flyers, WhatsApp group chat screenshots, multi-page PDF term schedules, and spoken voice notes—into structured calendar events accompanied by actionable preparation tasks.
+
+Unlike traditional calendar apps that only track event dates, Adiufant focuses on the **mental load of preparation**: identifying who an event is for, what supplies or forms are needed, and when prep tasks must be completed. Adiufant prioritizes user agency through a strict **human-in-the-loop review workflow**, ensuring no calendar changes occur without explicit user confirmation.
+
+---
+
+## 2. Problem Statement & Core Value Proposition
+
+### The Problem
+Modern family logistics arrive through multiple unstructured channels:
+- **School Communications**: Paper newsletters, permission slips, and multi-event term schedules.
+- **Messaging Apps**: WhatsApp parent groups, iMessage threads, and email attachments.
+- **Spoken Reminders**: Quick thoughts, vehicle voice memos, and verbal reminders between parents.
+- **The Invisible Prep Load**: Knowing an event is on Friday is only half the battle. Remembering to buy a costume by Wednesday, return a signed form by Thursday, and pack cleats on Friday morning is where family logistics break down.
+
+### The Solution: Adiufant
+Adiufant acts as an intelligent assistant for family logistics:
+1. **Consolidated Capture**: Accepts images, PDFs, voice recordings, and text shares.
+2. **Context-Aware Extraction**: Automatically identifies dates, times, descriptions, affected family members, and prep requirements.
+3. **Structured Review**: Displays extracted details in a clean review card before committing anything to the device calendar.
+4. **Prep Reminders**: Creates actionable sub-tasks (e.g., "Bring $10 for lunch", "Pack swimming gear") paired directly with the parent event.
+
+---
+
+## 3. Key Product Features & Capabilities
+
+### 3.1 Multi-Format Capture Engine
+- **Camera & Photo Capture**: Snap photos of paper flyers, whiteboard notices, or bulletin boards.
+- **Screenshot & Image Import**: Import screenshots from WhatsApp, iMessage, school portals, or email.
+- **PDF & Document Import**: Process single-page or multi-page PDF documents (e.g., school term calendars, sports league schedules).
+- **Voice Note Recording**: Spoken memos transcribed and parsed into structured events and prep steps.
+- **Native Share Extension**: Direct sharing from WhatsApp, photo gallery, or file managers into Adiufant.
+
+### 3.2 Preparation Task Extraction
+- Automatically parses notices for implicit and explicit tasks (e.g., "Wear yellow shirt", "Return permission slip", "Bring packed lunch").
+- Pairs preparation deadlines with the primary event so parents receive timely prep alerts before the event occurs.
+
+### 3.3 Important People Tagging
+- Assign events and prep tasks to specific family members (e.g., "Emma", "Liam", "Partner").
+- Provides instant clarity on who needs to be where, and who is responsible for each prep task.
+
+### 3.4 Whole Term & Multi-Event Schedule Import
+- Parses full academic term schedules or multi-week sports fixtures from a single document.
+- Generates batch review cards allowing parents to approve multiple term events in one seamless workflow.
+
+### 3.5 Calendar Prep Scanner
+- Scans existing phone calendar entries for upcoming events that lack preparation tasks.
+- Proactively suggests relevant prep tasks for upcoming appointments or events.
+
+### 3.6 Original Source Preservation
+- Attaches the original source file (photo, screenshot, or PDF) to the created event record.
+- Allows users to instantly check original context directly from the app.
+
+### 3.7 Human-in-the-Loop Control
+- Every extracted event and task is presented in a draft review state.
+- Users can edit titles, dates, times, tags, and prep tasks before saving to their calendar.
+
+---
+
+## 4. Privacy, Security & Data Handling Posture
+
+Adiufant is built around strict data privacy principles for family and children's data safety:
+
+- **No Data Monetization**: No advertising SDKs, no selling of user data, and no cross-app tracking.
+- **Local-First Architecture**: Core data operations function locally on the user's device with optional secure cloud sync for signed-in users.
+- **User Ownership & Control**: Users retain complete control over their schedule data and source attachments.
+- **Self-Serve Account & Data Deletion**: Immediate, self-serve account and data purging capabilities provided via the app and web portal.
+
+---
+
+## 5. User Workflows
+
+```mermaid
+graph TD
+    A[Unstructured Input: Photo, Screenshot, PDF, Voice, WhatsApp] --> B[Adiufant Capture Engine]
+    B --> C[Extraction: Event Details + Prep Tasks + People Tags]
+    C --> D[Human-in-the-Loop Review Screen]
+    D -->|User Approves/Edits| E[Device Calendar Sync & Prep Reminders]
+```
+
+1. **Capture**: User shares or captures a notice via camera, file picker, voice, or share sheet.
+2. **Process**: System analyzes document text, voice, or image content to identify schedule data.
+3. **Review**: App displays proposed event(s), prep task(s), and assigned family member(s). User adjusts details if needed.
+4. **Save**: Approved items are saved to device calendars with attached prep alerts and original source links.
+
+---
+
+## 6. Target Audience & Use Cases
+
+- **Parents of School-Aged Children**: Managing school newsletters, field trip slips, dress-up days, and term dates.
+- **Sports & Extracurricular Coordinators**: Handling weekly practice schedules, game locations, equipment lists, and snack rosters.
+- **Single Parents & Co-Parents**: Ensuring clear assignment of responsibility for specific events and prep tasks.
+- **Busy Families**: Eliminating the cognitive load of searching through messaging app histories or email threads.
+
+---
+
+## 7. Availability & Beta Program Access
+
+Adiufant is currently available in public beta testing for iOS and Android:
+
+- **iOS Access (Apple TestFlight)**:
+  - Accessible via Apple TestFlight: [https://testflight.apple.com/join/PGDgZCHz](https://testflight.apple.com/join/PGDgZCHz)
+  - Requires installing TestFlight followed by accepting the invitation link.
+- **Android Access (Google Play Beta)**:
+  - Accessible to confirmed test users on Google Play: [https://play.google.com/store/apps/details?id=com.adiufant.app](https://play.google.com/store/apps/details?id=com.adiufant.app)
+  - Testers register Google Play email addresses via the beta submission form: [https://forms.gle/yoBVsU7GQFVf3Vnb6](https://forms.gle/yoBVsU7GQFVf3Vnb6)
+
+---
+
+## 8. Frequently Asked Questions (FAQ)
+
+### What makes Adiufant different from a standard calendar app?
+Standard calendar apps record dates and times. Adiufant extracts preparation tasks, tags relevant family members, attaches original source documents, and handles messy inputs like paper flyers, screenshots, and voice notes.
+
+### Does Adiufant automatically post events to my calendar without asking?
+No. Adiufant uses a human-in-the-loop model where every extracted item is displayed in a review card for approval or editing before any calendar write occurs.
+
+### What input formats does Adiufant support?
+Adiufant supports photos, images/screenshots, multi-page PDFs, audio voice notes, direct text input, and direct sharing via iOS/Android share sheets (e.g., from WhatsApp).
+
+### How does Adiufant protect user privacy?
+Adiufant contains zero advertising SDKs, does not track users across third-party apps, does not sell user data, and supports local storage options alongside secure cloud synchronization.
+
+### How can a user request complete data and account deletion?
+Users can delete their account and associated data directly within the mobile app settings or via the web portal at `https://adiufant.com/legal/account-deletion.html`.
+
+---
+
+## 9. Canonical Links & Web References
+
+- **Official Landing Page**: [https://adiufant.com/](https://adiufant.com/)
+- **Beta Testing Guide**: [https://adiufant.com/beta-testing.html](https://adiufant.com/beta-testing.html)
+- **Privacy Policy**: [https://adiufant.com/legal/privacy.html](https://adiufant.com/legal/privacy.html)
+- **Terms of Service**: [https://adiufant.com/legal/terms.html](https://adiufant.com/legal/terms.html)
+- **Account Deletion**: [https://adiufant.com/legal/account-deletion.html](https://adiufant.com/legal/account-deletion.html)

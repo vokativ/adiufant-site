@@ -191,33 +191,205 @@
     }
 
     main { max-width:1140px; margin:32px auto; padding:0 20px; }
-    .cards { 
-      display:grid; 
-      grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); 
-      gap:16px; 
-      margin:24px 0; 
+    
+    .section-header {
+      margin-bottom: 36px;
+      text-align: center;
     }
-    .card { 
-      background: white;
-      border:2px solid var(--border-color); 
-      border-radius:14px; 
-      padding:20px;
-      transition: all 0.2s ease;
+
+    .section-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--dark-blue);
+      margin: 0 0 12px 0;
+      letter-spacing: -0.5px;
     }
-    .card:hover {
+
+    .section-subtitle {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    /* Mental Load Callout Section */
+    .mental-load {
+      max-width: 1140px;
+      margin: 48px auto;
+      padding: 0;
+      text-align: center;
+    }
+
+    .mental-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .mental-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: left;
+      box-shadow: 0 4px 14px rgba(42, 86, 198, 0.05);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .mental-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary-blue);
+      box-shadow: 0 8px 24px rgba(74, 144, 226, 0.12);
+    }
+
+    .mental-icon {
+      font-size: 32px;
+      margin-bottom: 16px;
+      display: inline-block;
+      line-height: 1;
+    }
+
+    .mental-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--dark-blue);
+      margin: 0 0 10px 0;
+    }
+
+    .mental-card p {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Feature Showcase Section */
+    .features {
+      max-width: 1140px;
+      margin: 64px auto;
+      padding: 0;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+
+    .feature-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 20px rgba(42, 86, 198, 0.06);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
       border-color: var(--accent-green);
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(74, 144, 226, 0.1);
+      box-shadow: 0 10px 28px rgba(42, 86, 198, 0.12);
     }
-    .card h3 {
+
+    .feature-card-image {
+      width: 100%;
+      background: #F4F8FC;
+      border-bottom: 1px solid var(--border-color);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+    }
+
+    .feature-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .feature-card-placeholder {
+      width: 100%;
+      min-height: 220px;
+      padding: 24px;
+      background: linear-gradient(135deg, #EBF4FC 0%, #D6EEF9 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .placeholder-badge {
+      background: #ffffff;
       color: var(--dark-blue);
-      margin-top: 0;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 20px;
+      box-shadow: 0 2px 8px rgba(42, 86, 198, 0.1);
+      border: 1px solid var(--border-color);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    h2 { 
-      margin-top:32px; 
-      font-size:20px;
+
+    .placeholder-visual {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      width: 90%;
+      box-shadow: 0 4px 12px rgba(42, 86, 198, 0.08);
+      border: 1px solid rgba(74, 144, 226, 0.2);
+      text-align: left;
+    }
+
+    .placeholder-visual-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
       color: var(--dark-blue);
+      margin-bottom: 8px;
     }
+
+    .placeholder-visual-sub {
+      font-size: 13px;
+      color: var(--accent-hover);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      margin-left: 24px;
+    }
+
+    .feature-card-content {
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .feature-card-content h3 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--dark-blue);
+      margin: 0 0 10px 0;
+    }
+
+    .feature-card-content p {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.55;
+    }
+
     footer { 
       border-top:2px solid var(--border-color); 
       padding:24px 20px; 
@@ -263,6 +435,24 @@
       .nav-links a:not(.nav-cta) {
         display: none;
       }
+
+      .mental-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .section-title {
+        font-size: 26px;
+      }
+
+      .section-subtitle {
+        font-size: 16px;
+      }
     }
   </style>
 </head>
@@ -304,18 +494,87 @@
   </section>
 
   <main>
-    <section class="cards" id="features">
-      <div class="card">
-        <h3>Capture fast</h3>
-        <p>Add reminders and notes in seconds — even when you’re half-asleep and holding a toddler.</p>
+    <section class="mental-load" id="problem">
+      <div class="section-header">
+        <h2 class="section-title">The Parent Mental Load is Real</h2>
+        <p class="section-subtitle">School emails, group chats, term dates, and lost permission slips — managing family logistics is a full-time job.</p>
       </div>
-      <div class="card">
-        <h3>Stay on track</h3>
-        <p>Get gentle nudges before “oh no we forgot” moments. Zero drama, just on-time.</p>
+      <div class="mental-grid">
+        <div class="mental-card">
+          <div class="mental-icon">💬</div>
+          <h3>Scattered Communication</h3>
+          <p>Important dates trapped across school emails, WhatsApp parent groups, printed flyers, and verbal reminders.</p>
+        </div>
+        <div class="mental-card">
+          <div class="mental-icon">🧠</div>
+          <h3>The Hidden Prep Work</h3>
+          <p>It's not just remembering the event date — it's packing gear, buying costumes, preparing lunches, and signing forms beforehand.</p>
+        </div>
+        <div class="mental-card">
+          <div class="mental-icon">👥</div>
+          <h3>Whose Turn Is It?</h3>
+          <p>Tracking multiple kids' schedules without clear delegation leads to confusion, missed deadlines, and morning scrambles.</p>
+        </div>
       </div>
-      <div class="card">
-        <h3>Private by default</h3>
-        <p>We collect the minimum data needed to run the app and support you. Read our <a href="/legal/privacy">Privacy Policy</a>.</p>
+    </section>
+
+    <section class="features" id="features">
+      <div class="section-header">
+        <h2 class="section-title">From Chaos to Reviewed Family Plans</h2>
+        <p class="section-subtitle">Turn notices, screenshots, PDFs, and voice notes into reviewed calendar events with ready-to-go prep tasks.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-card-image">
+            <img src="assets/card-school-notice.png" alt="Notice to Event and Prep Tasks transformation mockup">
+          </div>
+          <div class="feature-card-content">
+            <h3>From Notice to Event + Prep Tasks</h3>
+            <p>Snap a photo of a school excursion flyer or permission slip. Adiufant extracts event details and automatically builds your prep checklist with deadline reminders.</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card-image">
+            <img src="assets/card-term-schedule.png" alt="Whole term and schedule import mockup">
+          </div>
+          <div class="feature-card-content">
+            <h3>Whole Term &amp; Schedule Import</h3>
+            <p>Upload multi-page school term calendars or PDF activity schedules. Adiufant parses all dates into a reviewable checklist ready to export to your calendar in one tap.</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card-image">
+            <img src="assets/card-important-people.png" alt="Tag important people and family members mockup">
+          </div>
+          <div class="feature-card-content">
+            <h3>Tag Important People</h3>
+            <p>Assign events and prep duties to specific family members. Color-coded tags keep track of which child needs to be where so everyone stays in sync.</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card-image">
+            <div class="feature-card-placeholder">
+              <div class="placeholder-badge">
+                <span>🗓️</span> Smart Calendar Scan
+              </div>
+              <div class="placeholder-visual">
+                <div class="placeholder-visual-item">
+                  <span>📅</span> Soccer Tournament — Sat 9:00 AM
+                </div>
+                <div class="placeholder-visual-sub">
+                  <span>✓</span> Suggested prep: Pack uniform &amp; water (Fri 6:00 PM)
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="feature-card-content">
+            <h3>Prep Calendar Events You Already Have</h3>
+            <p>Scan your existing Google or Apple Calendar events. Adiufant detects upcoming commitments and automatically suggests prep tasks before it's too late.</p>
+          </div>
+        </div>
       </div>
     </section>
 

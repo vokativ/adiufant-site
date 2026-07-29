@@ -22,6 +22,11 @@
   <meta name="twitter:description" content="Join the Adiufant beta testing program on iOS TestFlight and Android Google Play. Help us turn parent mental load into calm family plans.">
   <meta name="twitter:image" content="https://adiufant.com/assets/hero-phone-mockup.png">
   <style>
+    html, body {
+      overflow-x: hidden;
+      width: 100%;
+    }
+
     :root {
       --primary-blue: #4A90E2;
       --dark-blue: #2A56C6;
@@ -406,6 +411,10 @@
     }
 
     .footer-divider {
+      color: var(--border-color);
+      font-size: 12px;
+    }
+
     .footer-copy {
       font-size: 13px;
       color: #475569;
@@ -424,11 +433,18 @@
 
     /* Responsive */
     @media (max-width: 768px) {
+      .nav-container {
+        padding: 12px 16px;
+      }
       .nav-links {
-        gap: 16px;
+        gap: 12px;
       }
       .nav-links li:not(:last-child) {
         display: none;
+      }
+      .nav-cta {
+        padding: 8px 14px;
+        font-size: 14px;
       }
       main.page-container {
         margin: 24px auto;
@@ -442,6 +458,16 @@
       }
       .feedback-steps {
         grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      h1 {
+        font-size: 24px;
+      }
+      .card-section {
+        padding: 16px;
       }
     }
   </style>

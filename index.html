@@ -113,6 +113,11 @@
       box-sizing: border-box;
     }
 
+    html, body {
+      overflow-x: hidden;
+      width: 100%;
+    }
+
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.6;
@@ -509,6 +514,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+    }
+
     .step-card:hover {
       transform: translateY(-3px);
       border-color: var(--primary-blue);
@@ -528,8 +535,6 @@
       justify-content: center;
       margin-bottom: 16px;
     }
-    }
-
     .step-card h3 {
       font-size: 18px;
       font-weight: 700;
@@ -714,6 +719,8 @@
 
     .footer-links a {
       color: var(--text-muted);
+    }
+
     .footer-copy {
       font-size: 13px;
       color: #475569;
@@ -724,7 +731,6 @@
       color: var(--dark-blue);
       text-decoration: underline;
     }
-
     .footer-divider {
       color: var(--border-color);
       font-size: 12px;
@@ -744,9 +750,10 @@
     /* Responsive */
     @media (max-width: 868px) {
       .hero {
-        grid-template-columns: 1fr;
-        gap: 40px;
-        padding: 32px 20px 48px;
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        padding: 32px 16px 44px;
         text-align: center;
       }
 
@@ -756,38 +763,92 @@
       }
 
       .hero-left h1 {
-        font-size: 36px;
+        font-size: 32px;
+        line-height: 1.2;
+        margin-bottom: 12px;
       }
 
       .hero-subhead {
-        font-size: 17px;
+        font-size: 16px;
+        margin-bottom: 24px;
       }
 
       .hero-ctas {
         justify-content: center;
+        gap: 12px;
+      }
+
+      .store-badge img {
+        height: 42px;
+      }
+
+      .hero-mockup-wrapper {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 8px;
+      }
+
+      .phone-frame {
+        max-width: 290px;
+        width: 100%;
+        border-radius: 32px;
+        border: 6px solid #1E293B;
+        background: #1E293B;
+        box-shadow: 0 16px 36px rgba(42, 86, 198, 0.15);
+        margin: 0 auto;
+      }
+
+      .nav-container {
+        padding: 12px 16px;
       }
 
       .nav-links {
-        gap: 16px;
+        gap: 12px;
       }
 
       .nav-links li:not(:last-child) {
         display: none;
       }
 
+      .nav-cta {
+        padding: 8px 14px;
+        font-size: 14px;
+      }
+
       .mental-grid {
         grid-template-columns: 1fr;
         gap: 16px;
+        padding: 0 4px;
+      }
+
+      .mental-card {
+        padding: 20px 18px;
       }
 
       .features-grid {
         grid-template-columns: 1fr;
-        gap: 24px;
+        gap: 20px;
+        padding: 0 4px;
+      }
+
+      .feature-card-image {
+        height: 240px;
+      }
+
+      .feature-card-content {
+        padding: 20px 18px;
       }
 
       .steps-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr;
         gap: 16px;
+        padding: 0 4px;
+      }
+
+      .step-card {
+        padding: 20px 16px;
       }
 
       .trust-grid {
@@ -795,39 +856,64 @@
         gap: 16px;
       }
 
+      .trust-card {
+        padding: 20px 16px;
+      }
+
       .privacy-trust {
-        padding: 32px 20px;
+        padding: 28px 16px;
+        margin: 40px auto;
       }
 
       .download-cta {
-        padding: 40px 20px;
+        padding: 36px 16px;
+        margin: 40px auto;
       }
 
       .download-cta h2 {
-        font-size: 28px;
+        font-size: 26px;
       }
 
       .download-cta p {
-        font-size: 16px;
+        font-size: 15px;
+      }
+
+      .support-contact {
+        padding: 28px 16px;
+        margin: 36px auto 48px;
       }
 
       .support-emails {
         flex-direction: column;
-        gap: 12px;
+        gap: 10px;
       }
 
       .section-title {
-        font-size: 26px;
+        font-size: 24px;
       }
 
       .section-subtitle {
-        font-size: 16px;
+        font-size: 15px;
       }
     }
 
-    @media (max-width: 540px) {
-      .steps-grid {
-        grid-template-columns: 1fr;
+    @media (max-width: 360px) {
+      .hero-left h1 {
+        font-size: 26px;
+      }
+
+      .hero-subhead {
+        font-size: 15px;
+      }
+
+      .phone-frame {
+        max-width: 240px;
+        border-width: 5px;
+        border-radius: 26px;
+      }
+
+      .feature-card-image {
+        height: 200px;
       }
     }
   </style>

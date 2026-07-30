@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Adiufant — Family plans, less scramble.</title>
+  <title>Adiufant — Manage whatever the day throws at you.</title>
   <meta name="description" content="Turn school notices, group chat screenshots, PDFs, and voice notes into reviewed calendar events and prep tasks.">
   <link rel="canonical" href="https://adiufant.com/">
 
   <!-- OpenGraph -->
-  <meta property="og:title" content="Adiufant — Family plans, less scramble.">
+  <meta property="og:title" content="Adiufant — Manage whatever the day throws at you.">
   <meta property="og:description" content="Turn school notices, group chat screenshots, PDFs, and voice notes into reviewed calendar events and prep tasks.">
   <meta property="og:url" content="https://adiufant.com/">
-  <meta property="og:image" content="https://adiufant.com/assets/hero-phone-mockup.png">
+  <meta property="og:image" content="https://adiufant.com/assets/card-school-notice.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Adiufant">
   <meta property="og:locale" content="en_US">
 
   <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Adiufant — Family plans, less scramble.">
+  <meta name="twitter:title" content="Adiufant — Manage whatever the day throws at you.">
   <meta name="twitter:description" content="Turn school notices, group chat screenshots, PDFs, and voice notes into reviewed calendar events and prep tasks.">
-  <meta name="twitter:image" content="https://adiufant.com/assets/hero-phone-mockup.png">
+  <meta name="twitter:image" content="https://adiufant.com/assets/card-school-notice.png">
 
   <!-- Structured Data / JSON-LD -->
   <script type="application/ld+json">
@@ -209,17 +209,31 @@
       align-items: center;
     }
 
-    .badge-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 6px 14px;
-      border-radius: 20px;
-      background: rgba(74, 144, 226, 0.1);
-      color: var(--dark-blue);
-      font-size: 14px;
+    .hero-tagline {
+      font-family: -apple-system, BlinkMacSystemFont, "Chalkboard SE", "Comic Neue", "Comic Sans MS", "Segoe UI", Roboto, cursive, sans-serif;
+      font-size: 18px;
       font-weight: 600;
-      margin-bottom: 20px;
-      border: 1px solid rgba(74, 144, 226, 0.2);
+      font-style: italic;
+      color: var(--dark-blue);
+      margin: 0 0 20px 0;
+      line-height: 1.4;
+      min-height: 28px;
+      display: flex;
+      align-items: center;
+    }
+
+    .typewriter-cursor {
+      display: inline-block;
+      margin-left: 2px;
+      font-weight: 400;
+      font-style: normal;
+      color: var(--dark-blue);
+      animation: typewriterCursor 0.8s infinite;
+    }
+
+    @keyframes typewriterCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
     }
 
     .hero-left h1 {
@@ -271,11 +285,11 @@
 
     .phone-frame {
       position: relative;
-      max-width: 320px;
+      max-width: 380px;
       width: 100%;
-      border-radius: 36px;
+      border-radius: 24px;
       box-shadow: 0 20px 40px rgba(42, 86, 198, 0.15), 0 2px 10px rgba(0, 0, 0, 0.05);
-      border: 8px solid #1E293B;
+      border: 4px solid #1E293B;
       background: #1E293B;
       overflow: hidden;
     }
@@ -757,9 +771,12 @@
         text-align: center;
       }
 
-      .badge-pill {
-        margin-left: auto;
-        margin-right: auto;
+      .hero-tagline {
+        font-size: 15px;
+        margin-bottom: 16px;
+        min-height: 24px;
+        justify-content: center;
+        text-align: center;
       }
 
       .hero-left h1 {
@@ -927,7 +944,6 @@
           <li><a href="#features">Features</a></li>
           <li><a href="#how-it-works">How It Works</a></li>
           <li><a href="#privacy">Privacy</a></li>
-          <li><a href="beta-testing.html">Beta Testers</a></li>
           <li><a href="#download" class="nav-cta">Get App</a></li>
         </ul>
       </nav>
@@ -937,21 +953,23 @@
   <main>
     <section class="hero" id="hero">
       <div class="hero-left">
-        <div class="badge-pill">Adiufant for Android &amp; iPhone</div>
-        <h1>Family plans, less scramble.</h1>
-        <p class="hero-subhead">One place to capture school notices, group chat screenshots, activity schedules, and voice notes — automatically turned into calendar events and prep tasks.</p>
+        <h1>Manage whatever the day throws at you.</h1>
+        <p class="hero-subhead">Turn school notices, group chat screenshots, activity schedules, and voice notes into calm, reviewed calendar events and prep tasks.</p>
+        <p class="hero-tagline" aria-label="Rotated parent reminders">
+          <span id="typewriterText"></span><span class="typewriter-cursor" id="typewriterCursor" aria-hidden="true">|</span>
+        </p>
         <div class="hero-ctas">
           <a href="https://play.google.com/store/apps/details?id=com.adiufant.app" class="store-badge" target="_blank" rel="noopener" aria-label="Get it on Google Play">
             <img src="assets/store-google-play.svg" alt="Get it on Google Play">
           </a>
-          <a href="beta-testing.html" class="store-badge" aria-label="Download for iOS on TestFlight">
-            <img src="assets/store-app-store.svg" alt="Download for iOS / TestFlight">
+          <a href="#download" class="store-badge" aria-label="Download on the App Store">
+            <img src="assets/store-app-store.svg" alt="Download on the App Store">
           </a>
         </div>
       </div>
       <div class="hero-right hero-mockup-wrapper">
         <div class="phone-frame">
-          <img src="assets/hero-phone-mockup.png" alt="Adiufant App Interface Mockup">
+          <img src="assets/card-school-notice.png" alt="Turn any notice into a reviewed event — Adiufant transformation">
         </div>
       </div>
     </section>
@@ -1100,8 +1118,8 @@
           <a href="https://play.google.com/store/apps/details?id=com.adiufant.app" class="store-badge" target="_blank" rel="noopener" aria-label="Get it on Google Play">
             <img src="assets/store-google-play.svg" alt="Get it on Google Play">
           </a>
-          <a href="beta-testing.html" class="store-badge" aria-label="Download for iOS on TestFlight">
-            <img src="assets/store-app-store.svg" alt="Download for iOS / TestFlight">
+          <a href="#download" class="store-badge" aria-label="Download on the App Store">
+            <img src="assets/store-app-store.svg" alt="Download on the App Store">
           </a>
         </div>
       </div>
@@ -1133,8 +1151,6 @@
         <a href="legal/terms.html">Terms of Service</a>
         <span class="footer-divider">•</span>
         <a href="legal/account-deletion.html">Account Deletion</a>
-        <span class="footer-divider">•</span>
-        <a href="beta-testing.html">Beta Testers</a>
       </div>
       <p class="footer-company">Adiufant is a product by Vulcanus Holdings, Inc.</p>
       <p class="footer-copy">&copy; 2026 Vulcanus Holdings, Inc. All rights reserved.</p>

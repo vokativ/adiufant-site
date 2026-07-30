@@ -1179,6 +1179,41 @@
   </footer>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const graphics = [
+        { src: "assets/card-school-notice.png", alt: "Turn school notices into reviewed events" },
+        { src: "assets/card-term-schedule.png", alt: "Import whole school term schedules" },
+        { src: "assets/card-important-people.png", alt: "Tag important people and family members" },
+        { src: "assets/card-calendar-scanner.png", alt: "Scan existing calendars for prep tasks" }
+      ];
+
+      const imgA = document.getElementById('heroImageA');
+      const imgB = document.getElementById('heroImageB');
+
+      if (imgA && imgB && !prefersReducedMotion) {
+        let graphicIdx = 0;
+        let activeImg = imgA;
+        let inactiveImg = imgB;
+
+        setInterval(() => {
+          const nextIdx = (graphicIdx + 1) % graphics.length;
+          const nextGraphic = graphics[nextIdx];
+
+          inactiveImg.src = nextGraphic.src;
+          inactiveImg.alt = nextGraphic.alt;
+
+          inactiveImg.classList.add('active');
+          activeImg.classList.remove('active');
+
+          const temp = activeImg;
+          activeImg = inactiveImg;
+          inactiveImg = temp;
+
+          graphicIdx = nextIdx;
+        }, 6000);
+      }
+
       const items = [
         { emoji: "✨", text: "Never forget the costume for dress-up day again!" },
         { emoji: "📋", text: "Forgot to sign a permission slip? Not anymore!" },
@@ -1192,9 +1227,6 @@
       const textEl = document.getElementById('typewriterText');
       const cursorEl = document.getElementById('typewriterCursor');
       if (!textEl) return;
-
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
       if (prefersReducedMotion) {
         if (cursorEl) cursorEl.style.display = 'none';
         textEl.style.transition = 'opacity 0.8s ease-in-out';

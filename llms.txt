@@ -25,7 +25,6 @@ Busy parents, single parents, sports/activity coordinators, tech-savvy parents d
 
 ## Canonical Links
 - [Main Landing Page](https://adiufant.com/): Official product homepage and overview.
-- [Beta Testing Instructions](https://adiufant.com/beta-testing.html): TestFlight iOS and Google Play Android beta access.
 - [Privacy Policy](https://adiufant.com/legal/privacy.html): Official data handling and privacy policy.
 - [Terms of Service](https://adiufant.com/legal/terms.html): Operating terms of service.
 - [Account Deletion](https://adiufant.com/legal/account-deletion.html): Self-serve account deletion instructions.

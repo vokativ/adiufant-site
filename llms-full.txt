@@ -102,16 +102,12 @@ graph TD
 
 ---
 
-## 7. Availability & Beta Program Access
+## 7. Availability & App Store Links
 
-Adiufant is currently available in public beta testing for iOS and Android:
+Adiufant is generally available for iOS and Android:
 
-- **iOS Access (Apple TestFlight)**:
-  - Accessible via Apple TestFlight: [https://testflight.apple.com/join/PGDgZCHz](https://testflight.apple.com/join/PGDgZCHz)
-  - Requires installing TestFlight followed by accepting the invitation link.
-- **Android Access (Google Play Beta)**:
-  - Accessible to confirmed test users on Google Play: [https://play.google.com/store/apps/details?id=com.adiufant.app](https://play.google.com/store/apps/details?id=com.adiufant.app)
-  - Testers register Google Play email addresses via the beta submission form: [https://forms.gle/yoBVsU7GQFVf3Vnb6](https://forms.gle/yoBVsU7GQFVf3Vnb6)
+- **iOS Access (Apple App Store)**: Available on the Apple App Store.
+- **Android Access (Google Play)**: Available on Google Play: [https://play.google.com/store/apps/details?id=com.adiufant.app](https://play.google.com/store/apps/details?id=com.adiufant.app)
 
 ---
 
@@ -137,7 +133,6 @@ Users can delete their account and associated data directly within the mobile ap
 ## 9. Canonical Links & Web References
 
 - **Official Landing Page**: [https://adiufant.com/](https://adiufant.com/)
-- **Beta Testing Guide**: [https://adiufant.com/beta-testing.html](https://adiufant.com/beta-testing.html)
 - **Privacy Policy**: [https://adiufant.com/legal/privacy.html](https://adiufant.com/legal/privacy.html)
 - **Terms of Service**: [https://adiufant.com/legal/terms.html](https://adiufant.com/legal/terms.html)
 - **Account Deletion**: [https://adiufant.com/legal/account-deletion.html](https://adiufant.com/legal/account-deletion.html)

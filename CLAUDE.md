@@ -13,9 +13,8 @@ Push to `main` → Cloudflare Pages auto-deploys. No build command; the root `/`
 ## Site Structure & Assets
 
 - `index.html` — Parent-first landing page with sticky navbar, hero section, mental load banner, before/after feature showcase cards, how it works workflow, privacy trust section, dual store CTAs, and footer.
-- `beta-testing.html` — Updated beta testing guide for iOS (Apple TestFlight) and Android (Google Play closed beta) with 3-step feedback guide.
 - `legal/privacy.html` — Privacy Policy aligned with mobile app data map.
-- `legal/terms.html` — Terms of Service (includes beta testing program terms).
+ - `legal/terms.html` — Terms of Service.
 - `legal/account-deletion.html` — Self-serve account deletion guide.
 - `assets/` — Visual assets and store badges:
   - `hero-phone-mockup.png` — Main dashboard phone mockup.
@@ -23,7 +22,7 @@ Push to `main` → Cloudflare Pages auto-deploys. No build command; the root `/`
   - `card-term-schedule.png` — Whole school term schedule import mockup.
   - `card-important-people.png` — Tag important people mockup.
   - `store-google-play.svg` — Scalable Google Play Store badge SVG.
-  - `store-app-store.svg` — Scalable Apple App Store / TestFlight badge SVG.
+  - `store-app-store.svg` — Scalable Apple App Store badge SVG.
 
 ## Design System
 

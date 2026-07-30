@@ -1201,18 +1201,18 @@
 
       function tick() {
         const currentPhrase = phrases[phraseIndex];
+        const chars = Array.from(currentPhrase);
 
         if (isDeleting) {
           charIndex--;
-          textEl.textContent = Array.from(currentPhrase).slice(0, charIndex).join('');
         } else {
           charIndex++;
-          textEl.textContent = Array.from(currentPhrase).slice(0, charIndex).join('');
         }
+        textEl.textContent = chars.slice(0, charIndex).join('');
 
         let delta = isDeleting ? deleteSpeed : typeSpeed;
 
-        if (!isDeleting && charIndex === Array.from(currentPhrase).length) {
+        if (!isDeleting && charIndex === chars.length) {
           delta = readPause;
           isDeleting = true;
         } else if (isDeleting && charIndex === 0) {

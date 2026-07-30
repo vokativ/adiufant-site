@@ -1156,5 +1156,76 @@
       <p class="footer-copy">&copy; 2026 Vulcanus Holdings, Inc. All rights reserved.</p>
     </div>
   </footer>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const phrases = [
+        "✨ Never again forget the costume for dress-up day!",
+        "📋 Forget to sign a permission slip? Not anymore!",
+        "⚽ Prepare Saturday morning cleats on Friday. Every time!",
+        "📅 10-week school term calendar - prepped for you over a coffee!",
+        "🥪 Chatted about a Friday meetup - in your calendar in 10 seconds!",
+        "🗣️ Quick voice note idea - in your calendar immediately!"
+      ];
+
+      const textEl = document.getElementById('typewriterText');
+      const cursorEl = document.getElementById('typewriterCursor');
+      if (!textEl) return;
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (prefersReducedMotion) {
+        if (cursorEl) cursorEl.style.display = 'none';
+        textEl.style.transition = 'opacity 0.8s ease-in-out';
+        let currentIndex = 0;
+        textEl.textContent = phrases[0];
+
+        setInterval(() => {
+          textEl.style.opacity = '0';
+          setTimeout(() => {
+            currentIndex = (currentIndex + 1) % phrases.length;
+            textEl.textContent = phrases[currentIndex];
+            textEl.style.opacity = '1';
+          }, 800);
+        }, 5800);
+        return;
+      }
+
+      let phraseIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+
+      const typeSpeed = 45;
+      const deleteSpeed = 25;
+      const readPause = 3000;
+      const nextPause = 400;
+
+      function tick() {
+        const currentPhrase = phrases[phraseIndex];
+
+        if (isDeleting) {
+          charIndex--;
+          textEl.textContent = currentPhrase.substring(0, charIndex);
+        } else {
+          charIndex++;
+          textEl.textContent = currentPhrase.substring(0, charIndex);
+        }
+
+        let delta = isDeleting ? deleteSpeed : typeSpeed;
+
+        if (!isDeleting && charIndex === currentPhrase.length) {
+          delta = readPause;
+          isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+          delta = nextPause;
+        }
+
+        setTimeout(tick, delta);
+      }
+
+      tick();
+    });
+  </script>
 </body>
 </html>

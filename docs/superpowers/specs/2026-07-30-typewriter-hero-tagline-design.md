@@ -33,12 +33,12 @@ Placed inside `.hero-left` between `.hero-subhead` and `.hero-ctas`:
 Vanilla ES6 script initialized on `DOMContentLoaded`:
 
 - **Phrases Pool**:
-  1. `✨ Never forget the costume for dress-up day again!`
-  2. `📋 Never miss a signed permission slip deadline again!`
-  3. `⚽ Never scramble for Saturday morning cleats again!`
-  4. `📅 Never type out a 10-week school term calendar by hand again!`
-  5. `🥪 Never lose track of Friday cake stall reminders again!`
-  6. `🗣️ Never let a quick voice note idea get forgotten again!`
+  1. `✨ Never again forget the costume for dress-up day!`
+  2. `📋 Forget to sign a permission slip? Not anymore!`
+  3. `⚽ Prepare Saturday morning cleats on Friday. Every time!`
+  4. `📅 10-week school term calendar  - prepped for you over a coffee!`
+  5. `🥪 Chatted about a Friday meetup - in your calendar in 10 seconds!`
+  6. `🗣️ Quick voice note idea - in your calendar immediately!`
 
 - **Animation Speeds**:
   - `typeSpeed`: 45ms per character
@@ -48,8 +48,7 @@ Vanilla ES6 script initialized on `DOMContentLoaded`:
 
 - **Accessibility**:
   - Checks `window.matchMedia('(prefers-reduced-motion: reduce)')`.
-  - If reduced motion is preferred, displays the first phrase statically without animation.
-
+  - If reduced motion is enabled, hides the blinking cursor and uses a gentle, slow cross-fade transition (800ms fade, 5-second display pause per phrase) instead of typewriter motion.
 ## Verification
 - Validate layout on mobile (iPhone SE 375px), tablet (768px), and desktop (1280px).
 - Confirm zero layout shift as text length changes.

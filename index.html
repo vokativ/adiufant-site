@@ -1204,15 +1204,15 @@
 
         if (isDeleting) {
           charIndex--;
-          textEl.textContent = currentPhrase.substring(0, charIndex);
+          textEl.textContent = Array.from(currentPhrase).slice(0, charIndex).join('');
         } else {
           charIndex++;
-          textEl.textContent = currentPhrase.substring(0, charIndex);
+          textEl.textContent = Array.from(currentPhrase).slice(0, charIndex).join('');
         }
 
         let delta = isDeleting ? deleteSpeed : typeSpeed;
 
-        if (!isDeleting && charIndex === currentPhrase.length) {
+        if (!isDeleting && charIndex === Array.from(currentPhrase).length) {
           delta = readPause;
           isDeleting = true;
         } else if (isDeleting && charIndex === 0) {

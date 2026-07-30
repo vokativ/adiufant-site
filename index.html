@@ -213,13 +213,22 @@
       font-family: -apple-system, BlinkMacSystemFont, "Chalkboard SE", "Comic Neue", "Comic Sans MS", "Segoe UI", Roboto, cursive, sans-serif;
       font-size: 18px;
       font-weight: 600;
-      font-style: italic;
       color: var(--dark-blue);
       margin: 0 0 20px 0;
       line-height: 1.4;
       min-height: 52px;
       display: flex;
       align-items: center;
+    }
+
+    .typewriter-emoji {
+      font-style: normal;
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    .typewriter-text {
+      font-style: italic;
     }
 
     .typewriter-cursor {
@@ -935,9 +944,9 @@
     }
   </style>
 </head>
-<body>
-  <header class="navbar">
-    <div class="nav-container">
+        <p class="hero-tagline" aria-label="Rotated parent reminders">
+          <span id="typewriterEmoji" class="typewriter-emoji" aria-hidden="true"></span><span id="typewriterText" class="typewriter-text"></span><span class="typewriter-cursor" id="typewriterCursor" aria-hidden="true">|</span>
+        </p>
       <a href="#" class="logo">Adiufant<span class="logo-dot">.</span></a>
       <nav>
         <ul class="nav-links">
@@ -1158,15 +1167,16 @@
   </footer>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const phrases = [
-        "✨ Never again forget the costume for dress-up day!",
-        "📋 Forget to sign a permission slip? Not anymore!",
-        "⚽ Prepare Saturday morning cleats on Friday. Every time!",
-        "📅 10-week school term calendar - prepped for you over a coffee!",
-        "🥪 Chatted about a Friday meetup - in your calendar in 10 seconds!",
-        "🗣️ Quick voice note idea - in your calendar immediately!"
+      const items = [
+        { emoji: "✨", text: "Never forget the costume for dress-up day again!" },
+        { emoji: "📋", text: "Forgot to sign a permission slip? Not anymore!" },
+        { emoji: "⚽", text: "Prepare Saturday morning cleats on Friday. Every time!" },
+        { emoji: "📅", text: "10-week school term calendar — prepped over coffee!" },
+        { emoji: "🥪", text: "Chatted about a Friday meetup — in your calendar in 10 seconds!" },
+        { emoji: "🗣️", text: "Quick voice note idea — in your calendar immediately!" }
       ];
 
+      const emojiEl = document.getElementById('typewriterEmoji');
       const textEl = document.getElementById('typewriterText');
       const cursorEl = document.getElementById('typewriterCursor');
       if (!textEl) return;
@@ -1176,15 +1186,20 @@
       if (prefersReducedMotion) {
         if (cursorEl) cursorEl.style.display = 'none';
         textEl.style.transition = 'opacity 0.8s ease-in-out';
+        if (emojiEl) emojiEl.style.transition = 'opacity 0.8s ease-in-out';
         let currentIndex = 0;
-        textEl.textContent = phrases[0];
+        if (emojiEl) emojiEl.textContent = items[0].emoji;
+        textEl.textContent = items[0].text;
 
         setInterval(() => {
           textEl.style.opacity = '0';
+          if (emojiEl) emojiEl.style.opacity = '0';
           setTimeout(() => {
-            currentIndex = (currentIndex + 1) % phrases.length;
-            textEl.textContent = phrases[currentIndex];
+            currentIndex = (currentIndex + 1) % items.length;
+            if (emojiEl) emojiEl.textContent = items[currentIndex].emoji;
+            textEl.textContent = items[currentIndex].text;
             textEl.style.opacity = '1';
+            if (emojiEl) emojiEl.style.opacity = '1';
           }, 800);
         }, 5800);
         return;
@@ -1200,8 +1215,12 @@
       const nextPause = 400;
 
       function tick() {
-        const currentPhrase = phrases[phraseIndex];
-        const chars = Array.from(currentPhrase);
+        const currentItem = items[phraseIndex];
+        if (emojiEl && emojiEl.textContent !== currentItem.emoji) {
+          emojiEl.textContent = currentItem.emoji;
+        }
+
+        const chars = Array.from(currentItem.text);
 
         if (isDeleting) {
           charIndex--;
@@ -1217,7 +1236,7 @@
           isDeleting = true;
         } else if (isDeleting && charIndex === 0) {
           isDeleting = false;
-          phraseIndex = (phraseIndex + 1) % phrases.length;
+          phraseIndex = (phraseIndex + 1) % items.length;
           delta = nextPause;
         }
 

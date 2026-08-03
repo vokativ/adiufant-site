@@ -7,11 +7,19 @@
   <meta name="description" content="Turn school notices, group chat screenshots, PDFs, and voice notes into reviewed calendar events and prep tasks.">
   <link rel="canonical" href="https://adiufant.com/">
 
+  <!-- Preload Critical LCP Asset -->
+  <link rel="preload" href="assets/card-school-notice.webp" as="image" type="image/webp">
+  <link rel="preload" href="assets/card-school-notice.jpg" as="image" type="image/jpeg">
+
+  <!-- DNS Prefetch for External Store Domains -->
+  <link rel="dns-prefetch" href="https://play.google.com">
+  <link rel="dns-prefetch" href="https://testflight.apple.com">
+
   <!-- OpenGraph -->
   <meta property="og:title" content="Adiufant — Manage whatever the day throws at you.">
   <meta property="og:description" content="Turn school notices, group chat screenshots, PDFs, and voice notes into reviewed calendar events and prep tasks.">
   <meta property="og:url" content="https://adiufant.com/">
-  <meta property="og:image" content="https://adiufant.com/assets/card-school-notice.png">
+  <meta property="og:image" content="https://adiufant.com/assets/card-school-notice.jpg">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Adiufant">
   <meta property="og:locale" content="en_US">
@@ -20,8 +28,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Adiufant — Manage whatever the day throws at you.">
   <meta name="twitter:description" content="Turn school notices, group chat screenshots, PDFs, and voice notes into reviewed calendar events and prep tasks.">
-  <meta name="twitter:image" content="https://adiufant.com/assets/card-school-notice.png">
-
+  <meta name="twitter:image" content="https://adiufant.com/assets/card-school-notice.jpg">
   <!-- Structured Data / JSON-LD -->
   <script type="application/ld+json">
   {
@@ -57,7 +64,7 @@
         "@id": "https://adiufant.com/#organization",
         "name": "Vulcanus Holdings, Inc.",
         "url": "https://adiufant.com/",
-        "logo": "https://adiufant.com/assets/hero-phone-mockup.png",
+        "logo": "https://adiufant.com/assets/hero-phone-mockup.jpg",
         "contactPoint": {
           "@type": "ContactPoint",
           "email": "support@adiufant.com",
@@ -111,6 +118,10 @@
 
     * {
       box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     html, body {
@@ -304,21 +315,29 @@
       overflow: hidden;
     }
 
-    .phone-frame .hero-rotator-img {
+    .phone-frame .hero-rotator-picture {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
       display: block;
-      object-fit: cover;
       opacity: 0;
       transition: opacity 0.8s ease-in-out;
       border-radius: 20px;
+      overflow: hidden;
+      will-change: opacity;
     }
 
-    .hero-rotator-img.active {
+    .phone-frame .hero-rotator-picture.active {
       opacity: 1;
+    }
+
+    .phone-frame .hero-rotator-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
     }
 
     main { max-width:1140px; margin:32px auto; padding:0 20px; }
@@ -342,6 +361,16 @@
       max-width: 680px;
       margin: 0 auto;
       line-height: 1.5;
+    }
+
+    /* Off-screen Rendering Optimization */
+    .mental-load,
+    .features,
+    .how-it-works,
+    .privacy-trust,
+    .download-cta,
+      content-visibility: auto;
+      contain-intrinsic-size: auto 300px;
     }
 
     /* Mental Load Callout Section */
@@ -436,6 +465,7 @@
       justify-content: center;
     }
 
+    .feature-card-image picture,
     .feature-card-image img {
       width: 100%;
       height: 100%;
@@ -980,17 +1010,23 @@
         </p>
         <div class="hero-ctas">
           <a href="https://play.google.com/store/apps/details?id=com.adiufant.app" class="store-badge" target="_blank" rel="noopener" aria-label="Get it on Google Play">
-            <img src="assets/store-google-play.svg" alt="Get it on Google Play">
+            <img src="assets/store-google-play.svg" alt="Get it on Google Play" width="160" height="48" decoding="async" fetchpriority="high">
           </a>
           <a href="https://testflight.apple.com/join/PGDgZCHz" class="store-badge" target="_blank" rel="noopener" aria-label="Download on the App Store">
-            <img src="assets/store-app-store.svg" alt="Download on the App Store">
+            <img src="assets/store-app-store.svg" alt="Download on the App Store" width="160" height="48" decoding="async" fetchpriority="high">
           </a>
         </div>
       </div>
       <div class="hero-right hero-mockup-wrapper">
         <div class="phone-frame" id="heroImageRotator">
-          <img id="heroImageA" src="assets/card-school-notice.png" alt="Turn school notices into reviewed events" class="hero-rotator-img active">
-          <img id="heroImageB" src="assets/card-term-schedule.png" alt="Import whole school term schedules" class="hero-rotator-img">
+          <picture id="heroPictureA" class="hero-rotator-picture active">
+            <source id="heroSourceA" srcset="assets/card-school-notice.webp" type="image/webp">
+            <img id="heroImageA" src="assets/card-school-notice.jpg" alt="Turn school notices into reviewed events" class="hero-rotator-img" fetchpriority="high" decoding="async" width="1080" height="1920">
+          </picture>
+          <picture id="heroPictureB" class="hero-rotator-picture">
+            <source id="heroSourceB" srcset="assets/card-term-schedule.webp" type="image/webp">
+            <img id="heroImageB" src="assets/card-term-schedule.jpg" alt="Import whole school term schedules" class="hero-rotator-img" decoding="async" width="1080" height="1920">
+          </picture>
         </div>
       </div>
     </section>
@@ -1026,7 +1062,10 @@
       <div class="features-grid">
         <div class="feature-card">
           <div class="feature-card-image">
-            <img src="assets/card-school-notice.png" alt="Notice to Event and Prep Tasks transformation mockup">
+            <picture>
+              <source srcset="assets/card-school-notice.webp" type="image/webp">
+              <img src="assets/card-school-notice.jpg" alt="Notice to Event and Prep Tasks transformation mockup" loading="lazy" decoding="async" width="1080" height="1920">
+            </picture>
           </div>
           <div class="feature-card-content">
             <h3>From Notice to Event + Prep Tasks</h3>
@@ -1036,7 +1075,10 @@
 
         <div class="feature-card">
           <div class="feature-card-image">
-            <img src="assets/card-term-schedule.png" alt="Whole term and schedule import mockup">
+            <picture>
+              <source srcset="assets/card-term-schedule.webp" type="image/webp">
+              <img src="assets/card-term-schedule.jpg" alt="Whole term and schedule import mockup" loading="lazy" decoding="async" width="1080" height="1920">
+            </picture>
           </div>
           <div class="feature-card-content">
             <h3>Whole Term &amp; Schedule Import</h3>
@@ -1046,7 +1088,10 @@
 
         <div class="feature-card">
           <div class="feature-card-image">
-            <img src="assets/card-important-people.png" alt="Tag important people and family members mockup">
+            <picture>
+              <source srcset="assets/card-important-people.webp" type="image/webp">
+              <img src="assets/card-important-people.jpg" alt="Tag important people and family members mockup" loading="lazy" decoding="async" width="1080" height="1920">
+            </picture>
           </div>
           <div class="feature-card-content">
             <h3>Tag Important People</h3>
@@ -1137,10 +1182,10 @@
         <p>Join parents turning scattered school notices and group chat chaos into calm, reviewed family plans.</p>
         <div class="hero-ctas download-ctas">
           <a href="https://play.google.com/store/apps/details?id=com.adiufant.app" class="store-badge" target="_blank" rel="noopener" aria-label="Get it on Google Play">
-            <img src="assets/store-google-play.svg" alt="Get it on Google Play">
+            <img src="assets/store-google-play.svg" alt="Get it on Google Play" width="160" height="48" loading="lazy" decoding="async">
           </a>
           <a href="https://testflight.apple.com/join/PGDgZCHz" class="store-badge" target="_blank" rel="noopener" aria-label="Download on the App Store">
-            <img src="assets/store-app-store.svg" alt="Download on the App Store">
+            <img src="assets/store-app-store.svg" alt="Download on the App Store" width="160" height="48" loading="lazy" decoding="async">
           </a>
         </div>
       </div>
@@ -1182,38 +1227,85 @@
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       const graphics = [
-        { src: "assets/card-school-notice.png", alt: "Turn school notices into reviewed events" },
-        { src: "assets/card-term-schedule.png", alt: "Import whole school term schedules" },
-        { src: "assets/card-important-people.png", alt: "Tag important people and family members" },
-        { src: "assets/card-calendar-scanner.png", alt: "Scan existing calendars for prep tasks" }
+        { jpg: "assets/card-school-notice.jpg", webp: "assets/card-school-notice.webp", alt: "Turn school notices into reviewed events" },
+        { jpg: "assets/card-term-schedule.jpg", webp: "assets/card-term-schedule.webp", alt: "Import whole school term schedules" },
+        { jpg: "assets/card-important-people.jpg", webp: "assets/card-important-people.webp", alt: "Tag important people and family members" },
+        { jpg: "assets/card-calendar-scanner.jpg", webp: "assets/card-calendar-scanner.webp", alt: "Scan existing calendars for prep tasks" }
       ];
 
+      // Preload rotator assets into memory
+      graphics.forEach(g => {
+        const iJpg = new Image();
+        iJpg.src = g.jpg;
+        const iWebp = new Image();
+        iWebp.src = g.webp;
+      });
+
+      const picA = document.getElementById('heroPictureA');
+      const picB = document.getElementById('heroPictureB');
+      const srcA = document.getElementById('heroSourceA');
+      const srcB = document.getElementById('heroSourceB');
       const imgA = document.getElementById('heroImageA');
       const imgB = document.getElementById('heroImageB');
 
-      if (imgA && imgB && !prefersReducedMotion) {
+      if (picA && picB && !prefersReducedMotion) {
         let graphicIdx = 0;
+        let activePic = picA;
+        let inactivePic = picB;
+        let activeSrc = srcA;
+        let inactiveSrc = srcB;
         let activeImg = imgA;
         let inactiveImg = imgB;
+        let rotatorInterval = null;
 
-        setInterval(() => {
-          const nextIdx = (graphicIdx + 1) % graphics.length;
-          const nextGraphic = graphics[nextIdx];
+        function startRotator() {
+          if (rotatorInterval) return;
+          rotatorInterval = setInterval(() => {
+            const nextIdx = (graphicIdx + 1) % graphics.length;
+            const nextGraphic = graphics[nextIdx];
 
-          inactiveImg.src = nextGraphic.src;
-          inactiveImg.alt = nextGraphic.alt;
+            if (inactiveSrc) inactiveSrc.srcset = nextGraphic.webp;
+            if (inactiveImg) {
+              inactiveImg.src = nextGraphic.jpg;
+              inactiveImg.alt = nextGraphic.alt;
+            }
 
-          inactiveImg.classList.add('active');
-          activeImg.classList.remove('active');
+            inactivePic.classList.add('active');
+            activePic.classList.remove('active');
 
-          const temp = activeImg;
-          activeImg = inactiveImg;
-          inactiveImg = temp;
+            const tempPic = activePic;
+            activePic = inactivePic;
+            inactivePic = tempPic;
 
-          graphicIdx = nextIdx;
-        }, 6000);
+            const tempSrc = activeSrc;
+            activeSrc = inactiveSrc;
+            inactiveSrc = tempSrc;
+
+            const tempImg = activeImg;
+            activeImg = inactiveImg;
+            inactiveImg = tempImg;
+
+            graphicIdx = nextIdx;
+          }, 6000);
+        }
+
+        function stopRotator() {
+          if (rotatorInterval) {
+            clearInterval(rotatorInterval);
+            rotatorInterval = null;
+          }
+        }
+
+        startRotator();
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) {
+            stopRotator();
+          } else {
+            startRotator();
+          }
+        });
       }
-
       const items = [
         { emoji: "✨", text: "Never forget the costume for dress-up day again!" },
         { emoji: "📋", text: "Forgot to sign a permission slip? Not anymore!" },

@@ -16,11 +16,12 @@ Push to `main` → Cloudflare Pages auto-deploys. No build command; the root `/`
 - `legal/privacy.html` — Privacy Policy aligned with mobile app data map.
  - `legal/terms.html` — Terms of Service.
 - `legal/account-deletion.html` — Self-serve account deletion guide.
-- `assets/` — Visual assets and store badges:
-  - `hero-phone-mockup.png` — Main dashboard phone mockup.
-  - `card-school-notice.png` — Notice to Event + Prep Tasks transformation mockup.
-  - `card-term-schedule.png` — Whole school term schedule import mockup.
-  - `card-important-people.png` — Tag important people mockup.
+- `assets/` — Visual assets and store badges (optimized JPEGs with WebP fallbacks):
+  - `hero-phone-mockup.jpg` / `.webp` — Main dashboard phone mockup.
+  - `card-school-notice.jpg` / `.webp` — Notice to Event + Prep Tasks transformation mockup.
+  - `card-term-schedule.jpg` / `.webp` — Whole school term schedule import mockup.
+  - `card-important-people.jpg` / `.webp` — Tag important people mockup.
+  - `card-calendar-scanner.jpg` / `.webp` — Calendar prep scanner mockup.
   - `store-google-play.svg` — Scalable Google Play Store badge SVG.
   - `store-app-store.svg` — Scalable Apple App Store badge SVG.
 

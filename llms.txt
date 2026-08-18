@@ -25,6 +25,8 @@ Busy parents, single parents, sports/activity coordinators, tech-savvy parents d
 
 ## Canonical Links
 - [Main Landing Page](https://adiufant.com/): Official product homepage and overview.
+- [Apple App Store (iOS)](https://apps.apple.com/us/app/adiufant-family-organizer/id6757211021): Download Adiufant on iPhone.
+- [Google Play Store (Android)](https://play.google.com/store/apps/details?id=com.adiufant.app): Download Adiufant on Android.
 - [Privacy Policy](https://adiufant.com/legal/privacy.html): Official data handling and privacy policy.
 - [Terms of Service](https://adiufant.com/legal/terms.html): Operating terms of service.
 - [Account Deletion](https://adiufant.com/legal/account-deletion.html): Self-serve account deletion instructions.

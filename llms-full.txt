@@ -106,7 +106,7 @@ graph TD
 
 Adiufant is generally available for iOS and Android:
 
-- **iOS Access (Apple App Store)**: Available on the Apple App Store.
+- **iOS Access (Apple App Store)**: Available on the Apple App Store: [https://apps.apple.com/us/app/adiufant-family-organizer/id6757211021](https://apps.apple.com/us/app/adiufant-family-organizer/id6757211021)
 - **Android Access (Google Play)**: Available on Google Play: [https://play.google.com/store/apps/details?id=com.adiufant.app](https://play.google.com/store/apps/details?id=com.adiufant.app)
 
 ---
@@ -133,6 +133,8 @@ Users can delete their account and associated data directly within the mobile ap
 ## 9. Canonical Links & Web References
 
 - **Official Landing Page**: [https://adiufant.com/](https://adiufant.com/)
+- **Apple App Store (iOS)**: [https://apps.apple.com/us/app/adiufant-family-organizer/id6757211021](https://apps.apple.com/us/app/adiufant-family-organizer/id6757211021)
+- **Google Play Store (Android)**: [https://play.google.com/store/apps/details?id=com.adiufant.app](https://play.google.com/store/apps/details?id=com.adiufant.app)
 - **Privacy Policy**: [https://adiufant.com/legal/privacy.html](https://adiufant.com/legal/privacy.html)
 - **Terms of Service**: [https://adiufant.com/legal/terms.html](https://adiufant.com/legal/terms.html)
 - **Account Deletion**: [https://adiufant.com/legal/account-deletion.html](https://adiufant.com/legal/account-deletion.html)

@@ -30,3 +30,4 @@ Busy parents, single parents, sports/activity coordinators, tech-savvy parents d
 - [Privacy Policy](https://adiufant.com/legal/privacy.html): Official data handling and privacy policy.
 - [Terms of Service](https://adiufant.com/legal/terms.html): Operating terms of service.
 - [Account Deletion](https://adiufant.com/legal/account-deletion.html): Self-serve account deletion instructions.
+- [Beta Testing Program](https://adiufant.com/beta-testing.html): TestFlight iOS and Google Play beta testing guide.

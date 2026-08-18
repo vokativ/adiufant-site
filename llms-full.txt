@@ -138,3 +138,4 @@ Users can delete their account and associated data directly within the mobile ap
 - **Privacy Policy**: [https://adiufant.com/legal/privacy.html](https://adiufant.com/legal/privacy.html)
 - **Terms of Service**: [https://adiufant.com/legal/terms.html](https://adiufant.com/legal/terms.html)
 - **Account Deletion**: [https://adiufant.com/legal/account-deletion.html](https://adiufant.com/legal/account-deletion.html)
+- **Beta Testing Guide**: [https://adiufant.com/beta-testing.html](https://adiufant.com/beta-testing.html)

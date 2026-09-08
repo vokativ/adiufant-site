@@ -3,20 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Adiufant — Manage whatever the day throws at you.</title>
+  <title>Adiufant — Life is full. Your head doesn’t have to be.</title>
   <meta name="description" content="Turn school notices, group chat screenshots, PDFs, and voice notes into reviewed calendar events and prep tasks.">
+  <link rel="icon" href="assets/adiufant-logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/adiufant-logo.png">
   <link rel="canonical" href="https://adiufant.com/">
-
-  <!-- Preload Critical LCP Asset -->
-  <link rel="preload" href="assets/card-school-notice.webp" as="image" type="image/webp">
-  <link rel="preload" href="assets/card-school-notice.jpg" as="image" type="image/jpeg">
 
   <!-- DNS Prefetch for External Store Domains -->
   <link rel="dns-prefetch" href="https://play.google.com">
   <link rel="dns-prefetch" href="https://apps.apple.com">
 
   <!-- OpenGraph -->
-  <meta property="og:title" content="Adiufant — Manage whatever the day throws at you.">
+  <meta property="og:title" content="Adiufant — Life is full. Your head doesn’t have to be.">
   <meta property="og:description" content="Turn school notices, group chat screenshots, PDFs, and voice notes into reviewed calendar events and prep tasks.">
   <meta property="og:url" content="https://adiufant.com/">
   <meta property="og:image" content="https://adiufant.com/assets/card-school-notice.jpg">
@@ -26,1363 +24,610 @@
 
   <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Adiufant — Manage whatever the day throws at you.">
+  <meta name="twitter:title" content="Adiufant — Life is full. Your head doesn’t have to be.">
   <meta name="twitter:description" content="Turn school notices, group chat screenshots, PDFs, and voice notes into reviewed calendar events and prep tasks.">
   <meta name="twitter:image" content="https://adiufant.com/assets/card-school-notice.jpg">
   <!-- Structured Data / JSON-LD -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MobileApplication",
+      "@id": "https://adiufant.com/#app",
+      "name": "Adiufant: Family Organizer",
+      "operatingSystem": "iOS, Android",
+      "applicationCategory": "ProductivityApplication",
+      "description": "Turn school notices, group chat screenshots, PDFs, and voice notes into reviewed calendar events and prep tasks.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0.00",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "author": {
+        "@type": "Organization",
+        "@id": "https://adiufant.com/#organization"
+      },
+      "featureList": [
+        "School notice OCR",
+        "Prep task suggestions",
+        "Important People tags",
+        "Term schedule PDF import",
+        "Calendar prep scanner"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://adiufant.com/#organization",
+      "name": "Vulcanus Holdings, Inc.",
+      "url": "https://adiufant.com/",
+      "logo": "https://adiufant.com/assets/adiufant-logo.png",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "support@adiufant.com",
+        "contactType": "customer support"
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    :root { --ink:#153e32; --muted:#4c685f; --blue:#1b684d; --blue-deep:#114831; --lime:#e1ef77; --line:#cbded5; --paper:#f5fbf6; --demo-bg:#d6edda; --demo-line:#9ebfa8; --highlight:#eff5ae; --heading:"Trebuchet MS",ui-sans-serif,system-ui,sans-serif; --button-radius:16px; --panel-radius:36px; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:100px; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.55; }
+    button,input { font:inherit; }
+    button,a,input { -webkit-tap-highlight-color:transparent; }
+    a { color:inherit; text-underline-offset:4px; }
+    button { cursor:pointer; }
+    button:disabled { cursor:default; }
+    :focus-visible { outline:3px solid var(--blue); outline-offset:5px; }
+    [hidden] { display:none !important; }
+    .wrap { width:min(1200px,calc(100% - 80px)); margin-inline:auto; }
+    .skip { position:fixed; top:12px; left:12px; z-index:100; padding:12px 20px; background:white; transform:translateY(-200%); }
+    .skip:focus { transform:none; }
+    .navbar { position:sticky; top:0; z-index:20; border-bottom:1px solid var(--line); background:var(--paper); backdrop-filter:blur(12px); }
+    .nav-inner { min-height:84px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .logo { font-size:27px; font-weight:850; letter-spacing:-1.3px; text-decoration:none; }
+    .logo span { color:var(--blue); }
+    .nav-links { display:flex; align-items:center; gap:30px; }
+    .nav-links a { font-size:14px; font-weight:650; text-decoration:none; }
+    .nav-links a:hover { color:var(--blue); }
+    .button { display:inline-flex; justify-content:center; align-items:center; gap:16px; min-height:50px; padding:13px 23px; border:1px solid transparent; border-radius:var(--button-radius); font-size:15px; font-weight:750; text-decoration:none; transition:transform .18s,background .18s,box-shadow .18s; }
+    .button:hover { transform:translateY(-2px); }
+    .button-primary { background:var(--blue); color:white; box-shadow:0 4px 0 var(--blue-deep); }
+    .button-primary:hover { background:var(--blue-deep); color:white; }
+    .button-lime { background:var(--lime); color:var(--ink); }
+    .button-outline { border-color:var(--line); background:white; color:var(--ink); }
+    .eyebrow { display:flex; align-items:center; gap:9px; font-size:12px; font-weight:800; letter-spacing:1.7px; text-transform:uppercase; margin:0 0 22px; }
+    .eyebrow-dot { width:8px; height:8px; border-radius:50%; background:var(--blue); }
+    .hero { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:60px; padding-block:65px 72px; }
+    h1 { font-size:clamp(46px,5.6vw,76px); font-weight:800; line-height:1.04; letter-spacing:-4px; margin:0 0 26px; }
+    h1 em { color:var(--blue); font-style:normal; }
+    .hero-description { font-size:18px; max-width:470px; color:var(--muted); margin:0 0 28px; }
+    .hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:22px; }
+    .text-link { font-size:14px; font-weight:750; }
+    .hero-footnote { font-size:13px; color:var(--muted); margin-top:20px; }
+    .demo { background:var(--demo-bg); border:1px solid var(--demo-line); border-radius:var(--panel-radius); padding:24px; position:relative; }
+    .demo-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:18px; }
+    .demo-title { font-size:15px; font-weight:800; margin:0; }
+    .demo-label { background:white; border-radius:50px; padding:4px 9px; color:var(--muted); font-size:12px; white-space:nowrap; }
+    .scenario-picker { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:22px; }
+    .scenario { background:transparent; border:1px solid var(--demo-line); padding:9px 12px; border-radius:100px; font-size:13px; font-weight:650; color:var(--ink); transition:background .2s,transform .2s; }
+    .scenario:hover { background:white; transform:translateY(-1px); }
+    .scenario[aria-pressed="true"] { color:white; background:var(--ink); border-color:var(--ink); }
+    .demo-stage { min-height:340px; }
+    .source-card { background:white; border:1px solid var(--line); border-radius:15px; padding:26px; box-shadow:0 10px 0 -5px white,0 11px 0 -5px var(--demo-line),0 20px 24px -20px var(--ink); transform:rotate(-1.5deg); margin:8px 5px 28px; }
+    .source-meta { display:flex; justify-content:space-between; gap:8px; border-bottom:1px solid var(--line); padding-bottom:14px; margin-bottom:19px; color:var(--muted); font-size:12px; }
+    .source-card h3 { font-size:23px; line-height:1.25; letter-spacing:-.6px; margin:0 0 15px; }
+    .source-card p { font-size:15px; line-height:1.7; margin:0; }
+    mark { color:inherit; background:var(--highlight); padding:1px 3px; border-radius:3px; }
+    .source-signoff { display:block; margin-top:17px; font-size:13px; color:var(--muted); }
+    .demo-action { width:100%; }
+    .demo-hint { text-align:center; font-size:12px; color:var(--muted); margin:13px 0 0; }
+    .result-card { background:white; border:1px solid #c8d9b0; border-radius:16px; padding:21px; }
+    .result-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
+    .result-tag { font-size:12px; font-weight:800; color:#34580f; background:#edf8d8; padding:5px 9px; border-radius:50px; }
+    .reset { padding:4px; border:0; background:transparent; font-size:12px; color:var(--muted); text-decoration:underline; text-underline-offset:3px; }
+    .event-heading { display:flex; gap:13px; align-items:center; margin-bottom:13px; }
+    .date-tile { display:flex; flex-direction:column; align-items:center; justify-content:center; width:53px; flex-shrink:0; min-height:60px; border-radius:10px; background:var(--demo-bg); color:var(--blue); line-height:1.2; }
+    .date-tile span { font-size:11px; font-weight:800; }
+    .date-tile strong { font-size:25px; }
+    .event-heading h3 { font-size:19px; line-height:1.25; margin:0 0 4px; letter-spacing:-.4px; }
+    .event-heading p,.event-location { font-size:13px; color:var(--muted); margin:0; }
+    .prep-label { border-top:1px solid var(--line); padding-top:14px; margin:15px 0 9px; display:flex; justify-content:space-between; font-size:13px; font-weight:800; gap:8px; }
+    .prep-label span { font-weight:500; color:var(--muted); }
+    .task { display:flex; align-items:flex-start; gap:9px; padding-block:7px; font-size:14px; cursor:pointer; }
+    .task input { accent-color:var(--blue); width:17px; height:17px; flex-shrink:0; margin:3px 0 0; }
+    .task input:checked + span { color:var(--muted); text-decoration:line-through; }
+    .task small { display:block; font-size:12px; color:var(--muted); }
+    .result-note { font-size:12px; margin:13px 0 16px; color:var(--muted); }
+    .demo-status { font-size:13px; color:var(--blue-deep); min-height:20px; margin:13px 0 0; text-align:center; }
+    .demo-pop { animation:arrive .45s cubic-bezier(.22,1,.36,1) both; }
+    @keyframes arrive { from { opacity:0; transform:translateY(14px) rotate(1deg); } to { opacity:1; transform:translateY(0) rotate(0); } }
+    .life-strip { border-block:1px solid var(--line); background:white; }
+    .life-strip .wrap { display:flex; align-items:center; justify-content:space-between; gap:18px; padding-block:24px; }
+    .life-strip p { margin:0; font-size:14px; color:var(--muted); }
+    .life-strip strong { color:var(--ink); }
+    .life-item { display:flex; align-items:center; gap:10px; font-size:14px; font-weight:650; }
+    .life-item span { font-size:21px; }
+    .section { padding-block:86px; }
+    .section h2 { font-size:clamp(32px,3.7vw,48px); line-height:1.12; letter-spacing:-1.8px; margin:0 0 20px; }
+    .section-intro { max-width:570px; font-size:17px; color:var(--muted); margin:0; }
+    .section-heading { display:flex; justify-content:space-between; align-items:end; gap:40px; margin-bottom:40px; }
+    .section-heading h2 { max-width:600px; margin-bottom:0; }
+    .section-heading p { font-size:16px; color:var(--muted); max-width:325px; margin:0; }
+    .benefits { display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+    .benefit { border-top:2px solid var(--ink); padding-top:22px; }
+    .benefit-number { font-size:13px; font-weight:750; color:var(--blue); }
+    .benefit h3 { font-size:22px; line-height:1.3; margin:14px 0 12px; letter-spacing:-.5px; }
+    .benefit p { font-size:16px; color:var(--muted); margin:0; }
+    .how { background:var(--ink); color:white; border-radius:var(--panel-radius); padding:50px; display:grid; grid-template-columns:1.15fr .85fr; gap:60px; align-items:center; }
+    .how .eyebrow { color:var(--lime); }
+    .how h2 { max-width:460px; }
+    .steps { list-style:none; padding:0; margin:30px 0 0; display:grid; gap:24px; }
+    .steps li { display:flex; gap:17px; }
+    .step-number { border:1px solid #65778c; border-radius:50%; width:30px; height:30px; display:grid; place-items:center; flex-shrink:0; font-size:13px; color:var(--lime); }
+    .steps h3 { margin:0 0 5px; font-size:17px; }
+    .steps p { margin:0; font-size:15px; color:#c1cddd; max-width:420px; }
+    .product-figure { margin:0; max-width:330px; justify-self:center; }
+    .product-figure img { display:block; width:100%; height:auto; border-radius:18px; }
+    .product-figure figcaption { color:#c1cddd; font-size:12px; text-align:center; margin-top:12px; }
+    .trust { display:grid; grid-template-columns:.9fr 1.1fr; gap:80px; }
+    .trust .section-intro { font-size:16px; }
+    .faq { border-top:1px solid var(--line); }
+    details { border-bottom:1px solid var(--line); }
+    summary { cursor:pointer; padding:22px 32px 22px 0; font-size:17px; font-weight:700; position:relative; list-style:none; }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:'+'; position:absolute; right:3px; top:18px; font-size:24px; font-weight:400; }
+    details[open] summary::after { content:'−'; }
+    details p { margin:0 0 22px; color:var(--muted); font-size:16px; }
+    .download { background:var(--lime); border-radius:var(--panel-radius); padding:58px 45px; text-align:center; position:relative; }
+    .download .eyebrow { justify-content:center; }
+    .download h2 { max-width:660px; margin-inline:auto; }
+    .download p { font-size:17px; max-width:540px; margin:0 auto 26px; }
+    .store-links { display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; }
+    .store-links a { transition:transform .18s; border-radius:8px; }
+    .store-links a:hover { transform:translateY(-3px); }
+    .store-links img { height:48px; width:auto; display:block; }
+    .download .download-note { font-size:13px; margin:20px 0 0; }
+    footer { padding:45px 0 30px; }
+    .footer-top { display:flex; justify-content:space-between; gap:24px; align-items:center; border-bottom:1px solid var(--line); padding-bottom:25px; }
+    .footer-contact { display:flex; gap:22px; font-size:14px; }
+    .footer-bottom { display:flex; align-items:center; justify-content:space-between; gap:25px; padding-top:24px; color:var(--muted); font-size:12px; }
+    .footer-bottom p { margin:0; }
+    .footer-links { display:flex; flex-wrap:wrap; gap:18px; }
+    @media (min-width:1440px) { .hero { padding-block:84px; } }
+    @media (max-width:1050px) { .wrap { width:calc(100% - 48px); } .hero { gap:30px; } h1 { letter-spacing:-2.5px; } .demo { padding:19px; } .scenario { padding:8px 10px; } .how { padding:36px; gap:35px; } .trust { gap:40px; } .life-strip .wrap { flex-wrap:wrap; } }
+    @media (max-width:760px) { .nav-inner { min-height:72px; } .nav-links { gap:16px; } .nav-links .desktop-link { display:none; } .hero { grid-template-columns:1fr; padding-block:40px; gap:32px; } h1 { font-size:clamp(44px,9vw,66px); max-width:600px; } h1 br { display:none; } .hero-description { max-width:540px; } .demo { width:100%; max-width:540px; justify-self:center; } .demo-stage { min-height:0; } .life-strip .wrap { gap:16px 24px; } .life-strip p { width:100%; } .life-item { font-size:13px; } .section { padding-block:55px; } .section-heading { display:block; margin-bottom:30px; } .section-heading p { margin-top:18px; max-width:540px; } .benefits { grid-template-columns:1fr; gap:27px; } .benefit h3 { margin-top:8px; } .how { grid-template-columns:1fr; padding:30px 24px; border-radius:24px; gap:35px; } .product-figure { max-width:290px; } .trust { grid-template-columns:1fr; gap:30px; } .download { padding:40px 24px; border-radius:24px; } .footer-top,.footer-bottom { align-items:flex-start; flex-direction:column; } .footer-contact { flex-wrap:wrap; gap:12px; } }
+    @media (max-width:380px) { .wrap { width:calc(100% - 32px); } .demo { padding:15px; } .source-card { padding:19px; } .scenario { font-size:12px; padding:8px 9px; } .demo-top { flex-wrap:wrap; } .hero-actions { gap:20px; } .logo { font-size:24px; } .nav-links .button { padding:10px 15px; } }
+
+    /* Orchard Club brand and mobile layout. */
+    h1,.section h2 { font-family:var(--heading); }
+    h1 { letter-spacing:-3px; }
+    .demo { box-shadow:8px 8px 0 var(--ink); border:2px solid var(--ink); }
+    .source-card { transform:rotate(1deg); border-radius:18px; }
+    .logo { display:inline-flex; gap:9px; align-items:center; flex-shrink:0; line-height:1; }
+    .logo img { width:46px; height:46px; object-fit:contain; }
+    .logo-word { color:var(--ink) !important; }
+    .hero-mobile-description { display:none; }
+    .footer-top { align-items:center; }
+    .footer-links { gap:12px 25px; font-size:14px; font-weight:650; }
+    .footer-links a { display:inline-flex; align-items:center; min-height:44px; }
+    .footer-contact { font-size:12px; }
+    .footer-contact a { min-height:44px; display:inline-flex; align-items:center; }
+    @media (max-width:760px) {
+      html { scroll-padding-top:76px; }
+      .wrap { width:calc(100% - 32px); }
+      .nav-inner { min-height:62px; gap:12px; }
+      .logo { font-size:24px; gap:6px; }
+      .logo img { width:36px; height:36px; }
+      .nav-links .button { min-height:40px; padding:8px 13px; font-size:13px; gap:8px; }
+      .hero { padding-block:20px 28px; gap:16px; }
+      .hero .eyebrow { display:none; }
+      h1 { font-size:34px; line-height:1.03; letter-spacing:-1.3px; margin-bottom:10px; }
+      h1 br { display:none; }
+      .hero-description,.hero-actions,.hero-footnote { display:none; }
+      .hero-mobile-description { display:block; font-size:15px; line-height:1.4; color:var(--muted); margin:0; max-width:480px; }
+      .demo { padding:15px; border-radius:var(--panel-radius); }
+      .demo-top { margin-bottom:10px; }
+      .demo-title { font-size:14px; }
+      .demo-label { font-size:10px; }
+      .scenario-picker { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin-bottom:13px; }
+      .scenario { font-size:12px; min-height:40px; padding:8px 9px; }
+      .source-card { padding:17px; margin:3px 2px 18px; }
+      .source-meta { font-size:10px; padding-bottom:9px; margin-bottom:11px; }
+      .source-card h3 { font-size:20px; margin-bottom:10px; }
+      .source-card p { font-size:14px; line-height:1.5; }
+      .source-signoff { display:none; }
+      .demo-action { min-height:46px; padding:11px 16px; font-size:14px; }
+      .demo-status { margin-top:11px; font-size:12px; }
+      .demo-hint { margin-top:7px; font-size:11px; }
+      .result-card { padding:16px; }
+      .reset { min-height:32px; }
+      .task { min-height:44px; }
+      .footer-top { align-items:flex-start; gap:15px; }
+      .footer-links { display:grid; grid-template-columns:1fr 1fr; width:100%; gap:0 18px; font-size:14px; }
+      .footer-bottom { gap:8px; padding-top:14px; }
+      .footer-contact { order:1; flex-wrap:wrap; gap:0 18px; }
+      .footer-bottom p { order:2; }
+
+    }
+    @media (max-width:350px) {
+      h1 { font-size:30px; }
+      .demo { padding:12px; }
+      .scenario { padding:7px; font-size:11px; }
+      .source-card { padding:14px; }
+    }
+
+    .source-media { display:block; text-align:center; color:var(--blue); font-size:12px; }
+    .source-media img { display:block; width:100%; height:auto; aspect-ratio:1080 / 790; object-fit:cover; object-position:top; background:#f7f9fc; border:1px solid var(--line); border-radius:8px; }
+    .source-media span { display:block; margin-top:7px; }
+    .event-picker { display:flex; gap:7px; flex-wrap:wrap; margin:0 0 17px; }
+    .event-picker button { font:inherit; font-size:12px; min-height:36px; border:1px solid var(--line); color:var(--ink); border-radius:8px; background:white; padding:6px 10px; }
+    .event-picker button[aria-pressed="true"] { background:var(--ink); color:white; }
+    .task-origin { display:block; font-size:11px; font-weight:750; color:var(--blue); text-decoration:none; }
+    .source-card.chat #source-body { padding:13px; background:var(--demo-bg); border-radius:14px 14px 14px 3px; }
+    .source-card.invite h3 { font-family:Georgia,serif; font-size:28px; color:var(--blue); }
+    .source-card.invite { border-top:6px solid var(--blue); }
+    @media(max-width:760px) { .source-media img { height:140px; aspect-ratio:auto; object-fit:cover; object-position:top; } .source-media span { font-size:11px; margin-top:5px; } .source-card:has(.source-media:not([hidden])) { padding:12px; } .source-card:has(.source-media:not([hidden])) h3 { display:none; } .source-card:has(.source-media:not([hidden])) .source-meta { padding-bottom:6px; margin-bottom:6px; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none !important; transition:none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="navbar">
+    <div class="wrap nav-inner">
+      <a class="logo" href="#" aria-label="Adiufant home"><img src="assets/adiufant-logo.png" alt="" width="46" height="46"><span class="logo-word">adiufant<span>.</span></span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="desktop-link" href="#how-it-works">How it works</a>
+        <a class="desktop-link" href="#privacy">Your privacy</a>
+        <a class="button button-lime" href="#download">Get the app <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> For everything on your plate</p>
+        <h1 id="hero-title">Life is full.<br> Your head<br> <em>doesn’t have<br> to be.</em></h1>
+        <p class="hero-mobile-description">Notices and messages → calendar events and prep tasks. Try an example below.</p>
+        <p class="hero-description">The school notice. The group chat. The thing you promised to remember. Turn it into a calendar event and a plan for what needs doing first.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#playground" id="try-demo">Try a little less chaos <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#download">Get Adiufant</a>
+        </div>
+        <p class="hero-footnote">Made for parents. And anyone with a lot going on.</p>
+      </div>
+      <div class="demo" id="playground" role="region" aria-labelledby="demo-title">
+        <div class="demo-top"><h2 class="demo-title" id="demo-title">Sound like your day?</h2><span class="demo-label">Interactive example</span></div>
+        <div class="scenario-picker" role="group" aria-label="Choose an example">
+          <button type="button" class="scenario" data-scenario="school" aria-pressed="true">🎒 Flyer</button>
+          <button type="button" class="scenario" data-scenario="weekend" aria-pressed="false">🎁 Birthday</button>
+          <button type="button" class="scenario" data-scenario="life" aria-pressed="false">💬 Lunch</button>
+        </div>
+        <div class="demo-stage">
+          <div id="source-view">
+            <article class="source-card" id="source-card">
+              <div class="source-meta"><span id="source-type">School notice</span><span id="source-detail">Photo / image</span></div>
+              <h3 id="source-title">Two dates. One school notice.</h3>
+              <a id="source-media" class="source-media" href="assets/willow-park-demo.png" target="_blank" rel="noopener" aria-label="Open the full Willow Park school notice in a new tab"><picture><source srcset="assets/willow-park-demo.webp" type="image/webp"><img src="assets/willow-park-demo.png" width="1080" height="1440" alt="Willow Park School notice: Sports Day on 17 October and STEM Night on 5 November 2026, with consent, RSVP and project deadlines." decoding="async"></picture><span>Open the full notice ↗</span></a>
+              <p id="source-body" hidden></p>
+              <span class="source-signoff" id="source-signoff" hidden></span>
+            </article>
+            <button type="button" class="button button-primary demo-action" id="organize">Turn this into a plan <span aria-hidden="true">↗</span></button>
+          </div>
+          <div id="result-view" hidden>
+            <article class="result-card">
+              <div class="result-top"><span class="result-tag">✓ Ready for your review</span><button type="button" class="reset" id="show-source">View original</button></div>
+              <div id="event-picker" class="event-picker" role="group" aria-label="Events found in the notice" hidden></div>
+              <div class="event-heading"><div class="date-tile" aria-hidden="true"><span id="event-month">SEP</span><strong id="event-day">18</strong></div><div><h3 id="event-title">Class trip to the museum</h3><p id="event-time">Fri 18 Sep 2026 · 9:00 am</p></div></div>
+              <p class="event-location" id="event-location">City Museum</p>
+              <p class="prep-label">And the bits before it <span id="task-count">0 of 2 done</span></p>
+              <div id="tasks"></div>
+              <p class="result-note">“Suggested” tasks go beyond what’s written. Review and edit them in the app before saving.</p>
+              <button type="button" class="button button-primary demo-action" id="save-demo">Looks good — save example <span aria-hidden="true">✓</span></button>
+            </article>
+          </div>
+        </div>
+        <p class="demo-status" id="demo-status" role="status" aria-live="polite" aria-atomic="true">A little preview of a lighter day.</p>
+        <p class="demo-hint">Nothing is added to your calendar.</p>
+        <noscript><p>The interactive examples need JavaScript. Adiufant turns notices like this into an event and preparation tasks for you to review in the app.</p></noscript>
+      </div>
+    </section>
+    <div class="life-strip"><div class="wrap">
+      <p>Real life doesn’t arrive <strong>neatly organised.</strong></p>
+      <div class="life-item"><span aria-hidden="true">↳</span> Photos &amp; screenshots</div>
+      <div class="life-item"><span aria-hidden="true">↳</span> PDFs &amp; schedules</div>
+      <div class="life-item"><span aria-hidden="true">↳</span> Voice notes</div>
+    </div></div>
+    <section class="section wrap" id="features" aria-labelledby="features-title">
+      <div class="section-heading"><h2 id="features-title">Remembering the date<br> is only half the job.</h2><p>There’s a whole little to-do list hiding behind every plan. Adiufant helps bring it into view.</p></div>
+      <div class="benefits">
+        <article class="benefit"><span class="benefit-number">01 / CATCH IT</span><h3>“Where was that message?”</h3><p>Capture the notice, screenshot or voice note while it’s in front of you. Keep the original attached so the details are easy to check later.</p></article>
+        <article class="benefit"><span class="benefit-number">02 / GET AHEAD</span><h3>“Oh, we need to bring what?”</h3><p>Catch the signed form in the notice, and the birthday gift nobody mentioned. Adiufant also suggests useful preparation from the context, ready for you to review.</p></article>
+        <article class="benefit"><span class="benefit-number">03 / MAKE SPACE</span><h3>“Was that for me or for them?”</h3><p>Tag the people a plan belongs to, review the details and send it to your calendar. A little less to keep in your head.</p></article>
+      </div>
+    </section>
+    <section class="wrap" id="how-it-works" aria-labelledby="how-title">
+      <div class="how section">
+        <div><p class="eyebrow">From “don’t forget” to “got it”</p><h2 id="how-title">Hand over the details.<br> Keep the final say.</h2>
+          <ol class="steps">
+            <li><span class="step-number" aria-hidden="true">1</span><div><h3>Start with what you have</h3><p>A school flyer, chat screenshot, whole term PDF or quick voice note. Share it with Adiufant.</p></div></li>
+            <li><span class="step-number" aria-hidden="true">2</span><div><h3>Review your event and the prep</h3><p>Check dates, places and preparation—both what the source asks for and what Adiufant suggests. Edit the details and tag the people involved.</p></div></li>
+            <li><span class="step-number" aria-hidden="true">3</span><div><h3>Put the plan where you’ll find it</h3><p>Save to Google or Apple Calendar. Already have the event? Scan your calendar for suggested preparation tasks.</p></div></li>
+          </ol>
+        </div>
+        <figure class="product-figure"><picture><source srcset="assets/card-school-notice.webp" type="image/webp"><img src="assets/card-school-notice.jpg" width="1080" height="1920" alt="Adiufant app example: a school sports day notice becomes a reviewable event with tagged people and preparation tasks." loading="lazy" decoding="async"></picture><figcaption>A look inside Adiufant · school notice to reviewed plan</figcaption></figure>
+      </div>
+    </section>
+    <section class="section trust wrap" id="privacy" aria-labelledby="privacy-title">
+      <div><p class="eyebrow">Your life. Your call.</p><h2 id="privacy-title">A helping hand.<br> You’re still in charge.</h2><p class="section-intro">Family plans are personal. You choose what to share and review what Adiufant makes of it.</p></div>
+      <div class="faq" id="faq">
+        <details open><summary>Will it add things without asking?</summary><p>No. You review, edit and approve the events and preparation tasks before saving them to your calendar.</p></details>
+        <details><summary>Is this only for parents?</summary><p>Parents have plenty to juggle, so we started there. You can also use Adiufant for activity schedules, appointments, weekend plans and the everyday commitments that come your way.</p></details>
+        <details><summary>What happens to what I share?</summary><p>Selected content is processed using AI to identify events and preparation tasks. You decide what to share. Read our <a href="legal/privacy.html">Privacy Policy</a> for details about processing, storage and deletion.</p></details>
+        <details><summary>Can I check the original notice later?</summary><p>Yes. Keep the original notice, flyer or screenshot attached to the event so you can go back to the source when you need to.</p></details>
+      </div>
+    </section>
+    <section class="wrap" id="download" aria-labelledby="download-title"><div class="download section">
+      <p class="eyebrow">A little less life admin</p><h2 id="download-title">More room for the day.<br> And the people in it.</h2><p>Give the next school notice, screenshot or “don’t forget” a place to land.</p>
+      <div class="store-links">
+        <a href="https://apps.apple.com/us/app/adiufant-family-organizer/id6757211021" target="_blank" rel="noopener" aria-label="Download Adiufant on the App Store"><img src="assets/store-app-store.svg" alt="Download on the App Store" width="160" height="48"></a>
+        <a href="https://play.google.com/store/apps/details?id=com.adiufant.app" target="_blank" rel="noopener" aria-label="Get Adiufant on Google Play"><img src="assets/store-google-play.svg" alt="Get it on Google Play" width="160" height="48"></a>
+      </div><p class="download-note">Available for iPhone and Android.</p>
+    </div></section>
+  </main>
+  <footer class="wrap">
+    <div class="footer-top">
+      <a class="logo" href="#" aria-label="Adiufant home"><img src="assets/adiufant-logo.png" alt="" width="46" height="46"><span class="logo-word">adiufant<span>.</span></span></a>
+      <nav class="footer-links" aria-label="Footer"><a href="legal/privacy.html">Privacy Policy</a><a href="legal/terms.html">Terms of Service</a><a href="legal/account-deletion.html">Account Deletion</a><a href="beta-testing.html">Beta Testers</a></nav>
+    </div>
+    <div class="footer-bottom"><p>© 2026 Vulcanus Holdings, Inc.</p><div class="footer-contact"><a href="mailto:support@adiufant.com">support@adiufant.com</a><a href="mailto:privacy@adiufant.com">privacy@adiufant.com</a></div></div>
+  </footer>
+  <script>
+    (() => {
+      'use strict';
+      const examples = {
+  "school": {
+    "type": "School notice",
+    "detail": "Photo / image",
+    "title": "Two dates. One school notice.",
+    "body": "",
+    "signoff": "",
+    "format": "flyer",
+    "events": [
       {
-        "@type": "MobileApplication",
-        "@id": "https://adiufant.com/#app",
-        "name": "Adiufant: Family Organizer",
-        "operatingSystem": "iOS, Android",
-        "applicationCategory": "ProductivityApplication",
-        "description": "Turn school notices, group chat screenshots, PDFs, and voice notes into reviewed calendar events and prep tasks.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0.00",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock"
-        },
-        "author": {
-          "@type": "Organization",
-          "@id": "https://adiufant.com/#organization"
-        },
-        "featureList": [
-          "School notice OCR",
-          "Prep task suggestions",
-          "Important People tags",
-          "Term schedule PDF import",
-          "Calendar prep scanner"
+        "event": "Family Sports Day & Picnic",
+        "time": "Sat 17 Oct 2026 · 9:00 am–1:00 pm",
+        "day": "17",
+        "month": "OCT",
+        "location": "School Sports Complex & Main Oval",
+        "tab": "Sports day",
+        "tasks": [
+          {
+            "title": "Submit Sports Day Consent Slip",
+            "when": "By Fri 9 Oct",
+            "origin": "From the notice"
+          },
+          {
+            "title": "Confirm Family Attendance via Parent Portal",
+            "when": "By Mon 12 Oct",
+            "origin": "From the notice"
+          },
+          {
+            "title": "Prepare sports gear and picnic supplies",
+            "when": "Fri 16 Oct · 7:00 pm",
+            "origin": "Suggested timing · pack the night before"
+          }
         ]
       },
       {
-        "@type": "Organization",
-        "@id": "https://adiufant.com/#organization",
-        "name": "Vulcanus Holdings, Inc.",
-        "url": "https://adiufant.com/",
-        "logo": "https://adiufant.com/assets/hero-phone-mockup.jpg",
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "email": "support@adiufant.com",
-          "contactType": "customer support"
-        }
-      },
+        "event": "Annual Science Exhibition & STEM Night",
+        "time": "Thu 5 Nov 2026 · 5:30–8:00 pm",
+        "day": "5",
+        "month": "NOV",
+        "location": "School Main Hall & Science Wing Laboratories",
+        "tab": "STEM night",
+        "tasks": [
+          {
+            "title": "Submit Final Project Summary",
+            "when": "By Fri 30 Oct",
+            "origin": "From the notice"
+          },
+          {
+            "title": "Prepare presentation materials and attire",
+            "when": "Wed 4 Nov · 7:00 pm",
+            "origin": "Suggested timing · pack the night before"
+          }
+        ]
+      }
+    ]
+  },
+  "weekend": {
+    "type": "A birthday invitation",
+    "detail": "",
+    "title": "Sam is turning six!",
+    "body": "Join us at <mark>Riverside Park on Saturday 19 September, 11:00 am</mark>. Come in your favourite costume! <mark>Please RSVP by Wednesday.</mark>",
+    "signoff": "The invitation never mentioned a present.",
+    "format": "invite",
+    "events": [
       {
-        "@type": "FAQPage",
-        "@id": "https://adiufant.com/#faq",
-        "mainEntity": [
+        "event": "Sam’s sixth birthday party",
+        "time": "Sat 19 Sep 2026 · 11:00 am",
+        "day": "19",
+        "month": "SEP",
+        "location": "Riverside Park",
+        "tasks": [
           {
-            "@type": "Question",
-            "name": "How does Adiufant turn school notices into calendar events?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Snap a photo of a school excursion flyer, permission slip, or screenshot. Adiufant extracts event details via OCR and automatically builds your prep checklist with deadline reminders."
-            }
+            "title": "RSVP for Sam’s party",
+            "when": "By Wed 16 Sep",
+            "origin": "From the invitation"
           },
           {
-            "@type": "Question",
-            "name": "What are Adiufant preparation tasks?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Preparation tasks are actionable checklist items automatically created from event details or scanned existing calendar events to ensure you're prepared before deadlines arrive."
-            }
+            "title": "Buy and wrap a birthday present",
+            "when": "Suggested · Fri 18 Sep",
+            "origin": "Suggested prep · because it’s a birthday"
           },
           {
-            "@type": "Question",
-            "name": "How does Adiufant protect family privacy?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Adiufant is built with data protection and family privacy at its core. Your data is encrypted in transit and at rest, never sold, and you maintain complete control over your family's information."
-            }
+            "title": "Set out a favourite costume",
+            "when": "Suggested · Fri 18 Sep evening",
+            "origin": "From the invitation · suggested timing"
+          }
+        ]
+      }
+    ]
+  },
+  "life": {
+    "type": "Making plans in the chat",
+    "detail": "",
+    "title": "Lunch next week?",
+    "body": "Let’s do <mark>lunch on Tuesday 22 September at 12:30 pm</mark>. I’ll pick somewhere near the station and send you the address.",
+    "signoff": "A plan, but not quite all the details.",
+    "format": "chat",
+    "events": [
+      {
+        "event": "Lunch catch-up",
+        "time": "Tue 22 Sep 2026 · 12:30 pm",
+        "day": "22",
+        "month": "SEP",
+        "location": "Near the station · venue to be confirmed",
+        "tasks": [
+          {
+            "title": "Confirm the lunch plans and address",
+            "when": "Suggested · Mon 21 Sep",
+            "origin": "Suggested prep · the venue is still undecided"
           }
         ]
       }
     ]
   }
-  </script>
-  <style>
-    :root {
-      --primary-blue: #4A90E2;
-      --dark-blue: #2A56C6;
-      --accent-green: #9BCC6B;
-      --accent-hover: #87B858;
-      --text-dark: #2A3F5F;
-      --text-muted: #5A6F8F;
-      --border-color: #D6EEF9;
-      --bg-gradient: linear-gradient(180deg, #F4F8FC 0%, #EBF4FC 100%);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    html, body {
-      overflow-x: hidden;
-      width: 100%;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.6;
-      margin: 0;
-      color: var(--text-dark);
-      background: var(--bg-gradient);
-      min-height: 100vh;
-    }
-
-    /* Sticky Navigation */
-    header.navbar {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .nav-container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 16px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .logo {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--dark-blue);
-      text-decoration: none;
-      letter-spacing: -0.5px;
-    }
-
-    .logo-dot {
-      color: var(--accent-green);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .nav-links a {
-      color: var(--text-dark);
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 15px;
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--dark-blue);
-      text-decoration: none;
-    }
-
-    .nav-cta {
-      display: inline-block;
-      padding: 8px 18px;
-      border-radius: 8px;
-      background: var(--accent-green);
-      color: #1A2B4C !important;
-      font-weight: 700;
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-
-    .nav-cta:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 10px rgba(155, 204, 107, 0.3);
-    }
-
-    /* Hero Section */
-    .hero {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 24px 20px 48px;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 48px;
-      align-items: center;
-    }
-
-    .hero-tagline {
-      font-family: -apple-system, BlinkMacSystemFont, "Chalkboard SE", "Comic Neue", "Comic Sans MS", "Segoe UI", Roboto, cursive, sans-serif;
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--dark-blue);
-      margin: 0 0 20px 0;
-      line-height: 1.4;
-      min-height: 52px;
-      display: flex;
-      align-items: center;
-    }
-
-    .typewriter-emoji {
-      font-style: normal;
-      display: inline-block;
-      margin-right: 6px;
-    }
-
-    .typewriter-text {
-      font-style: italic;
-    }
-
-    .typewriter-cursor {
-      display: inline-block;
-      margin-left: 2px;
-      font-weight: 400;
-      font-style: normal;
-      color: var(--dark-blue);
-      animation: typewriterCursor 0.8s infinite;
-    }
-
-    @keyframes typewriterCursor {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0; }
-    }
-
-    .hero-left h1 {
-      font-size: 48px;
-      line-height: 1.15;
-      color: var(--dark-blue);
-      margin: 0 0 16px 0;
-      font-weight: 800;
-      letter-spacing: -1px;
-    }
-
-    .hero-subhead {
-      font-size: 19px;
-      line-height: 1.5;
-      color: var(--text-dark);
-      margin: 0 0 16px 0;
-      opacity: 0.9;
-    }
-
-    .hero-ctas {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      align-items: center;
-    }
-
-    .store-badge {
-      display: inline-block;
-      transition: transform 0.2s ease, filter 0.2s ease;
-    }
-
-    .store-badge:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.05);
-    }
-
-    .store-badge img {
-      height: 48px;
-      width: auto;
-      display: block;
-    }
-
-    /* Hero Phone Mockup */
-    .hero-mockup-wrapper {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .phone-frame {
-      position: relative;
-      max-width: 380px;
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      border-radius: 24px;
-      box-shadow: 0 20px 40px rgba(42, 86, 198, 0.15), 0 2px 10px rgba(0, 0, 0, 0.05);
-      border: 4px solid #1E293B;
-      background: #1E293B;
-      overflow: hidden;
-    }
-
-    .phone-frame .hero-rotator-picture {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      opacity: 0;
-      transition: opacity 0.8s ease-in-out;
-      border-radius: 20px;
-      overflow: hidden;
-      will-change: opacity;
-    }
-
-    .phone-frame .hero-rotator-picture.active {
-      opacity: 1;
-    }
-
-    .phone-frame .hero-rotator-img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-    }
-
-    main { max-width:1140px; margin:32px auto; padding:0 20px; }
-    
-    .section-header {
-      margin-bottom: 36px;
-      text-align: center;
-    }
-
-    .section-title {
-      font-size: 32px;
-      font-weight: 800;
-      color: var(--dark-blue);
-      margin: 0 0 12px 0;
-      letter-spacing: -0.5px;
-    }
-
-    .section-subtitle {
-      font-size: 18px;
-      color: var(--text-muted);
-      max-width: 680px;
-      margin: 0 auto;
-      line-height: 1.5;
-    }
-
-    /* Off-screen Rendering Optimization */
-    .mental-load,
-    .features,
-    .how-it-works,
-    .privacy-trust,
-    .download-cta,
-      content-visibility: auto;
-      contain-intrinsic-size: auto 300px;
-    }
-
-    /* Mental Load Callout Section */
-    .mental-load {
-      max-width: 1140px;
-      margin: 48px auto;
-      padding: 0;
-      text-align: center;
-    }
-
-    .mental-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .mental-card {
-      background: #ffffff;
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 28px 24px;
-      text-align: left;
-      box-shadow: 0 4px 14px rgba(42, 86, 198, 0.05);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .mental-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--primary-blue);
-      box-shadow: 0 8px 24px rgba(74, 144, 226, 0.12);
-    }
-
-    .mental-icon {
-      font-size: 32px;
-      margin-bottom: 16px;
-      display: inline-block;
-      line-height: 1;
-    }
-
-    .mental-card h3 {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--dark-blue);
-      margin: 0 0 10px 0;
-    }
-
-    .mental-card p {
-      font-size: 15px;
-      color: var(--text-muted);
-      margin: 0;
-      line-height: 1.5;
-    }
-
-    /* Feature Showcase Section */
-    .features {
-      max-width: 1140px;
-      margin: 64px auto;
-      padding: 0;
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 32px;
-    }
-
-    .feature-card {
-      background: #ffffff;
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 6px 20px rgba(42, 86, 198, 0.06);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .feature-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent-green);
-      box-shadow: 0 10px 28px rgba(42, 86, 198, 0.12);
-    }
-
-    .feature-card-image {
-      width: 100%;
-      height: 280px;
-      background: #F4F8FC;
-      border-bottom: 1px solid var(--border-color);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .feature-card-image picture,
-    .feature-card-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-    }
-    .feature-card-placeholder {
-      width: 100%;
-      min-height: 220px;
-      padding: 24px;
-      background: linear-gradient(135deg, #EBF4FC 0%, #D6EEF9 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 12px;
-    }
-
-    .placeholder-badge {
-      background: #ffffff;
-      color: var(--dark-blue);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 6px 14px;
-      border-radius: 20px;
-      box-shadow: 0 2px 8px rgba(42, 86, 198, 0.1);
-      border: 1px solid var(--border-color);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .placeholder-visual {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 16px 20px;
-      width: 90%;
-      box-shadow: 0 4px 12px rgba(42, 86, 198, 0.08);
-      border: 1px solid rgba(74, 144, 226, 0.2);
-      text-align: left;
-    }
-
-    .placeholder-visual-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--dark-blue);
-      margin-bottom: 8px;
-    }
-
-    .placeholder-visual-sub {
-      font-size: 13px;
-      color: #166534;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 600;
-      margin-left: 24px;
-    }
-
-    .feature-card-content {
-      padding: 28px 24px;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-
-    .feature-card-content h3 {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--dark-blue);
-      margin: 0 0 10px 0;
-    }
-
-    .feature-card-content p {
-      font-size: 15px;
-      color: var(--text-muted);
-      margin: 0;
-      line-height: 1.55;
-    }
-
-    a { color: var(--dark-blue); text-decoration: none; }
-    a:hover { color: #1E40AF; text-decoration: underline; }
-
-    /* How It Works Section */
-    .how-it-works {
-      max-width: 1140px;
-      margin: 64px auto;
-      padding: 0;
-    }
-
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-
-    .step-card {
-      background: #ffffff;
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 28px 20px;
-      text-align: center;
-      box-shadow: 0 4px 14px rgba(42, 86, 198, 0.05);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .step-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--primary-blue);
-      box-shadow: 0 8px 24px rgba(74, 144, 226, 0.12);
-    }
-
-    .step-number {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--dark-blue);
-      color: #ffffff;
-      font-size: 18px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 16px;
-    }
-    .step-card h3 {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--dark-blue);
-      margin: 0 0 10px 0;
-    }
-
-    .step-card p {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin: 0;
-      line-height: 1.5;
-    }
-
-    /* Privacy & Trust Section */
-    .privacy-trust {
-      max-width: 1140px;
-      margin: 64px auto;
-      padding: 44px 32px;
-      background: linear-gradient(135deg, #ffffff 0%, #F4F8FC 100%);
-      border: 1px solid var(--border-color);
-      border-radius: 24px;
-      box-shadow: 0 6px 20px rgba(42, 86, 198, 0.05);
-    }
-
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .trust-card {
-      background: #ffffff;
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 24px;
-      text-align: left;
-      box-shadow: 0 2px 8px rgba(42, 86, 198, 0.04);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .trust-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent-green);
-    }
-
-    .trust-icon {
-      font-size: 28px;
-      margin-bottom: 12px;
-      line-height: 1;
-    }
-
-    .trust-card h3 {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--dark-blue);
-      margin: 0 0 8px 0;
-    }
-
-    .trust-card p {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin: 0;
-      line-height: 1.5;
-    }
-
-    /* Download CTA Section */
-    .download-cta {
-      max-width: 1140px;
-      margin: 64px auto;
-      padding: 56px 24px;
-      background: linear-gradient(135deg, var(--dark-blue) 0%, #1A3E99 100%);
-      border-radius: 24px;
-      color: #ffffff;
-      text-align: center;
-      box-shadow: 0 12px 36px rgba(42, 86, 198, 0.2);
-    }
-
-    .download-container {
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    .download-cta h2 {
-      font-size: 36px;
-      font-weight: 800;
-      color: #ffffff;
-      margin: 0 0 16px 0;
-      letter-spacing: -0.5px;
-    }
-
-    .download-cta p {
-      font-size: 18px;
-      color: rgba(255, 255, 255, 0.9);
-      margin: 0 0 32px 0;
-      line-height: 1.5;
-    }
-
-    .download-ctas {
-      justify-content: center;
-    }
-
-    /* Support & Contact Section */
-    .support-contact {
-      max-width: 1140px;
-      margin: 48px auto 64px;
-      padding: 36px 24px;
-      background: #ffffff;
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      text-align: center;
-      box-shadow: 0 4px 14px rgba(42, 86, 198, 0.04);
-    }
-
-    .support-container {
-      max-width: 640px;
-      margin: 0 auto;
-    }
-
-    .support-contact h2 {
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--dark-blue);
-      margin: 0 0 8px 0;
-      letter-spacing: -0.5px;
-    }
-
-    .support-contact p {
-      font-size: 15px;
-      color: var(--text-muted);
-      margin: 0 0 20px 0;
-    }
-
-    .support-emails {
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .support-item {
-      font-size: 15px;
-      color: var(--text-dark);
-      background: var(--bg-gradient);
-      padding: 10px 18px;
-      border-radius: 12px;
-      border: 1px solid var(--border-color);
-    }
-
-    .support-label {
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-right: 6px;
-    }
-
-    /* Footer */
-    footer { 
-      border-top: 1px solid var(--border-color); 
-      padding: 40px 20px; 
-      color: var(--text-muted); 
-      font-size: 14px; 
-      text-align: center;
-      background: #ffffff;
-    }
-
-    .footer-container {
-      max-width: 1140px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-    }
-
-    .footer-links a {
-      color: var(--text-muted);
-    }
-
-    .footer-copy {
-      font-size: 13px;
-      color: #475569;
-      margin-top: 12px;
-    }
-
-    .footer-links a:hover {
-      color: var(--dark-blue);
-      text-decoration: underline;
-    }
-    .footer-divider {
-      color: var(--border-color);
-      font-size: 12px;
-    }
-
-    .footer-company {
-      margin: 0;
-      color: var(--text-muted);
-    }
-
-    .footer-copy {
-      margin: 0;
-      font-size: 13px;
-      opacity: 0.8;
-    }
-
-    /* Responsive */
-    @media (max-width: 868px) {
-      .hero {
-        display: flex;
-        flex-direction: column;
-        gap: 28px;
-        padding: 16px 16px 36px;
-        text-align: center;
+};
+      const byId = id => document.getElementById(id);
+      const noticeLink = byId('source-media');
+      const noticeImage = noticeLink.querySelector('img');
+      // Reuse the format selected by <picture> for the full-size notice.
+      const syncNoticeLink = () => {
+        if (noticeImage.currentSrc) noticeLink.href = noticeImage.currentSrc;
+      };
+      noticeImage.addEventListener('load', syncNoticeLink);
+      noticeLink.addEventListener('click', syncNoticeLink);
+      syncNoticeLink();
+      const choices = Array.from(document.querySelectorAll('[data-scenario]'));
+      let selected = 'school';
+      let eventIndex = 0;
+      let completed = [];
+      let saved = [];
+      const source = byId('source-view');
+      const result = byId('result-view');
+      const status = byId('demo-status');
+      function showSource(announce = false) {
+        source.hidden = false;
+        result.hidden = true;
+        if (announce) status.textContent = 'Original example. Turn it into a plan whenever you’re ready.';
       }
-
-      .hero-tagline {
-        font-size: 15px;
-        margin-bottom: 16px;
-        min-height: 46px;
-        justify-content: center;
-        text-align: center;
-      }
-
-      .hero-left h1 {
-        font-size: 32px;
-        line-height: 1.2;
-        margin-bottom: 12px;
-      }
-
-      .hero-subhead {
-        font-size: 16px;
-        margin-bottom: 24px;
-      }
-
-      .hero-ctas {
-        justify-content: center;
-        gap: 12px;
-      }
-
-      .store-badge img {
-        height: 42px;
-      }
-
-      .hero-mockup-wrapper {
-        width: 100%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        margin-top: 8px;
-      }
-
-      .phone-frame {
-        max-width: 290px;
-        width: 100%;
-        border-radius: 32px;
-        border: 6px solid #1E293B;
-        background: #1E293B;
-        box-shadow: 0 16px 36px rgba(42, 86, 198, 0.15);
-        margin: 0 auto;
-      }
-
-      .nav-container {
-        padding: 12px 16px;
-      }
-
-      .nav-links {
-        gap: 12px;
-      }
-
-      .nav-links li:not(:last-child) {
-        display: none;
-      }
-
-      .nav-cta {
-        padding: 8px 14px;
-        font-size: 14px;
-      }
-
-      .mental-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-        padding: 0 4px;
-      }
-
-      .mental-card {
-        padding: 20px 18px;
-      }
-
-      .features-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-        padding: 0 4px;
-      }
-
-      .feature-card-image {
-        height: 240px;
-      }
-
-      .feature-card-content {
-        padding: 20px 18px;
-      }
-
-      .steps-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-        padding: 0 4px;
-      }
-
-      .step-card {
-        padding: 20px 16px;
-      }
-
-      .trust-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
-
-      .trust-card {
-        padding: 20px 16px;
-      }
-
-      .privacy-trust {
-        padding: 28px 16px;
-        margin: 40px auto;
-      }
-
-      .download-cta {
-        padding: 36px 16px;
-        margin: 40px auto;
-      }
-
-      .download-cta h2 {
-        font-size: 26px;
-      }
-
-      .download-cta p {
-        font-size: 15px;
-      }
-
-      .support-contact {
-        padding: 28px 16px;
-        margin: 36px auto 48px;
-      }
-
-      .support-emails {
-        flex-direction: column;
-        gap: 10px;
-      }
-
-      .section-title {
-        font-size: 24px;
-      }
-
-      .section-subtitle {
-        font-size: 15px;
-      }
-    }
-
-    @media (max-width: 360px) {
-      .hero-left h1 {
-        font-size: 26px;
-      }
-
-      .hero-subhead {
-        font-size: 15px;
-      }
-
-      .phone-frame {
-        max-width: 240px;
-        border-width: 5px;
-        border-radius: 26px;
-      }
-
-      .feature-card-image {
-        height: 200px;
-      }
-    }
-  </style>
-</head>
-<body>
-  <header class="navbar">
-    <div class="nav-container">
-      <a href="#" class="logo">Adiufant<span class="logo-dot">.</span></a>
-      <nav>
-        <ul class="nav-links">
-          <li><a href="#features">Features</a></li>
-          <li><a href="#how-it-works">How It Works</a></li>
-          <li><a href="#privacy">Privacy</a></li>
-          <li><a href="#download" class="nav-cta">Get App</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero" id="hero">
-      <div class="hero-left">
-        <h1>Manage whatever the day throws at you.</h1>
-        <p class="hero-subhead">Turn school notices, group chat screenshots, activity schedules, and voice notes into calm, reviewed calendar events and prep tasks.</p>
-        <p class="hero-tagline" aria-label="Rotated parent reminders">
-          <span id="typewriterEmoji" class="typewriter-emoji" aria-hidden="true"></span><span id="typewriterText" class="typewriter-text"></span><span class="typewriter-cursor" id="typewriterCursor" aria-hidden="true">|</span>
-        </p>
-        <div class="hero-ctas">
-          <a href="https://play.google.com/store/apps/details?id=com.adiufant.app" class="store-badge" target="_blank" rel="noopener" aria-label="Get it on Google Play">
-            <img src="assets/store-google-play.svg" alt="Get it on Google Play" width="160" height="48" decoding="async" fetchpriority="high">
-          </a>
-          <a href="https://apps.apple.com/us/app/adiufant-family-organizer/id6757211021" class="store-badge" target="_blank" rel="noopener" aria-label="Download on the App Store">
-            <img src="assets/store-app-store.svg" alt="Download on the App Store" width="160" height="48" decoding="async" fetchpriority="high">
-          </a>
-        </div>
-      </div>
-      <div class="hero-right hero-mockup-wrapper">
-        <div class="phone-frame" id="heroImageRotator">
-          <picture id="heroPictureA" class="hero-rotator-picture active">
-            <source id="heroSourceA" srcset="assets/card-school-notice.webp" type="image/webp">
-            <img id="heroImageA" src="assets/card-school-notice.jpg" alt="Turn school notices into reviewed events" class="hero-rotator-img" fetchpriority="high" decoding="async" width="1080" height="1920">
-          </picture>
-          <picture id="heroPictureB" class="hero-rotator-picture">
-            <source id="heroSourceB" srcset="assets/card-term-schedule.webp" type="image/webp">
-            <img id="heroImageB" src="assets/card-term-schedule.jpg" alt="Import whole school term schedules" class="hero-rotator-img" decoding="async" width="1080" height="1920">
-          </picture>
-        </div>
-      </div>
-    </section>
-    <section class="mental-load" id="problem">
-      <div class="section-header">
-        <h2 class="section-title">The Parent Mental Load is Real</h2>
-        <p class="section-subtitle">School emails, group chats, term dates, and lost permission slips — managing family logistics is a full-time job.</p>
-      </div>
-      <div class="mental-grid">
-        <div class="mental-card">
-          <div class="mental-icon">💬</div>
-          <h3>Scattered Communication</h3>
-          <p>Important dates trapped across school emails, WhatsApp parent groups, printed flyers, and verbal reminders.</p>
-        </div>
-        <div class="mental-card">
-          <div class="mental-icon">🧠</div>
-          <h3>The Hidden Prep Work</h3>
-          <p>It's not just remembering the event date — it's packing gear, buying costumes, preparing lunches, and signing forms beforehand.</p>
-        </div>
-        <div class="mental-card">
-          <div class="mental-icon">👥</div>
-          <h3>Whose Turn Is It?</h3>
-          <p>Tracking multiple kids' schedules without clear delegation leads to confusion, missed deadlines, and morning scrambles.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="features" id="features">
-      <div class="section-header">
-        <h2 class="section-title">From Chaos to Reviewed Family Plans</h2>
-        <p class="section-subtitle">Turn notices, screenshots, PDFs, and voice notes into reviewed calendar events with ready-to-go prep tasks.</p>
-      </div>
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-card-image">
-            <picture>
-              <source srcset="assets/card-school-notice.webp" type="image/webp">
-              <img src="assets/card-school-notice.jpg" alt="Notice to Event and Prep Tasks transformation mockup" loading="lazy" decoding="async" width="1080" height="1920">
-            </picture>
-          </div>
-          <div class="feature-card-content">
-            <h3>From Notice to Event + Prep Tasks</h3>
-            <p>Snap a photo of a school excursion flyer or permission slip. Adiufant extracts event details and automatically builds your prep checklist with deadline reminders.</p>
-          </div>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-card-image">
-            <picture>
-              <source srcset="assets/card-term-schedule.webp" type="image/webp">
-              <img src="assets/card-term-schedule.jpg" alt="Whole term and schedule import mockup" loading="lazy" decoding="async" width="1080" height="1920">
-            </picture>
-          </div>
-          <div class="feature-card-content">
-            <h3>Whole Term &amp; Schedule Import</h3>
-            <p>Upload multi-page school term calendars or PDF activity schedules. Adiufant parses all dates into a reviewable checklist ready to export to your calendar in one tap.</p>
-          </div>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-card-image">
-            <picture>
-              <source srcset="assets/card-important-people.webp" type="image/webp">
-              <img src="assets/card-important-people.jpg" alt="Tag important people and family members mockup" loading="lazy" decoding="async" width="1080" height="1920">
-            </picture>
-          </div>
-          <div class="feature-card-content">
-            <h3>Tag Important People</h3>
-            <p>Assign events and prep duties to specific family members. Color-coded tags keep track of which child needs to be where so everyone stays in sync.</p>
-          </div>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-card-image">
-            <div class="feature-card-placeholder">
-              <div class="placeholder-badge">
-                <span>🗓️</span> Smart Calendar Scan
-              </div>
-              <div class="placeholder-visual">
-                <div class="placeholder-visual-item">
-                  <span>📅</span> Soccer Tournament — Sat 9:00 AM
-                </div>
-                <div class="placeholder-visual-sub">
-                  <span>✓</span> Suggested prep: Pack uniform &amp; water (Fri 6:00 PM)
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="feature-card-content">
-            <h3>Prep Calendar Events You Already Have</h3>
-            <p>Scan your existing Google or Apple Calendar events. Adiufant detects upcoming commitments and automatically suggests prep tasks before it's too late.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="how-it-works" id="how-it-works">
-      <div class="section-header">
-        <h2 class="section-title">How Adiufant Works</h2>
-        <p class="section-subtitle">Four simple steps to turn scattered school notices, emails, and voice notes into clear, reviewed family plans.</p>
-      </div>
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-number">1</div>
-          <h3>1. Capture or Share</h3>
-          <p>Snap a photo of school flyers, forward emails, screenshot group chats, or record a quick voice note.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-number">2</div>
-          <h3>2. Review &amp; Inspect</h3>
-          <p>Adiufant automatically extracts dates, locations, and details so you can inspect everything before saving.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-number">3</div>
-          <h3>3. Customize &amp; Tag</h3>
-          <p>Assign prep tasks to family members, color-code by child, and add custom notes or reminders.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-number">4</div>
-          <h3>4. Save to Calendar</h3>
-          <p>Export events directly to Google or Apple Calendar with attached prep checklists to keep everyone on track.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="privacy-trust" id="privacy">
-      <div class="section-header">
-        <h2 class="section-title">You Stay in Control</h2>
-        <p class="section-subtitle">We design Adiufant around data protection, transparency, and family privacy.</p>
-      </div>
-      <div class="trust-grid">
-        <div class="trust-card">
-          <div class="trust-icon">🛡️</div>
-          <h3>Review Before Saving</h3>
-          <p>Nothing lands on your main calendar automatically. You inspect, edit, and approve every event and prep task before it's saved.</p>
-        </div>
-        <div class="trust-card">
-          <div class="trust-icon">🔒</div>
-          <h3>Privacy-First</h3>
-          <p>Your family data is encrypted in transit and at rest. We never sell your personal information, display ads, or track you across apps.</p>
-        </div>
-        <div class="trust-card">
-          <div class="trust-icon">📷</div>
-          <h3>Original Source Media</h3>
-          <p>Keep your original notices, flyers, and screenshots attached to calendar events for quick verification whenever you need them.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="download-cta" id="download">
-      <div class="download-container">
-        <h2>Ready for Less Scramble?</h2>
-        <p>Join parents turning scattered school notices and group chat chaos into calm, reviewed family plans.</p>
-        <div class="hero-ctas download-ctas">
-          <a href="https://play.google.com/store/apps/details?id=com.adiufant.app" class="store-badge" target="_blank" rel="noopener" aria-label="Get it on Google Play">
-            <img src="assets/store-google-play.svg" alt="Get it on Google Play" width="160" height="48" loading="lazy" decoding="async">
-          </a>
-          <a href="https://apps.apple.com/us/app/adiufant-family-organizer/id6757211021" class="store-badge" target="_blank" rel="noopener" aria-label="Download on the App Store">
-            <img src="assets/store-app-store.svg" alt="Download on the App Store" width="160" height="48" loading="lazy" decoding="async">
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="support-contact">
-      <div class="support-container">
-        <h2>Support &amp; Contact</h2>
-        <p>Have questions or feedback? We're here to help your family schedules run smoothly.</p>
-        <div class="support-emails">
-          <div class="support-item">
-            <span class="support-label">Support:</span>
-            <a href="mailto:support@adiufant.com">support@adiufant.com</a>
-          </div>
-          <div class="support-item">
-            <span class="support-label">Privacy:</span>
-            <a href="mailto:privacy@adiufant.com">privacy@adiufant.com</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="footer-container">
-      <div class="footer-links">
-        <a href="legal/privacy.html">Privacy Policy</a>
-        <span class="footer-divider">•</span>
-        <a href="legal/terms.html">Terms of Service</a>
-        <span class="footer-divider">•</span>
-        <a href="legal/account-deletion.html">Account Deletion</a>
-        <span class="footer-divider">•</span>
-        <a href="beta-testing.html">Beta Testers</a>
-      </div>
-      <p class="footer-company">Adiufant is a product by Vulcanus Holdings, Inc.</p>
-      <p class="footer-copy">&copy; 2026 Vulcanus Holdings, Inc. All rights reserved.</p>
-    </div>
-  </footer>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      const graphics = [
-        { jpg: "assets/card-school-notice.jpg", webp: "assets/card-school-notice.webp", alt: "Turn school notices into reviewed events" },
-        { jpg: "assets/card-term-schedule.jpg", webp: "assets/card-term-schedule.webp", alt: "Import whole school term schedules" },
-        { jpg: "assets/card-important-people.jpg", webp: "assets/card-important-people.webp", alt: "Tag important people and family members" },
-        { jpg: "assets/card-calendar-scanner.jpg", webp: "assets/card-calendar-scanner.webp", alt: "Scan existing calendars for prep tasks" }
-      ];
-
-      // Preload rotator assets into memory
-      graphics.forEach(g => {
-        const iJpg = new Image();
-        iJpg.src = g.jpg;
-        const iWebp = new Image();
-        iWebp.src = g.webp;
-      });
-
-      const picA = document.getElementById('heroPictureA');
-      const picB = document.getElementById('heroPictureB');
-      const srcA = document.getElementById('heroSourceA');
-      const srcB = document.getElementById('heroSourceB');
-      const imgA = document.getElementById('heroImageA');
-      const imgB = document.getElementById('heroImageB');
-
-      if (picA && picB && !prefersReducedMotion) {
-        let graphicIdx = 0;
-        let activePic = picA;
-        let inactivePic = picB;
-        let activeSrc = srcA;
-        let inactiveSrc = srcB;
-        let activeImg = imgA;
-        let inactiveImg = imgB;
-        let rotatorInterval = null;
-
-        function startRotator() {
-          if (rotatorInterval) return;
-          rotatorInterval = setInterval(() => {
-            const nextIdx = (graphicIdx + 1) % graphics.length;
-            const nextGraphic = graphics[nextIdx];
-
-            if (inactiveSrc) inactiveSrc.srcset = nextGraphic.webp;
-            if (inactiveImg) {
-              inactiveImg.src = nextGraphic.jpg;
-              inactiveImg.alt = nextGraphic.alt;
-            }
-
-            inactivePic.classList.add('active');
-            activePic.classList.remove('active');
-
-            const tempPic = activePic;
-            activePic = inactivePic;
-            inactivePic = tempPic;
-
-            const tempSrc = activeSrc;
-            activeSrc = inactiveSrc;
-            inactiveSrc = tempSrc;
-
-            const tempImg = activeImg;
-            activeImg = inactiveImg;
-            inactiveImg = tempImg;
-
-            graphicIdx = nextIdx;
-          }, 6000);
-        }
-
-        function stopRotator() {
-          if (rotatorInterval) {
-            clearInterval(rotatorInterval);
-            rotatorInterval = null;
-          }
-        }
-
-        startRotator();
-
-        document.addEventListener('visibilitychange', () => {
-          if (document.hidden) {
-            stopRotator();
-          } else {
-            startRotator();
-          }
+      function selectExample(key) {
+        selected = key;
+        const example = examples[key];
+        choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.scenario === key)));
+        ['type', 'detail', 'title', 'signoff'].forEach(field => {
+          byId('source-' + field).textContent = example[field];
+          byId('source-' + field).hidden = !example[field];
         });
+        // Authored demo markup only. Personal details from golden fixtures are not published.
+        byId('source-body').innerHTML = example.body;
+        byId('source-body').hidden = example.format === 'flyer';
+        byId('source-media').hidden = example.format !== 'flyer';
+        byId('source-card').className = 'source-card ' + example.format;
+        showSource();
+        status.textContent = example.type + '. Ready to turn it into a plan.';
       }
-      const items = [
-        { emoji: "✨", text: "Never forget the costume for dress-up day again!" },
-        { emoji: "📋", text: "Forgot to sign a permission slip? Not anymore!" },
-        { emoji: "⚽", text: "Prepare Saturday morning cleats on Friday. Every time!" },
-        { emoji: "📅", text: "10-week school term calendar — prepped over coffee!" },
-        { emoji: "🥪", text: "Chatted about a Friday meetup — in your calendar in 10 seconds!" },
-        { emoji: "🗣️", text: "Quick voice note idea — in your calendar immediately!" }
-      ];
-
-      const emojiEl = document.getElementById('typewriterEmoji');
-      const textEl = document.getElementById('typewriterText');
-      const cursorEl = document.getElementById('typewriterCursor');
-      if (!textEl) return;
-      if (prefersReducedMotion) {
-        if (cursorEl) cursorEl.style.display = 'none';
-        textEl.style.transition = 'opacity 0.8s ease-in-out';
-        if (emojiEl) emojiEl.style.transition = 'opacity 0.8s ease-in-out';
-        let currentIndex = 0;
-        if (emojiEl) emojiEl.textContent = items[0].emoji;
-        textEl.textContent = items[0].text;
-
-        setInterval(() => {
-          textEl.style.opacity = '0';
-          if (emojiEl) emojiEl.style.opacity = '0';
-          setTimeout(() => {
-            currentIndex = (currentIndex + 1) % items.length;
-            if (emojiEl) emojiEl.textContent = items[currentIndex].emoji;
-            textEl.textContent = items[currentIndex].text;
-            textEl.style.opacity = '1';
-            if (emojiEl) emojiEl.style.opacity = '1';
-          }, 800);
-        }, 5800);
-        return;
+      choices.forEach(button => button.addEventListener('click', () => selectExample(button.dataset.scenario)));
+      function renderEvent() {
+        const example = examples[selected].events[eventIndex];
+        byId('event-title').textContent = example.event;
+        byId('event-time').textContent = example.time;
+        byId('event-day').textContent = example.day;
+        byId('event-month').textContent = example.month;
+        byId('event-location').textContent = example.location;
+        const picker = byId('event-picker');
+        picker.replaceChildren();
+        picker.hidden = examples[selected].events.length < 2;
+        examples[selected].events.forEach((event, index) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = event.tab || event.event;
+          button.setAttribute('aria-pressed', String(index === eventIndex));
+          button.addEventListener('click', () => {
+            eventIndex = index;
+            renderEvent();
+            picker.children[index].focus({preventScroll:true});
+            status.textContent = event.event + '. ' + event.tasks.length + ' preparation tasks to review.';
+          });
+          picker.append(button);
+        });
+        const tasks = byId('tasks');
+        tasks.replaceChildren();
+        example.tasks.forEach((task, index) => {
+          const label = document.createElement('label');
+          label.className = 'task';
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = completed[eventIndex].has(index);
+          checkbox.dataset.task = index;
+          const text = document.createElement('span');
+          text.textContent = task.title;
+          const origin = document.createElement('span');
+          origin.className = 'task-origin';
+          origin.textContent = task.origin;
+          const when = document.createElement('small');
+          when.textContent = task.when;
+          text.append(origin, when);
+          label.append(checkbox, text);
+          tasks.append(label);
+        });
+        byId('task-count').textContent = completed[eventIndex].size + ' of ' + example.tasks.length + ' done';
+        byId('save-demo').disabled = saved[eventIndex];
+        byId('save-demo').textContent = saved[eventIndex] ? 'Example saved ✓' : 'Looks good — save example ✓';
       }
-
-      let phraseIndex = 0;
-      let charIndex = 0;
-      let isDeleting = false;
-
-      const typeSpeed = 45;
-      const deleteSpeed = 25;
-      const readPause = 3000;
-      const nextPause = 400;
-
-      function tick() {
-        const currentItem = items[phraseIndex];
-        if (emojiEl && emojiEl.textContent !== currentItem.emoji) {
-          emojiEl.textContent = currentItem.emoji;
-        }
-
-        const chars = Array.from(currentItem.text);
-
-        if (isDeleting) {
-          charIndex--;
-        } else {
-          charIndex++;
-        }
-        textEl.textContent = chars.slice(0, charIndex).join('');
-
-        let delta = isDeleting ? deleteSpeed : typeSpeed;
-
-        if (!isDeleting && charIndex === chars.length) {
-          delta = readPause;
-          isDeleting = true;
-        } else if (isDeleting && charIndex === 0) {
-          isDeleting = false;
-          phraseIndex = (phraseIndex + 1) % items.length;
-          delta = nextPause;
-        }
-
-        setTimeout(tick, delta);
-      }
-
-      tick();
-    });
+      byId('organize').addEventListener('click', () => {
+        const events = examples[selected].events;
+        eventIndex = 0;
+        completed = events.map(() => new Set());
+        saved = events.map(() => false);
+        renderEvent();
+        source.hidden = true;
+        result.hidden = false;
+        result.classList.remove('demo-pop');
+        void result.offsetWidth;
+        result.classList.add('demo-pop');
+        status.textContent = events.length + (events.length === 1 ? ' event' : ' events') + ', ' + events.reduce((sum, e) => sum + e.tasks.length, 0) + ' prep tasks. Ready for your review.';
+        byId('show-source').focus({preventScroll:true});
+      });
+      byId('tasks').addEventListener('change', event => {
+        const index = Number(event.target.dataset.task);
+        if (event.target.checked) completed[eventIndex].add(index);
+        else completed[eventIndex].delete(index);
+        const total = examples[selected].events[eventIndex].tasks.length;
+        const done = completed[eventIndex].size;
+        byId('task-count').textContent = done + ' of ' + total + ' done';
+        status.textContent = done === total ? 'That’s the prep taken care of. A little more breathing room.' : done + ' of ' + total + ' preparation tasks checked off.';
+      });
+      byId('show-source').addEventListener('click', () => {
+        showSource(true);
+        byId('organize').focus({preventScroll:true});
+      });
+      byId('save-demo').addEventListener('click', () => {
+        saved[eventIndex] = true;
+        byId('save-demo').textContent = 'Example saved ✓';
+        byId('save-demo').disabled = true;
+        status.textContent = 'All set in this demo. Get Adiufant below to do this with your own plans.';
+      });
+      byId('try-demo').addEventListener('click', () => {
+        choices.find(button => button.dataset.scenario === selected).focus({ preventScroll: true });
+      });
+    })();
   </script>
 </body>
 </html>

@@ -22,276 +22,89 @@
   <meta name="twitter:description" content="Instructions and details for deleting your Adiufant account and associated family data.">
   <meta name="twitter:image" content="https://adiufant.com/assets/hero-phone-mockup.jpg">
   <style>
-    html, body {
-      overflow-x: hidden;
-      width: 100%;
+    :root { --ink:#153e32; --muted:#4c685f; --accent:#1b684d; --deep:#114831; --lime:#e1ef77; --line:#cbded5; --paper:#f5fbf6; --soft:#d6edda; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:84px; }
+    body { margin:0; font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--paper); min-height:100vh; display:flex; flex-direction:column; }
+    a { color:var(--accent); text-underline-offset:4px; overflow-wrap:anywhere; }
+    a:hover { color:var(--deep); }
+    :focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+    .wrap { width:min(1200px,calc(100% - 80px)); margin-inline:auto; }
+    .skip { position:fixed; z-index:100; top:10px; left:10px; background:white; padding:10px 18px; transform:translateY(-200%); }
+    .skip:focus { transform:none; }
+    .navbar { position:sticky; top:0; z-index:20; background:var(--paper); border-bottom:1px solid var(--line); }
+    .nav-inner { min-height:84px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .logo { display:inline-flex; align-items:center; gap:9px; font-size:27px; font-weight:850; letter-spacing:-1.3px; text-decoration:none; flex-shrink:0; line-height:1; }
+    .logo img { width:46px; height:46px; object-fit:contain; }
+    .logo-word { color:var(--ink); }
+    .logo-word span { color:var(--accent); }
+    .nav-links { display:flex; align-items:center; gap:30px; }
+    .nav-links a { font-size:14px; font-weight:650; text-decoration:none; color:var(--ink); }
+    .button,.cta-button { display:inline-flex; align-items:center; justify-content:center; gap:16px; min-height:50px; padding:13px 23px; border:1px solid transparent; border-radius:16px; font-size:15px; font-weight:750; text-decoration:none; line-height:1.4; }
+    .button-lime { background:var(--lime); color:var(--ink); }
+    .page-container { width:min(860px,calc(100% - 48px)); margin:50px auto; background:white; padding:45px 48px; border:1px solid var(--line); border-radius:32px; box-shadow:7px 7px 0 var(--soft); flex:1; overflow-wrap:anywhere; }
+    h1,h2,h3 { font-family:"Trebuchet MS",system-ui,sans-serif; line-height:1.2; color:var(--ink); }
+    h1 { font-size:clamp(32px,4vw,48px); letter-spacing:-1.6px; margin:0 0 22px; }
+    h2 { font-size:25px; letter-spacing:-.5px; margin:35px 0 14px; }
+    h3 { font-size:19px; margin:25px 0 10px; }
+    p { margin:0 0 18px; }
+    li { margin:8px 0; }
+    ul,ol { padding-left:24px; }
+    .meta,.subtitle { color:var(--muted); }
+    .meta { font-size:14px; }
+    .note { background:var(--soft); border-left:4px solid var(--accent); border-radius:0 16px 16px 0; padding:20px; margin:26px 0; }
+    details { border:1px solid var(--line); border-radius:18px; margin:20px 0; overflow:hidden; }
+    summary { cursor:pointer; font-size:18px; font-weight:700; padding:19px 22px; background:var(--soft); }
+    .card-section { padding:22px; border:1px solid var(--line); border-radius:18px; margin:18px 0; }
+    details .card-section { border:0; margin:0; }
+    .cta-button { background:var(--accent); color:white; box-shadow:0 4px 0 var(--deep); text-align:center; }
+    .cta-button:hover { color:white; background:var(--deep); }
+    .cta-button.secondary { background:var(--lime); color:var(--ink); box-shadow:none; }
+    .button-container { display:flex; flex-wrap:wrap; gap:14px; margin:20px 0 25px; }
+    .feedback-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+    .feedback-step { padding:18px; border-top:2px solid var(--ink); }
+    .feedback-step-num { width:32px; height:32px; border-radius:50%; background:var(--lime); display:grid; place-items:center; font-weight:750; }
+    code { background:var(--soft); border-radius:4px; padding:2px 5px; }
+    footer { padding:35px 0 30px; }
+    .footer-top { display:flex; justify-content:space-between; align-items:center; gap:24px; border-bottom:1px solid var(--line); padding-bottom:25px; }
+    .footer-links { display:flex; flex-wrap:wrap; gap:12px 25px; font-size:14px; font-weight:650; }
+    .footer-links a,.footer-contact a { min-height:44px; display:inline-flex; align-items:center; }
+    .footer-bottom { display:flex; align-items:center; justify-content:space-between; gap:25px; padding-top:24px; color:var(--muted); font-size:12px; }
+    .footer-bottom p { margin:0; }
+    .footer-contact { display:flex; gap:22px; font-size:12px; }
+    @media(max-width:760px) {
+      .wrap { width:calc(100% - 32px); }
+      .nav-inner { min-height:62px; gap:12px; }
+      .logo { font-size:24px; gap:6px; }.logo img { width:36px; height:36px; }
+      .nav-links { gap:16px; }.nav-links .desktop-link { display:none; }
+      .nav-links .button { min-height:40px; padding:8px 13px; font-size:13px; gap:8px; }
+      .page-container { width:calc(100% - 32px); margin:25px auto; padding:25px 20px; border-radius:24px; box-shadow:4px 4px 0 var(--soft); }
+      h1 { font-size:32px; letter-spacing:-1px; } h2 { font-size:23px; }
+      .note { padding:16px; }.card-section { padding:16px; }summary { padding:16px; font-size:17px; }
+      .feedback-steps { grid-template-columns:1fr; }.feedback-step { padding:18px 0; }
+      .footer-top,.footer-bottom { flex-direction:column; align-items:flex-start; gap:15px; }
+      .footer-links { display:grid; grid-template-columns:1fr 1fr; width:100%; gap:0 18px; }
+      .footer-bottom { gap:8px; padding-top:14px; }.footer-contact { order:1; flex-wrap:wrap; gap:0 18px; }.footer-bottom p { order:2; }
     }
-
-    :root {
-      --primary-blue: #4A90E2;
-      --dark-blue: #2A56C6;
-      --accent-green: #9BCC6B;
-      --accent-hover: #87B858;
-      --text-dark: #2A3F5F;
-      --text-muted: #5A6F8F;
-      --border-color: #D6EEF9;
-      --bg-gradient: linear-gradient(180deg, #F4F8FC 0%, #EBF4FC 100%);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.6;
-      margin: 0;
-      color: var(--text-dark);
-      background: var(--bg-gradient);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Sticky Navigation */
-    header.navbar {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .nav-container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 16px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .logo {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--dark-blue);
-      text-decoration: none;
-      letter-spacing: -0.5px;
-    }
-
-    .logo-dot {
-      color: var(--accent-green);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .nav-links a {
-      color: var(--text-dark);
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 15px;
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--dark-blue);
-    }
-
-    .nav-cta {
-      display: inline-block;
-      padding: 8px 18px;
-      border-radius: 8px;
-      background: var(--accent-green);
-      color: #1A2B4C !important;
-      font-weight: 700;
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-
-    .nav-cta:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 10px rgba(155, 204, 107, 0.3);
-    }
-
-    /* Main Container */
-    main.page-container {
-      max-width: 860px;
-      width: 100%;
-      margin: 40px auto;
-      padding: 0 20px;
-      flex: 1;
-    }
-
-    /* Typography & Headers */
-    h1 {
-      font-size: 36px;
-      font-weight: 800;
-      color: var(--dark-blue);
-      margin-top: 0;
-      margin-bottom: 16px;
-      line-height: 1.2;
-      letter-spacing: -0.5px;
-    }
-
-    h2 {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--dark-blue);
-      border-bottom: 2px solid var(--border-color);
-      padding-bottom: 8px;
-      margin-top: 36px;
-      margin-bottom: 16px;
-      line-height: 1.3;
-    }
-
-    a {
-      color: var(--dark-blue);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    a:hover {
-      color: var(--dark-blue);
-      text-decoration: underline;
-    }
-
-    p {
-      margin-top: 0;
-      margin-bottom: 16px;
-    }
-
-    strong {
-      color: var(--dark-blue);
-    }
-
-    .meta {
-      color: var(--text-muted);
-      font-size: 14px;
-      background: white;
-      padding: 18px 20px;
-      border-radius: 12px;
-      border-left: 4px solid var(--accent-green);
-      box-shadow: 0 2px 8px rgba(74, 144, 226, 0.06);
-      margin-bottom: 24px;
-      line-height: 1.7;
-    }
-
-    .note {
-      background: #E8F5E9;
-      border: 2px solid var(--accent-green);
-      padding: 18px 20px;
-      border-radius: 12px;
-      font-size: 15px;
-      margin: 24px 0;
-    }
-
-    /* Footer */
-    footer { 
-      border-top: 1px solid var(--border-color); 
-      padding: 40px 20px; 
-      color: var(--text-muted); 
-      font-size: 14px; 
-      text-align: center;
-      background: #ffffff;
-      margin-top: auto;
-    }
-
-    .footer-container {
-      max-width: 1140px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-    }
-
-    .footer-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.2s ease;
-    }
-
-    .footer-links a:hover {
-      color: var(--dark-blue);
-      text-decoration: underline;
-    }
-
-    .footer-divider {
-      color: var(--border-color);
-      font-size: 12px;
-    }
-
-    .footer-company {
-      margin: 0;
-      color: var(--text-muted);
-    }
-
-    .footer-copy {
-      margin: 4px 0 0 0;
-      font-size: 13px;
-      color: #475569;
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      .nav-container {
-        padding: 12px 16px;
-      }
-      .nav-links {
-        gap: 12px;
-      }
-      .nav-links li:not(:last-child) {
-        display: none;
-      }
-      .nav-cta {
-        padding: 8px 14px;
-        font-size: 14px;
-      }
-      main.page-container {
-        margin: 24px auto;
-        padding: 0 16px;
-      }
-      h1 {
-        font-size: 28px;
-      }
-    }
+    @media(max-width:350px) {.page-container { padding:23px 16px; } }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
   </style>
+  <link rel="icon" href="../assets/adiufant-logo.png" type="image/png">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="navbar">
-    <div class="nav-container">
-      <a href="../index.html" class="logo">Adiufant<span class="logo-dot">.</span></a>
-      <nav>
-        <ul class="nav-links">
-          <li><a href="../index.html#features">Features</a></li>
-          <li><a href="../index.html#how-it-works">How It Works</a></li>
-          <li><a href="../index.html#privacy">Privacy</a></li>
-          <li><a href="../index.html#download" class="nav-cta">Get App</a></li>
-        </ul>
+    <div class="wrap nav-inner">
+      <a class="logo" href="../index.html" aria-label="Adiufant home"><img src="../assets/adiufant-logo.png" alt="" width="46" height="46"><span class="logo-word">adiufant<span>.</span></span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="desktop-link" href="../index.html#how-it-works">How it works</a>
+        <a class="desktop-link" href="../index.html#privacy">Your privacy</a>
+        <a class="button button-lime" href="../index.html#download">Get the app <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
 
-  <main class="page-container">
+  <main class="page-container" id="main">
     <h1>Delete your Adiufant account</h1>
     <p class="meta">
       Brand: <strong>Adiufant</strong><br>
@@ -319,20 +132,12 @@
     <p style="margin-top: 32px;"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · <a href="../index.html">Adiufant home</a></p>
   </main>
 
-  <footer>
-    <div class="footer-container">
-      <div class="footer-links">
-        <a href="privacy.html">Privacy Policy</a>
-        <span class="footer-divider">•</span>
-        <a href="terms.html">Terms of Service</a>
-        <span class="footer-divider">•</span>
-        <a href="account-deletion.html">Account Deletion</a>
-        <span class="footer-divider">•</span>
-        <a href="../beta-testing.html">Beta Testers</a>
-      </div>
-      <p class="footer-company">Adiufant is a product by Vulcanus Holdings, Inc.</p>
-      <p class="footer-copy">&copy; 2026 Vulcanus Holdings, Inc. All rights reserved.</p>
+  <footer class="wrap">
+    <div class="footer-top">
+      <a class="logo" href="../index.html" aria-label="Adiufant home"><img src="../assets/adiufant-logo.png" alt="" width="46" height="46"><span class="logo-word">adiufant<span>.</span></span></a>
+      <nav class="footer-links" aria-label="Footer"><a href="../legal/privacy.html">Privacy Policy</a><a href="../legal/terms.html">Terms of Service</a><a href="../legal/account-deletion.html">Account Deletion</a><a href="../beta-testing.html">Beta Testers</a></nav>
     </div>
+    <div class="footer-bottom"><p>© 2026 Vulcanus Holdings, Inc.</p><div class="footer-contact"><a href="mailto:support@adiufant.com">support@adiufant.com</a><a href="mailto:privacy@adiufant.com">privacy@adiufant.com</a></div></div>
   </footer>
 </body>
 </html>
